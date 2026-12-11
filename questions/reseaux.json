@@ -20,114 +20,114 @@
   "illustration": "<circle cx=\"100\" cy=\"83\" r=\"17\"/><path d=\"M69 136v-12c0-30 62-30 62 0v12Z\"/><circle cx=\"49\" cy=\"48\" r=\"12\"/><circle cx=\"155\" cy=\"53\" r=\"12\"/><circle cx=\"151\" cy=\"158\" r=\"12\"/><path class=\"art-dash\" d=\"m60 58 21 15m38 0 24-13m-22 71 21 19M55 61v79h30\"/>",
   "questions": [
     {
-      "q": "Quel est le risque principal lorsqu’on partage trop d’informations personnelles sur un profil public ?",
+      "q": "Quel est le risque principal quand on partage trop d'informations sur un profil public ?",
       "a": [
-        "Usurpation d'identité",
-        "Perdre des abonnés",
-        "Recevoir plus de messages",
-        "Améliorer sa visibilité"
+        "L'usurpation de ton identité",
+        "La saturation de ton espace de stockage",
+        "La suspension de ton compte par le réseau",
+        "Une baisse de visibilité de tes publications"
       ],
       "c": 0,
-      "e": "Les informations publiques peuvent être utilisées pour usurper votre identité ou faciliter des attaques ciblées."
+      "e": "Nom, date de naissance, école, animaux, lieux… ces informations servent à usurper ton identité, deviner tes mots de passe ou préparer une arnaque ciblée."
     },
     {
-      "q": "Quelle pratique réduit le risque d'accès non autorisé à votre compte ?",
+      "q": "Quelle pratique réduit le plus le risque d'accès non autorisé à ton compte ?",
       "a": [
-        "Utiliser le même mot de passe partout",
-        "Activer la double authentification",
-        "Partager le mot de passe avec un ami",
-        "Utiliser un mot de passe court"
-      ],
-      "c": 1,
-      "e": "La double authentification ajoute une seconde vérification, rendant l'accès plus difficile pour un attaquant."
-    },
-    {
-      "q": "Un ami t’envoie un lien inhabituel en message privé. Que fais-tu ?",
-      "a": [
-        "Tu cliques car tu connais son nom",
-        "Tu envoies ton code de connexion",
-        "Tu vérifies le domaine et le contactes par un autre canal connu",
-        "Tu transfères le lien à toute ta classe"
-      ],
-      "c": 2,
-      "e": "Un compte connu peut avoir été compromis. Vérifie la demande avant d'ouvrir le lien, surtout si elle réclame de l'argent ou des identifiants."
-    },
-    {
-      "q": "Un profil récent insiste pour obtenir de l’argent. Quelle conclusion est prudente ?",
-      "a": [
-        "Une photo suffit à prouver son identité",
-        "Un badge prouve que toutes ses demandes sont sûres",
-        "Tous les nouveaux comptes sont frauduleux",
-        "C’est un signal d’alerte : vérifier par un autre canal avant toute action"
+        "Passer ton profil en mode privé",
+        "Effacer l'historique de ton navigateur",
+        "Changer de pseudo régulièrement",
+        "Activer la double authentification"
       ],
       "c": 3,
-      "e": "Un seul indice ne prouve pas une fraude. Une demande d'argent inattendue et insistante justifie une vérification indépendante."
+      "e": "La double authentification demande une seconde preuve : un mot de passe volé ne suffit plus. Un profil privé protège ce que tu publies, pas l'accès à ton compte."
     },
     {
-      "q": "Pourquoi limiter la visibilité de vos publications à vos amis ?",
+      "q": "Un ami t'envoie un lien inhabituel en message privé. Que fais-tu ?",
       "a": [
-        "Pour protéger vos données personnelles",
-        "Pour augmenter les likes",
-        "Pour que tout le monde voie vos posts",
-        "Pour gagner des abonnés"
+        "Tu lui demandes dans la même conversation si c'est lui",
+        "Tu cliques, puisque tu connais l'expéditeur",
+        "Tu vérifies auprès de lui par un autre moyen",
+        "Tu l'ouvres en navigation privée pour être protégé"
+      ],
+      "c": 2,
+      "e": "Son compte a peut-être été piraté : si tu demandes dans la même conversation, c'est le pirate qui te répondra. Appelle-le ou écris-lui ailleurs. La navigation privée ne protège pas d'un site piégé."
+    },
+    {
+      "q": "Un profil récent insiste pour obtenir de l'argent. Quelle conclusion est prudente ?",
+      "a": [
+        "C'est un signal d'alerte : vérifier avant d'agir",
+        "Il est fiable s'il t'envoie une photo de lui",
+        "Il est fiable si son compte a un badge vérifié",
+        "Il est fiable s'il a beaucoup d'abonnés"
       ],
       "c": 0,
-      "e": "Restreindre l'audience réduit l'exposition, mais n'empêche pas une capture d'écran ou un repartage. Publie seulement ce que tu acceptes de voir circuler."
+      "e": "Photos volées, badges achetés, abonnés factices : rien de cela ne prouve une identité. Une demande d'argent inattendue et insistante justifie une vérification indépendante."
+    },
+    {
+      "q": "Pourquoi limiter la visibilité de tes publications à tes amis ?",
+      "a": [
+        "Pour améliorer la portée de tes publications",
+        "Pour empêcher toute copie de tes publications",
+        "Pour que le réseau supprime tes données de ses serveurs",
+        "Pour réduire qui peut voir tes informations"
+      ],
+      "c": 3,
+      "e": "Restreindre l'audience réduit l'exposition, mais n'empêche pas une capture d'écran ou un repartage, et le réseau garde tes données. Publie seulement ce que tu acceptes de voir circuler."
     },
     {
       "q": "Tu veux publier une photo de classe. Quel réflexe adopter ?",
       "a": [
-        "Publier sans prévenir",
-        "Demander l’accord des personnes visibles et respecter un refus",
-        "Identifier tout le monde avec son adresse",
-        "Rendre la photo publique par défaut"
+        "Identifier tout le monde pour qu'ils la voient",
+        "Demander l'accord des personnes visibles",
+        "La publier en story, elle disparaît en 24 h",
+        "Flouter seulement ton propre visage"
       ],
       "c": 1,
-      "e": "Une photo peut exposer l'image, l'établissement et les habitudes des personnes. Demander leur accord est un bon réflexe avant de la partager."
+      "e": "Chacun a un droit sur son image. Une story peut être capturée et repartagée avant de disparaître. Demander l'accord et respecter un refus est le bon réflexe."
     },
     {
-      "q": "Pourquoi éviter de publier sa localisation en direct à tout le monde ?",
+      "q": "Pourquoi éviter de publier ta localisation en direct à tout le monde ?",
       "a": [
-        "Cela coupe le GPS",
-        "Cela efface le téléphone",
-        "Cela révèle tes déplacements et tes absences",
-        "Cela désactive le Wi-Fi"
+        "Elle rend ton compte public automatiquement",
+        "Elle révèle où tu es et quand tu es absent",
+        "Elle permet de pirater ton téléphone à distance",
+        "Elle est interdite aux moins de 18 ans"
       ],
-      "c": 2,
-      "e": "Une localisation publique peut révéler ton domicile ou tes habitudes. Limite l'audience et évite de donner ta position précise en temps réel."
+      "c": 1,
+      "e": "Une position publique révèle ton domicile, tes habitudes et les moments où ta maison est vide. Limite l'audience et évite la position précise en temps réel."
     },
     {
       "q": "Face à des messages répétés de cyberharcèlement, que faire ?",
       "a": [
-        "Tout garder pour soi",
-        "Répliquer par des menaces",
-        "Relayer les insultes",
-        "Conserver des preuves, signaler, bloquer et demander de l’aide à un adulte de confiance"
-      ],
-      "c": 3,
-      "e": "Garde les éléments utiles sans les rediffuser. Le signalement et l'aide d'une personne de confiance permettent d'agir sans rester seul."
-    },
-    {
-      "q": "Une application de quiz social demande l’accès à tous tes contacts. Quel réflexe adopter ?",
-      "a": [
-        "Vérifier la nécessité de cet accès et le refuser s’il est inutile",
-        "Donner aussi ton mot de passe",
-        "Publier ton carnet d’adresses",
-        "Accepter pour aller vite"
+        "Garder des preuves, signaler, bloquer et en parler",
+        "Répondre une fois fermement pour que ça s'arrête",
+        "Supprimer tous les messages pour ne plus les voir",
+        "Fermer ton compte sans rien signaler à personne"
       ],
       "c": 0,
-      "e": "Accorde seulement les autorisations utiles. Vérifie aussi les applications déjà reliées à ton compte et retire celles dont tu ne te sers plus."
+      "e": "Fais des captures avant de bloquer : supprimer les messages efface les preuves. Signale le compte et parle-en à un adulte de confiance. En France, le 3018 (appel, appli ou site) aide gratuitement les victimes."
     },
     {
-      "q": "Tu repères une session inconnue sur ton compte social. Que faire ?",
+      "q": "Une application de quiz social demande l'accès à tous tes contacts. Quel réflexe adopter ?",
       "a": [
-        "L’ignorer",
-        "Depuis un appareil sain, la révoquer, changer le secret et vérifier la récupération",
-        "Supprimer seulement ta photo",
-        "Publier ton mot de passe pour demander de l’aide"
+        "Accepter : l'appli vient du store officiel",
+        "Refuser si cet accès n'est pas utile au jeu",
+        "Accepter si tes amis l'ont déjà fait",
+        "Accepter puis désinstaller l'appli après le quiz"
       ],
       "c": 1,
-      "e": "Utilise les réglages officiels du service. Vérifie le MFA et les coordonnées de récupération ; préviens tes contacts si des messages frauduleux ont été envoyés."
+      "e": "Accorde seulement les autorisations utiles. Une fois copiés, tes contacts restent chez l'éditeur même si tu désinstalles l'appli. Vérifie aussi les applications reliées à ton compte."
+    },
+    {
+      "q": "Tu repères une session inconnue sur ton compte. Que faire ?",
+      "a": [
+        "Attendre de voir si des messages bizarres partent en ton nom",
+        "Changer seulement ton mot de passe",
+        "La déconnecter, changer le mot de passe et activer le MFA",
+        "Supprimer l'appli de ton téléphone"
+      ],
+      "c": 2,
+      "e": "Changer le mot de passe ne ferme pas toujours les sessions déjà ouvertes. Depuis un appareil sain, déconnecte la session, change le secret, vérifie les moyens de récupération et préviens tes contacts si des messages frauduleux ont été envoyés."
     }
   ]
 }

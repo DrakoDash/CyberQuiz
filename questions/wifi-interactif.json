@@ -21,113 +21,113 @@
   "questions": [
     {
       "q": "Quel réglage choisir parmi ces propositions ?",
+      "scenario": "Tu configures une nouvelle box pour plusieurs appareils.",
       "a": [
-        "WPA3 si compatible, ou WPA2-AES selon les contraintes",
-        "WEP",
-        "Désactiver le chiffrement"
+        "WEP avec une clé longue",
+        "WPA3, ou WPA2-AES si besoin",
+        "WPA2-TKIP pour la compatibilité"
       ],
-      "c": 0,
-      "e": "Utilise un mode moderne et maintiens les appareils à jour. Les fonctions disponibles dépendent de l'équipement.",
-      "scenario": "Tu configures une nouvelle box pour plusieurs appareils."
+      "c": 1,
+      "e": "WEP est cassé quelle que soit la clé, et TKIP est un mode ancien et faible. Choisis WPA3 si tous les appareils le gèrent, sinon WPA2-AES, et maintiens la box à jour."
     },
     {
       "q": "Que désigne WPA2-Personal avec une clé prépartagée (PSK) ?",
+      "scenario": "Vous devez sécuriser votre WiFi avec un mot de passe que vos visiteurs connaîtront.",
       "a": [
-        "Un certificat numérique pour chaque utilisateur",
-        "Un mot de passe partagé par tous les utilisateurs",
-        "Un système sans authentification"
+        "Un certificat numérique par utilisateur",
+        "Un mot de passe partagé par tous",
+        "Un compte et un mot de passe par personne"
       ],
       "c": 1,
-      "e": "En WPA2-Personal, les utilisateurs partagent un secret pour accéder au réseau. Un réseau invité séparé évite de communiquer l'accès au réseau principal.",
-      "scenario": "Vous devez sécuriser votre WiFi avec un mot de passe que vos visiteurs connaîtront."
+      "e": "En WPA2-Personal (PSK), tout le monde partage le même secret. Un compte ou un certificat par personne correspond à WPA2-Enterprise (802.1X). Un réseau invité séparé évite de donner l'accès au réseau principal."
     },
     {
       "q": "Vous détectez un réseau WiFi sans nom visible. De quoi s'agit-il ?",
+      "scenario": "Vous explorez les réseaux WiFi disponibles et voyez plusieurs noms, mais l'un d'eux est caché.",
       "a": [
-        "Un réseau piégé",
-        "Un réseau défaillant",
-        "Un réseau avec SSID masqué"
+        "Un réseau dont le SSID est masqué",
+        "Un réseau invisible et donc mieux protégé",
+        "Un réseau forcément piégé par un pirate"
       ],
-      "c": 2,
-      "e": "Masquer le SSID (Service Set Identifier) est une tentative de sécurité par obscurité, mais reste vulnérable car le SSID peut être découvert par analyse de trafic.",
-      "scenario": "Vous explorez les réseaux WiFi disponibles et voyez plusieurs noms, mais l'un d'eux est caché."
+      "c": 0,
+      "e": "Masquer le SSID ne protège pas : le nom se retrouve facilement en analysant le trafic. Ce n'est pas non plus forcément un piège : c'est de la sécurité par obscurité."
     },
     {
       "q": "Quel chiffrement choisir pour WPA2 parmi ces options ?",
+      "scenario": "Le menu de sécurité de la box propose plusieurs méthodes.",
       "a": [
-        "AES-CCMP",
-        "TKIP ancien",
-        "Aucun"
+        "TKIP",
+        "WEP-104",
+        "AES-CCMP"
       ],
-      "c": 0,
-      "e": "AES-CCMP protège les trames en WPA2. Évite les anciens modes WEP ou TKIP ; les mécanismes proposés en WPA3 varient selon le mode.",
-      "scenario": "Le menu de sécurité de la box propose plusieurs méthodes."
+      "c": 2,
+      "e": "AES-CCMP est le chiffrement à utiliser en WPA2. TKIP est un ancien mode de transition et WEP est cassé depuis longtemps."
     },
     {
       "q": "Qu'est-ce qu'une attaque Evil Twin en WiFi ?",
+      "scenario": "En arrivant au café, vous voyez deux réseaux 'CafeFreeWiFi'. Comment identifier le vrai ?",
       "a": [
-        "Un bug logiciel du routeur",
-        "Un faux réseau WiFi créé par un attaquant pour capturer vos données",
-        "Un réseau 5GHz"
+        "Un faux réseau qui imite le vrai",
+        "Le même réseau diffusé en 2,4 et 5 GHz",
+        "Un répéteur qui double la portée du vrai"
       ],
-      "c": 1,
-      "e": "Un Evil Twin est un réseau WiFi frauduleux avec le même SSID qu'un réseau légitime. Les utilisateurs qui s'y connectent peuvent être victime d'interception de données.",
-      "scenario": "En arrivant au café, vous voyez deux réseaux 'CafeFreeWiFi'. Comment identifier le vrai ?"
+      "c": 0,
+      "e": "Un Evil Twin reprend le nom d'un réseau légitime pour intercepter les échanges. Attention : un même nom peut aussi apparaître pour un répéteur ou deux bandes de fréquence, d'où l'intérêt de demander au personnel."
     },
     {
       "q": "Quelle fonction le bouton WPS propose-t-il ?",
+      "scenario": "Vous trouvez un bouton 'WPS' sur votre routeur et vous vous demandez à quoi il sert.",
       "a": [
-        "Accélérer la vitesse du WiFi",
-        "Augmenter la portée du signal",
-        "Simplifier la connexion en appuyant sur un bouton"
+        "Simplifier la connexion d'un appareil",
+        "Chiffrer le réseau en WPA3",
+        "Accélérer le débit du Wi-Fi pour tous les appareils"
       ],
-      "c": 2,
-      "e": "WPS simplifie l'association. Le mode WPS par code PIN présente notamment des risques ; le bouton fonctionne différemment. Désactive WPS si cette fonction est inutile.",
-      "scenario": "Vous trouvez un bouton 'WPS' sur votre routeur et vous vous demandez à quoi il sert."
+      "c": 0,
+      "e": "WPS simplifie l'association. Le mode WPS par code PIN présente notamment des risques ; le bouton fonctionne différemment. Désactive WPS si cette fonction est inutile."
     },
     {
       "q": "Quel est le risque d’une clé Wi-Fi prévisible ?",
+      "scenario": "Un collègue propose une clé Wi-Fi très prévisible comme '12345678'.",
       "a": [
-        "Elle peut être trouvée par des essais de mots de passe courants",
-        "Aucun risque, seuls les appareils autorisés peuvent se connecter",
-        "Cela augmente la vitesse"
+        "Elle sera trouvée par des essais courants",
+        "Aucun, si le réseau est en WPA3",
+        "Aucun, si très peu de monde capte le signal de ta box"
       ],
       "c": 0,
-      "e": "Une clé longue et imprévisible résiste mieux aux essais. Le simple fait d'ajouter un chiffre à un mot connu ne suffit pas.",
-      "scenario": "Un collègue propose une clé Wi-Fi très prévisible comme '12345678'."
+      "e": "Les attaquants essaient d'abord les mots de passe les plus courants. Même WPA3 ne protège pas une clé devinable, et le signal porte souvent plus loin qu'on ne le pense. Choisis une clé longue et imprévisible."
     },
     {
       "q": "À quoi sert la fragmentation de trames ?",
+      "scenario": "Pendant un TP réseau, tu observes que certaines données sont transmises en plusieurs fragments.",
       "a": [
-        "Garantir la confidentialité sans chiffrement",
-        "Découper des données en fragments pour leur transmission",
-        "Créer un mot de passe"
+        "Rendre les données illisibles en les découpant",
+        "Découper les données pour les transmettre",
+        "Accélérer le chiffrement du réseau"
       ],
       "c": 1,
-      "e": "La fragmentation est un mécanisme de transmission, pas une protection de confidentialité. Elle ne remplace pas le chiffrement.",
-      "scenario": "Pendant un TP réseau, tu observes que certaines données sont transmises en plusieurs fragments."
+      "e": "La fragmentation est un mécanisme de transmission, pas une protection de confidentialité. Elle ne remplace pas le chiffrement."
     },
     {
       "q": "Comment protéger votre réseau WiFi contre les utilisateurs non autorisés ?",
+      "scenario": "Vous remarquez que votre WiFi ralentit soudainement. Quelqu'un d'autre s'est peut-être connecté.",
       "a": [
-        "Désactiver toute authentification",
-        "Laisser le WiFi ouvert mais surveiller",
-        "Utiliser un mot de passe fort avec WPA3/WPA2"
+        "Le masquage du nom du réseau",
+        "Le filtrage des adresses MAC",
+        "Un mot de passe fort en WPA2/WPA3"
       ],
       "c": 2,
-      "e": "Vérifie les appareils connectés, la configuration et les mises à jour. Un filtrage MAC seul n'est pas une authentification forte : les adresses peuvent être copiées.",
-      "scenario": "Vous remarquez que votre WiFi ralentit soudainement. Quelqu'un d'autre s'est peut-être connecté."
+      "e": "Vérifie les appareils connectés, la configuration et les mises à jour. Un filtrage MAC seul n'est pas une authentification forte : les adresses peuvent être copiées."
     },
     {
       "q": "Qu'est-ce qu'une attaque KRACK (Key Reinstallation Attack) en WiFi ?",
+      "scenario": "Une faille critique a été découverte dans WPA2. Vous devez comprendre le risque.",
       "a": [
-        "Une réinstallation malveillante de clés de chiffrement permettant de décrypter le trafic",
-        "Une attaque DDoS sur le routeur",
-        "Un virus téléchargé par erreur"
+        "Deviner le mot de passe Wi-Fi par force brute",
+        "Saturer le routeur de demandes de connexion",
+        "Réinstaller des clés pour déchiffrer le trafic"
       ],
-      "c": 0,
-      "e": "KRACK vise la gestion de réinstallation de clés dans certaines implémentations WPA2. Les mises à jour des appareils et points d'accès corrigent ces défauts ; changer seulement le mot de passe n'est pas un correctif.",
-      "scenario": "Une faille critique a été découverte dans WPA2. Vous devez comprendre le risque."
+      "c": 2,
+      "e": "KRACK vise la gestion de réinstallation de clés dans certaines implémentations WPA2. Les mises à jour des appareils et points d'accès corrigent ces défauts ; changer seulement le mot de passe n'est pas un correctif."
     }
   ]
 }

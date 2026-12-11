@@ -20,114 +20,114 @@
   "illustration": "<rect x=\"62\" y=\"89\" width=\"76\" height=\"66\" rx=\"13\"/><path d=\"M77 89V70a23 23 0 0 1 46 0v19\"/><circle class=\"art-bright\" cx=\"100\" cy=\"117\" r=\"6\"/><path class=\"art-bright\" d=\"M100 123v13\"/><path class=\"art-dash\" d=\"M46 96V55h17M154 108v47h-17\"/>",
   "questions": [
     {
-      "q": "Laquelle de ces informations peut être une donnée personnelle ?",
+      "q": "Laquelle de ces informations est une donnée personnelle ?",
       "a": [
-        "Une adresse mail permettant d’identifier quelqu’un",
-        "La couleur d’un câble vendu en série",
-        "Une formule mathématique générale",
-        "Un schéma sans donnée sur une personne"
+        "La moyenne de la classe en maths",
+        "Le prix d'un forfait mobile",
+        "Le nom d'une entreprise de transport",
+        "L'adresse IP de ta box Internet"
       ],
-      "c": 0,
-      "e": "Une donnée personnelle concerne une personne identifiée ou identifiable, directement ou en croisant plusieurs informations."
+      "c": 3,
+      "e": "Une donnée personnelle concerne une personne identifiée ou identifiable, directement ou en croisant des informations. Une adresse IP permet, avec les données du fournisseur d'accès, de retrouver l'abonné : la CNIL la considère comme une donnée personnelle."
     },
     {
-      "q": "Une application lampe torche demande tes contacts. Que fais-tu ?",
+      "q": "Une application lampe torche demande l'accès à tes contacts. Que fais-tu ?",
       "a": [
-        "Tu acceptes toutes les permissions",
-        "Tu refuses cet accès inutile et vérifies l’application",
-        "Tu lui envoies ta carte d’identité",
-        "Tu désactives le verrouillage"
+        "Tu acceptes, l'appli vient du store officiel",
+        "Tu acceptes et tu retireras l'accès plus tard",
+        "Tu refuses : une lampe n'en a pas besoin",
+        "Tu acceptes, sinon la lampe ne marchera pas"
       ],
-      "c": 1,
-      "e": "Une autorisation doit correspondre à un besoin réel. Tu peux revoir et retirer les permissions dans les réglages de l'appareil."
+      "c": 2,
+      "e": "Une autorisation doit correspondre à un besoin réel. Une fois tes contacts copiés, les retirer plus tard ne les efface pas chez l'éditeur. Tu peux revoir les permissions dans les réglages."
     },
     {
       "q": "Que fait principalement le mode navigation privée ?",
       "a": [
-        "Il te rend anonyme pour tous les sites",
-        "Il cache forcément ton activité à l’employeur",
-        "Il limite les traces conservées par le navigateur après fermeture de la session",
-        "Il chiffre tous les fichiers"
-      ],
-      "c": 2,
-      "e": "Le mode privé limite notamment l'historique local de cette session. Les sites et le réseau peuvent encore observer des informations ; les téléchargements restent sur l'appareil."
-    },
-    {
-      "q": "Tu veux limiter le suivi publicitaire d’un site. Quel choix faire sur son bandeau ?",
-      "a": [
-        "Tout accepter systématiquement",
-        "Entrer ton numéro de téléphone",
-        "Ignorer toujours le bandeau en supposant avoir refusé",
-        "Refuser les traceurs publicitaires non nécessaires"
-      ],
-      "c": 3,
-      "e": "Les traceurs publicitaires nécessitent en principe ton accord. Certains traceurs strictement nécessaires au service n'en ont pas besoin. Tu dois pouvoir revenir sur ton choix."
-    },
-    {
-      "q": "Pourquoi limiter la géolocalisation d’une application à son utilisation ?",
-      "a": [
-        "Pour réduire l’accès à ta position lorsqu’elle n’en a pas besoin",
-        "Pour rendre le téléphone invisible",
-        "Pour doubler la mémoire",
-        "Pour désactiver HTTPS"
+        "Il n'enregistre pas l'historique local",
+        "Il te rend anonyme auprès des sites que tu visites",
+        "Il cache ton activité à ton fournisseur d'accès",
+        "Il bloque les virus présents sur les sites douteux"
       ],
       "c": 0,
-      "e": "La position peut révéler des habitudes et des lieux sensibles. Accorde seulement la précision et la durée utiles au service."
+      "e": "Le mode privé efface localement l'historique et les cookies de la session. Les sites, ton réseau (école, entreprise) et ton fournisseur d'accès peuvent toujours voir ton activité ; les téléchargements restent sur l'appareil."
     },
     {
-      "q": "Avant de publier une photo, que faut-il vérifier en plus de l’image ?",
+      "q": "Tu veux limiter le suivi publicitaire d'un site. Que choisir sur son bandeau cookies ?",
       "a": [
-        "La marque de ton chargeur",
-        "Les informations visibles et les éventuelles métadonnées de localisation",
-        "Le nombre de boutons du téléphone",
-        "Le niveau sonore"
+        "Tout accepter puis vider le cache plus tard",
+        "Accepter : ces traceurs sont obligatoires",
+        "« Refuser » ou « Continuer sans accepter »",
+        "Ignorer le bandeau, cela revient à refuser"
       ],
-      "c": 1,
-      "e": "Une photo peut montrer une adresse ou contenir des coordonnées de prise de vue. Les plateformes ne traitent pas toutes ces informations de la même manière."
+      "c": 2,
+      "e": "Les traceurs publicitaires nécessitent ton accord, et refuser doit être aussi simple qu'accepter. Ignorer le bandeau ne garantit pas un refus, et vider le cache n'efface pas les données déjà collectées."
+    },
+    {
+      "q": "Pourquoi limiter la géolocalisation d'une appli à « pendant l'utilisation » ?",
+      "a": [
+        "Pour qu'elle ne suive pas ta position en arrière-plan",
+        "Pour éviter les publicités affichées dans l'appli",
+        "Pour que le GPS soit plus précis dans l'appli",
+        "Pour empêcher le vol de ton téléphone"
+      ],
+      "c": 0,
+      "e": "Ta position révèle tes habitudes et des lieux sensibles. Accorde seulement la précision et la durée utiles au service."
+    },
+    {
+      "q": "Avant de publier une photo, que faut-il vérifier en plus de l'image elle-même ?",
+      "a": [
+        "Le décor et les données de lieu cachées dans le fichier",
+        "Le format du fichier (JPEG ou PNG)",
+        "Le nombre de filtres appliqués à la photo",
+        "La résolution de l'image pour qu'elle soit de bonne qualité"
+      ],
+      "c": 0,
+      "e": "Un nom de rue, un uniforme ou une fenêtre peuvent te localiser, et le fichier peut contenir les coordonnées GPS de la prise de vue (métadonnées EXIF). Toutes les plateformes ne les suppriment pas."
     },
     {
       "q": "Un profil privé empêche-t-il toute diffusion de tes publications ?",
       "a": [
-        "Oui, aucune copie n’est possible",
-        "Oui, même si tu partages ton compte",
-        "Non, une personne autorisée peut faire une capture ou repartager",
-        "Oui, les photos disparaissent toujours"
-      ],
-      "c": 2,
-      "e": "Limiter l'audience réduit les risques sans garantir le contrôle de toutes les copies. Choisis les informations que tu publies avec prudence."
-    },
-    {
-      "q": "À quoi sert le droit d’accès aux données personnelles ?",
-      "a": [
-        "À obtenir le mot de passe d’un autre utilisateur",
-        "À pirater une base de données",
-        "À supprimer toutes les archives publiques",
-        "À demander à un organisme des informations sur les données qu’il traite à ton sujet"
+        "Oui, le réseau bloque les captures",
+        "Oui, si tu as moins de 100 abonnés",
+        "Oui, les photos d'un compte privé ne peuvent pas être copiées",
+        "Non, un abonné peut faire une capture et la partager"
       ],
       "c": 3,
-      "e": "Le RGPD prévoit notamment un droit d'accès. La demande s'adresse à l'organisme concerné, qui peut vérifier ton identité de façon adaptée."
+      "e": "Limiter l'audience réduit les risques sans contrôler toutes les copies : une personne autorisée peut capturer, enregistrer ou repartager. Choisis avec prudence ce que tu publies."
+    },
+    {
+      "q": "À quoi sert le droit d'accès prévu par le RGPD ?",
+      "a": [
+        "À consulter les données d'une autre personne",
+        "À savoir quelles données un organisme a sur toi",
+        "À accéder gratuitement à un service en ligne",
+        "À faire supprimer tout de suite toutes tes données"
+      ],
+      "c": 1,
+      "e": "Le droit d'accès permet de demander à un organisme quelles données il traite sur toi et pourquoi. La suppression relève d'un autre droit, le droit à l'effacement, qui a ses propres conditions."
     },
     {
       "q": "Un service demande ta date de naissance complète sans raison claire. Quel réflexe adopter ?",
       "a": [
-        "Vérifier pourquoi elle est demandée et limiter les données facultatives",
-        "Inventer les données de ton voisin",
-        "Envoyer aussi une pièce d’identité",
-        "Publier ces données pour demander conseil"
+        "Envoyer une pièce d'identité pour prouver ton âge",
+        "Vérifier si le champ est obligatoire et à quoi il sert",
+        "Publier ta date ailleurs pour demander conseil",
+        "La donner, puisque le site est sécurisé en HTTPS"
       ],
-      "c": 0,
-      "e": "Ne communique pas plus d'informations que nécessaire. Consulte les explications du service et distingue les champs obligatoires des champs facultatifs."
+      "c": 1,
+      "e": "Ne communique pas plus d'informations que nécessaire. HTTPS protège le transport, pas l'usage qui sera fait de tes données. Distingue les champs obligatoires des champs facultatifs."
     },
     {
       "q": "Avant de revendre ton téléphone, que faire ?",
       "a": [
-        "Supprimer seulement le fond d’écran",
-        "Sauvegarder, déconnecter les comptes et suivre la procédure officielle d’effacement",
-        "Retirer seulement la coque",
-        "Laisser les applications connectées"
+        "Changer le code de déverrouillage avant la vente",
+        "Sauvegarder, déconnecter tes comptes puis réinitialiser",
+        "Supprimer tes photos et tes applis une par une",
+        "Retirer la carte SIM, ce qui efface toutes les données du téléphone"
       ],
       "c": 1,
-      "e": "Vérifie la récupération de tes comptes et du MFA avant l'effacement. Retire les cartes SIM et supports amovibles selon le matériel."
+      "e": "Supprimer à la main laisse des traces, et la carte SIM ne contient pas tes données. Sauvegarde, vérifie la récupération de tes comptes et du MFA, déconnecte-les, puis utilise la réinitialisation d'usine officielle."
     }
   ]
 }

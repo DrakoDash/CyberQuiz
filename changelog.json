@@ -1,7 +1,7 @@
 {
   "_aide": "Notes de version de CyberQuiz. Pour en ajouter une : copier le bloc de « _modele » tout en haut de la liste « versions » (la plus récente en premier). Mode d'emploi complet dans le README, section « Notes de version ».",
   "_modele": {
-    "version": "Beta 28.1",
+    "version": "Beta 3.2",
     "date": "2026-12-01",
     "titre": "Titre court de la mise à jour",
     "resume": "Une ou deux phrases qui résument la mise à jour (affichées dans la fenêtre « Quoi de neuf ? »).",
@@ -15,6 +15,25 @@
     ]
   },
   "versions": [
+    {
+      "version": "Beta 3.1",
+      "date": "2026-12-11",
+      "titre": "Des quiz qui ne se devinent plus",
+      "resume": "Toutes les réponses des quiz ont été réécrites : la bonne réponse n'est plus systématiquement la plus longue, et les pièges ressemblent à de vraies erreurs.",
+      "essayer": { "texte": "Tester un quiz", "lien": "quiz.html" },
+      "image": "",
+      "changements": [
+        { "type": "amelioration", "texte": "184 questions revues : de vraies idées reçues comme mauvaises réponses, à la place des réponses absurdes" },
+        { "type": "amelioration", "texte": "Réponses de longueur équilibrée : choisir la plus longue ne suffit plus pour gagner" },
+        { "type": "amelioration", "texte": "L'ordre des réponses est mélangé à chaque partie" },
+        { "type": "amelioration", "texte": "Explications plus complètes : elles disent aussi pourquoi les pièges sont faux" },
+        { "type": "amelioration", "texte": "Mise en situation « Premier jour au bureau » : questions rééquilibrées elles aussi" },
+        { "type": "nouveau", "texte": "Page outils/verifier-questions.html pour contrôler les nouvelles questions avant de les publier" },
+        { "type": "correction", "texte": "Quiz Mots de passe : une question considérait à tort qu'il faut changer son mot de passe tous les mois" },
+        { "type": "correction", "texte": "Quiz Mots de passe : une question dont les réponses ne correspondaient pas à l'énoncé, et trois questions en double" },
+        { "type": "correction", "texte": "Les parties en cours sont remises à zéro une fois (les scores et les succès sont conservés)" }
+      ]
+    },
     {
       "version": "Beta 3.0",
       "date": "2026-11-06",

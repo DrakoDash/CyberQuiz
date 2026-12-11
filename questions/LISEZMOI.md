@@ -24,6 +24,19 @@ Ouvre le fichier du quiz (sur GitHub : icône crayon ✏️) et modifie la liste
 
 ⚠️ Modifier les questions d'un quiz remet à zéro les **parties en cours** de ce quiz (pas les scores ni les succès).
 
+## 🎯 Écrire de bonnes réponses (pour que le quiz ne se devine pas)
+
+Avant la Beta 3.1, il suffisait de choisir **la réponse la plus longue** pour avoir presque tout juste. Pour éviter ça :
+
+- **Les mauvaises réponses doivent être crédibles** : des idées reçues, des erreurs fréquentes, des notions voisines (ex. « pare-feu » au lieu d'« antivirus »). Jamais de réponse absurde ou rigolote.
+- **Toutes les réponses ont à peu près la même longueur.** Si la bonne réponse a besoin de précisions, mets-les dans l'explication `e`, pas dans la réponse.
+- Parfois, c'est une **mauvaise** réponse qui est la plus longue ou la plus précise.
+- Évite les mots qui trahissent la réponse : « toujours », « jamais », « uniquement » seulement dans les mauvaises réponses…
+- L'explication `e` dit pourquoi la bonne réponse est juste **et** pourquoi les pièges sont faux.
+- La position de la bonne réponse n'a pas d'importance : **l'ordre des réponses est mélangé à chaque partie**. Tu peux donc mettre `c` où tu veux.
+
+👉 Pour vérifier, ouvre **`outils/verifier-questions.html`** sur le site en ligne (ex. `https://drakodash.github.io/CyberQuiz/outils/verifier-questions.html`) : la page signale les questions dont la bonne réponse est nettement plus longue ou plus courte que les autres.
+
 ## ➕ Créer un nouveau quiz
 
 1. Copie `_modele.json` → `mon-quiz.json` (le nom du fichier = l'identifiant, en minuscules, sans espace ni accent).

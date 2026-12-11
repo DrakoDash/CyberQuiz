@@ -22,167 +22,167 @@
     {
       "q": "Quel objectif vise la confidentialité ?",
       "a": [
-        "Réserver l’accès aux informations aux personnes autorisées",
-        "Rendre tout service disponible en permanence",
-        "Supprimer les sauvegardes",
-        "Publier les journaux"
+        "Réserver l'accès aux informations aux personnes autorisées",
+        "Garantir que le service reste accessible en permanence",
+        "Empêcher toute modification non autorisée des données",
+        "Prouver qui est l'auteur d'une action ou d'un message"
       ],
       "c": 0,
-      "e": "La confidentialité se distingue de l'intégrité, qui protège contre les modifications non autorisées, et de la disponibilité, qui concerne l'accès au service."
+      "e": "La confidentialité réserve l'accès aux personnes autorisées. Empêcher les modifications, c'est l'intégrité ; rester accessible, la disponibilité ; prouver l'auteur d'une action, la traçabilité (ou non-répudiation)."
     },
     {
       "q": "Quelle mesure limite une injection SQL ?",
       "a": [
-        "Concaténer les champs reçus dans la requête",
-        "Utiliser des requêtes paramétrées",
-        "Masquer le formulaire avec du CSS",
-        "Renommer la base"
+        "Chiffrer la base de données sur le disque",
+        "Vérifier les champs uniquement en JavaScript dans le navigateur",
+        "Masquer les messages d'erreur SQL aux visiteurs",
+        "Utiliser des requêtes paramétrées"
       ],
-      "c": 1,
-      "e": "Les paramètres séparent les valeurs du code SQL. La validation des entrées et le moindre privilège complètent cette protection."
+      "c": 3,
+      "e": "Les paramètres séparent les valeurs du code SQL. Cacher les erreurs gêne l'attaquant sans corriger la faille, un contrôle côté navigateur se contourne, et le chiffrement du disque ne change rien à une requête piégée."
     },
     {
       "q": "Pour afficher du texte non fiable dans une page, quelle propriété évite de l’interpréter comme du HTML ?",
       "a": [
-        "innerHTML",
-        "outerHTML",
         "textContent",
-        "document.write"
+        "innerHTML",
+        "insertAdjacentHTML",
+        "outerHTML"
       ],
-      "c": 2,
-      "e": "textContent traite la valeur comme du texte. Cela convient aux questions et réponses du quiz lorsqu'aucune mise en forme HTML n'est attendue."
+      "c": 0,
+      "e": "textContent traite la valeur comme du texte brut. innerHTML, outerHTML et insertAdjacentHTML interprètent le HTML, ce qui ouvre la porte au XSS avec un contenu non fiable."
     },
     {
       "q": "Comment stocker les mots de passe côté serveur ?",
       "a": [
-        "En clair",
-        "Avec Base64 seul",
-        "Avec un chiffrement dont la clé est publique",
-        "Avec une fonction de dérivation adaptée aux mots de passe et un sel propre à chaque secret"
+        "Encodés en Base64 dans la base de données",
+        "Chiffrés en AES avec une clé stockée sur le serveur",
+        "Hachés une seule fois en SHA-256, sans sel",
+        "Avec Argon2id (ou bcrypt) et un sel unique"
       ],
       "c": 3,
-      "e": "Le serveur vérifie une empreinte calculée avec une fonction adaptée, par exemple Argon2id correctement configuré. Base64 n'est pas du chiffrement."
+      "e": "On stocke une empreinte calculée par une fonction lente conçue pour les mots de passe (Argon2id, bcrypt…). Un chiffrement se déchiffre si la clé fuit, SHA-256 seul est trop rapide face aux essais massifs, et Base64 n'est qu'un encodage réversible."
     },
     {
       "q": "À quoi sert un sel dans le stockage des mots de passe ?",
       "a": [
-        "À diversifier les empreintes et limiter l’usage de tables précalculées",
-        "À remplacer le mot de passe",
-        "À rendre les mots de passe publics",
-        "À supprimer l’authentification"
+        "À remplacer le mot de passe s'il est trop court",
+        "À cacher la fonction de hachage utilisée",
+        "À rendre uniques les empreintes de mots de passe identiques",
+        "À chiffrer le mot de passe avant de l'envoyer au serveur"
       ],
-      "c": 0,
-      "e": "Un sel doit être distinct pour chaque secret ; il n'a pas besoin d'être confidentiel. Il complète une fonction de dérivation adaptée."
+      "c": 2,
+      "e": "Grâce au sel, deux personnes ayant le même mot de passe n'ont pas la même empreinte, ce qui rend inutiles les tables précalculées. Le sel est distinct pour chaque secret et n'a pas besoin d'être confidentiel."
     },
     {
       "q": "Que signifie le moindre privilège ?",
       "a": [
-        "Donner les droits administrateur à tous",
         "Accorder seulement les droits nécessaires à la tâche",
-        "Ne jamais créer de compte",
-        "Partager un compte unique"
+        "Donner les mêmes droits à tous pour éviter les erreurs",
+        "Retirer tous les droits administrateur aux employés",
+        "Faire valider chaque action par un responsable"
       ],
-      "c": 1,
-      "e": "Limiter les droits réduit les conséquences d'une erreur ou d'une compromission. Réévalue les accès lorsqu'un rôle change."
+      "c": 0,
+      "e": "Le moindre privilège limite les conséquences d'une erreur ou d'une compromission. Il ne s'agit pas de tout interdire : un administrateur garde les droits utiles à son rôle, rien de plus."
     },
     {
       "q": "Pourquoi segmenter un réseau ?",
       "a": [
-        "Pour remplacer TLS",
-        "Pour rendre tous les appareils publics",
-        "Pour limiter les communications et la propagation d’un incident",
-        "Pour supprimer les mises à jour"
+        "Pour que chaque segment ait son propre accès Internet",
+        "Pour pouvoir se passer de chiffrement à l'intérieur du réseau",
+        "Pour cloisonner les zones et freiner un incident",
+        "Pour augmenter le débit disponible pour chaque appareil"
       ],
       "c": 2,
-      "e": "La segmentation doit être accompagnée de règles de filtrage. Un VLAN seul n'est pas une politique complète de sécurité."
+      "e": "La segmentation, accompagnée de règles de filtrage, limite les communications entre zones et freine un attaquant. Elle ne remplace pas le chiffrement : un réseau interne n'est pas forcément sûr."
     },
     {
       "q": "Quelle différence distingue généralement IDS et IPS ?",
       "a": [
-        "Un IDS chiffre, un IPS compresse",
-        "Ils sont tous deux des antivirus uniquement",
-        "Un IDS supprime toujours les paquets",
-        "Un IDS détecte et alerte ; un IPS peut aussi bloquer du trafic"
+        "Un IDS protège un poste ; un IPS protège tout le réseau",
+        "Un IDS analyse les fichiers ; un IPS analyse les adresses IP",
+        "Un IDS détecte et alerte ; un IPS peut aussi bloquer le trafic",
+        "Un IDS est un logiciel ; un IPS est toujours un boîtier physique"
       ],
-      "c": 3,
-      "e": "La capacité de prévention dépend du positionnement et de la configuration. Les alertes doivent être surveillées et ajustées."
+      "c": 2,
+      "e": "IDS = détection d'intrusion, IPS = prévention d'intrusion. Les deux peuvent surveiller un hôte ou un réseau et exister sous forme logicielle ou matérielle ; la différence tient à la capacité de bloquer."
     },
     {
       "q": "Quel est le rôle de DNSSEC ?",
       "a": [
-        "Authentifier les données DNS signées et en vérifier l’intégrité",
-        "Chiffrer automatiquement toute la navigation",
-        "Cacher les noms de domaine à tous",
-        "Remplacer un pare-feu"
+        "Bloquer les noms de domaine connus pour être malveillants",
+        "Vérifier que les réponses DNS sont authentiques",
+        "Chiffrer les requêtes DNS pour cacher les sites visités",
+        "Accélérer la résolution des noms de domaine"
       ],
-      "c": 0,
-      "e": "DNSSEC ajoute des signatures aux données DNS. Il ne chiffre pas les requêtes DNS ni le contenu des sites."
+      "c": 1,
+      "e": "DNSSEC signe les données DNS pour en vérifier l'origine et l'intégrité. Il ne chiffre pas les requêtes : c'est le rôle de DNS over HTTPS ou over TLS. Bloquer des domaines malveillants relève du filtrage DNS."
     },
     {
       "q": "Que fait HSTS lorsqu’il est appliqué par le navigateur ?",
       "a": [
-        "Désactive les certificats",
-        "Impose HTTPS pour le domaine concerné",
-        "Stocke tous les mots de passe",
-        "Transforme tout site en site honnête"
+        "Il chiffre les cookies stockés par le navigateur",
+        "Il impose HTTPS pour ce domaine",
+        "Il vérifie que le certificat du site est encore valide",
+        "Il bloque les scripts venant d'autres domaines"
       ],
       "c": 1,
-      "e": "HSTS limite le retour à HTTP. Sa protection initiale dépend notamment d'une politique déjà connue ou d'un préchargement ; il ne remplace pas TLS."
+      "e": "HSTS indique au navigateur de ne jamais utiliser HTTP pour ce domaine. La vérification des certificats existe sans HSTS, et le blocage de scripts externes relève de la politique CSP."
     },
     {
       "q": "Comment vérifier qu’une sauvegarde permet réellement une reprise ?",
       "a": [
-        "En regardant seulement son nom",
-        "En supprimant les originaux",
-        "En réalisant un test de restauration dans un environnement adapté",
-        "En la laissant branchée en permanence"
+        "En faisant un test de restauration",
+        "En vérifiant que la taille du fichier est cohérente",
+        "En gardant plusieurs copies sur le même disque",
+        "En contrôlant que la tâche de sauvegarde s'est terminée sans erreur"
       ],
-      "c": 2,
-      "e": "Un test contrôle la lisibilité, la complétude et la procédure de récupération. Des sauvegardes séparées réduisent l'impact d'un incident."
+      "c": 0,
+      "e": "Seule une restauration réelle prouve que les données sont lisibles, complètes et que la procédure fonctionne. Une sauvegarde « réussie » peut être corrompue ou incomplète, et des copies sur le même disque disparaissent ensemble."
     },
     {
       "q": "Une clé d’API secrète a été publiée sur GitHub. Que faire ?",
       "a": [
-        "Supprimer uniquement la ligne du dernier commit",
-        "La renommer",
-        "Passer le texte en Base64",
-        "La révoquer, en générer une nouvelle et rechercher une utilisation abusive"
+        "Passer le dépôt en privé le plus vite possible",
+        "La révoquer, en créer une nouvelle et chercher des abus",
+        "Réécrire l'historique Git pour effacer toute trace de la clé",
+        "Supprimer le fichier et faire un nouveau commit"
       ],
-      "c": 3,
-      "e": "Un secret publié peut avoir été copié ou rester dans l'historique. Le retrait du code ne remplace pas sa révocation."
+      "c": 1,
+      "e": "Un secret publié peut avoir été copié en quelques minutes par des robots. Supprimer le fichier, réécrire l'historique ou rendre le dépôt privé ne rend pas la clé inutilisable : seule la révocation le fait. Nettoyer l'historique vient ensuite."
     },
     {
       "q": "Pourquoi garder des journaux de sécurité horodatés ?",
       "a": [
-        "Pour reconstituer les événements et détecter des anomalies",
-        "Pour remplacer les correctifs",
-        "Pour enregistrer tous les mots de passe",
-        "Pour empêcher toute attaque"
+        "Pour remplacer les sauvegardes en cas de panne grave du serveur",
+        "Pour reconstituer les événements et repérer les anomalies",
+        "Pour garder une copie des mots de passe saisis",
+        "Pour bloquer automatiquement les connexions suspectes"
       ],
-      "c": 0,
-      "e": "Protège les journaux, synchronise les horloges et limite les données collectées. Des logs utiles facilitent l'analyse, sans garantir une détection automatique."
+      "c": 1,
+      "e": "Des journaux horodatés et protégés permettent de comprendre ce qui s'est passé. Ils ne bloquent rien seuls et ne doivent jamais contenir de mots de passe. Synchronise les horloges pour pouvoir croiser les sources."
     },
     {
       "q": "Quelle différence existe entre authentification et autorisation ?",
       "a": [
-        "Aucune",
-        "L’authentification vérifie une identité ; l’autorisation contrôle ses droits",
-        "L’autorisation chiffre les fichiers",
-        "L’authentification sauvegarde les données"
+        "La première utilise un mot de passe ; la seconde, un code MFA",
+        "Aucune : ce sont deux noms pour le même contrôle",
+        "La première vérifie qui tu es ; la seconde, ce que tu peux faire",
+        "La première se fait côté serveur ; la seconde, côté navigateur"
       ],
-      "c": 1,
-      "e": "Un utilisateur connecté n'a pas nécessairement le droit d'accéder à tous les objets. Les contrôles de droits doivent être appliqués côté serveur."
+      "c": 2,
+      "e": "L'authentification prouve une identité (mot de passe, MFA…). L'autorisation décide ensuite des droits de cette identité. Les deux contrôles doivent se faire côté serveur."
     },
     {
       "q": "Une signature numérique valide sur un logiciel garantit-elle son innocuité ?",
       "a": [
-        "Oui, dans tous les cas",
-        "Oui, s’il est récent",
-        "Non, elle aide à vérifier son origine et son intégrité, pas toute sa sécurité",
-        "Oui, sans vérifier le signataire"
+        "Oui, car un éditeur reconnu a vérifié tout le code",
+        "Oui, si le certificat de signature est encore valide",
+        "Non, une signature peut être copiée sur n'importe quel fichier",
+        "Non, elle prouve l'origine et l'intégrité, pas la sécurité"
       ],
-      "c": 2,
-      "e": "Un logiciel signé peut contenir une faille ou provenir d'une chaîne de publication compromise. Vérifie la source et les informations de sécurité."
+      "c": 3,
+      "e": "La signature prouve qui a publié le fichier et qu'il n'a pas été modifié. Un logiciel signé peut contenir une faille ou venir d'une chaîne de publication compromise. Une signature ne peut pas être recopiée sur un autre fichier : elle ne serait plus valide."
     }
   ]
 }

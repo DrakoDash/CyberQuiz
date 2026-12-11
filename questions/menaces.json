@@ -20,224 +20,224 @@
   "illustration": "<path d=\"m82 60-9-14m45 14 9-14M66 85 47 76M64 105H43M68 128l-18 13M134 85l19-9M136 105h21M132 128l18 13\"/><rect x=\"65\" y=\"68\" width=\"70\" height=\"78\" rx=\"30\"/><path d=\"M81 68v-3a19 19 0 0 1 38 0v3M100 90v26\"/><circle class=\"art-bright\" cx=\"100\" cy=\"128\" r=\"2\"/>",
   "questions": [
     {
-      "q": "Qu'est-ce qu'un ransomware ?",
+      "q": "Qu'est-ce qu'un ransomware (rançongiciel) ?",
       "a": [
-        "Un malware qui chiffre vos données et exige une rançon",
-        "Un antivirus gratuit",
-        "Un logiciel qui accélère l'ordinateur",
-        "Une sauvegarde automatique"
+        "Un faux antivirus qui te fait payer une licence inutile",
+        "Un malware qui affiche des publicités pour rapporter de l'argent",
+        "Un malware qui transforme ton PC en machine télécommandée",
+        "Un malware qui chiffre tes fichiers et exige une rançon"
       ],
-      "c": 0,
-      "e": "Un rançongiciel peut chiffrer, bloquer ou voler des données pour exercer une pression. Payer ne garantit pas leur récupération."
+      "c": 3,
+      "e": "Un rançongiciel chiffre, bloque ou vole des données pour exercer une pression. Payer ne garantit pas leur récupération. Les autres réponses décrivent un adware, un bot et un scareware."
     },
     {
       "q": "Le phishing est une technique visant principalement à :",
       "a": [
-        "Mettre à jour votre système",
-        "Voler vos informations via de faux sites ou emails",
-        "Accélérer votre connexion Internet",
-        "Nettoyer votre disque dur"
+        "Infecter les fichiers partagés sur un réseau local",
+        "Saturer un site de connexions pour le rendre inaccessible",
+        "Obtenir tes identifiants via de faux mails ou sites",
+        "Envoyer en masse des publicités que personne n'a demandées"
       ],
-      "c": 1,
-      "e": "Le phishing simule des sites ou emails légitimes pour tromper les utilisateurs et voler leurs identifiants ou données sensibles."
+      "c": 2,
+      "e": "Le phishing imite des sites ou messages légitimes pour voler identifiants ou données. Saturer un site, c'est un DDoS ; les publicités en masse, du spam."
     },
     {
       "q": "Qu'est-ce qu'un cheval de Troie (trojan) ?",
       "a": [
-        "Un protocole réseau sécurisé",
-        "Un système de chiffrement puissant",
-        "Un programme malveillant déguisé en logiciel légitime",
-        "Un outil d'administration réseau"
-      ],
-      "c": 2,
-      "e": "Les chevaux de Troie se déguisent en programmes inoffensifs pour s'installer, puis exécutent des actions malveillantes."
-    },
-    {
-      "q": "Une attaque DDoS (Distributed Denial of Service) consiste à :",
-      "a": [
-        "Interception de paquets réseau",
-        "Copier des données confidentielles",
-        "Déchiffrer des mots de passe par force brute",
-        "Saturer un serveur de requêtes pour le rendre inaccessible"
+        "Un programme qui chiffre les fichiers contre une rançon",
+        "Un malware qui se propage seul de machine en machine",
+        "Une faille encore inconnue de l'éditeur du logiciel",
+        "Un programme malveillant déguisé en logiciel utile"
       ],
       "c": 3,
-      "e": "Une DDoS inonde un serveur de milliers de requêtes simultanées depuis plusieurs machines, le rendant indisponible aux utilisateurs légitimes."
+      "e": "Comme dans la légende, le cheval de Troie se présente comme un logiciel inoffensif (jeu, outil gratuit…) pour se faire installer, puis agit en cachette. Celui qui se propage seul est un ver."
+    },
+    {
+      "q": "Une attaque DDoS (déni de service distribué) consiste à :",
+      "a": [
+        "Saturer un service de requêtes venant de nombreuses machines",
+        "Intercepter en secret les échanges entre deux appareils",
+        "Tester tous les mots de passe possibles sur un compte",
+        "Injecter des commandes dans la base de données d'un site"
+      ],
+      "c": 0,
+      "e": "Un DDoS inonde un serveur de requêtes envoyées depuis de nombreuses machines (souvent un botnet) pour le rendre indisponible. Les autres réponses décrivent l'homme du milieu, la force brute et l'injection SQL."
     },
     {
       "q": "Qu'est-ce qu'un keylogger ?",
       "a": [
-        "Un programme qui enregistre silencieusement tout ce que vous tapez",
-        "Un outil de sauvegarde automatique de fichiers",
-        "Un système de sauvegarde de fichiers",
-        "Un antivirus commercial"
+        "Un outil qui teste des mots de passe à grande vitesse",
+        "Un logiciel qui verrouille l'écran contre une rançon",
+        "Un programme qui enregistre ce que tu tapes au clavier",
+        "Un programme qui affiche des publicités intrusives"
       ],
-      "c": 0,
-      "e": "Un keylogger enregistre chaque frappe au clavier, permettant aux attaquants de voler des mots de passe et des données sensibles."
+      "c": 2,
+      "e": "Un keylogger enregistre chaque frappe, ce qui permet de voler mots de passe et messages. Le MFA limite l'intérêt d'un mot de passe ainsi volé."
     },
     {
       "q": "Un ver informatique (worm) se distingue d'un virus car il :",
       "a": [
-        "Est toujours inoffensif",
-        "Se propage seul sans avoir besoin d'un fichier hôte",
-        "Nécessite une interaction humaine pour se diffuser",
-        "Requiert un système d'exploitation spécifique"
+        "Ne peut infecter que les clés USB",
+        "Chiffre les fichiers au lieu de les effacer",
+        "Se cache au démarrage pour être invisible",
+        "Se propage seul, sans fichier hôte"
       ],
-      "c": 1,
-      "e": "Un ver peut se répliquer et se propager de manière autonome. Un virus se greffe à un fichier ou programme hôte ; les mécanismes de propagation varient."
+      "c": 3,
+      "e": "Un ver se réplique et se propage de manière autonome, par le réseau par exemple. Un virus se greffe à un fichier ou programme hôte. Se cacher dans le système est le propre d'un rootkit."
     },
     {
-      "q": "L'attaque Man-in-the-Middle (MitM) consiste à :",
+      "q": "L'attaque de l'homme du milieu (Man-in-the-Middle) consiste à :",
       "a": [
-        "Forcer un mot de passe",
-        "Inonder un réseau de paquets malveillants",
-        "S'interposer secrètement entre deux parties qui communiquent",
-        "Supprimer des fichiers système"
+        "Saturer un réseau de paquets pour le bloquer",
+        "S'interposer en secret entre deux parties qui communiquent",
+        "Se faire passer pour un collègue au téléphone",
+        "Profiter d'une faille de sécurité avant qu'elle soit corrigée par l'éditeur"
       ],
-      "c": 2,
-      "e": "Un attaquant MitM intercepte les communications entre deux parties pour espionner, modifier ou voler des données."
+      "c": 1,
+      "e": "L'attaquant intercepte les échanges pour les lire ou les modifier, par exemple via un faux Wi-Fi. HTTPS et les alertes de certificat sont là pour le détecter."
     },
     {
       "q": "Qu'est-ce qu'un botnet ?",
       "a": [
-        "Un service cloud sécurisé",
-        "Une application mobile de sécurité",
-        "Un réseau de robots aspirateurs connectés",
-        "Un réseau d'ordinateurs infectés contrôlés à distance par un pirate"
+        "Un réseau privé qui cache l'adresse des pirates",
+        "Un groupe de pirates qui coordonnent leurs attaques",
+        "Un outil qui bloque les robots sur un site web",
+        "Un réseau d'appareils infectés pilotés à distance"
       ],
       "c": 3,
-      "e": "Un botnet réunit des appareils compromis contrôlés à distance, dont parfois des objets connectés. Il peut servir à des attaques distribuées ou à l'envoi de messages frauduleux."
+      "e": "Un botnet réunit des ordinateurs ou objets connectés compromis, contrôlés à distance sans que leurs propriétaires le sachent. Il sert aux DDoS ou à l'envoi massif de messages frauduleux."
     },
     {
       "q": "Le spear phishing se distingue du phishing classique car il :",
       "a": [
-        "Cible une personne précise avec des informations personnalisées",
-        "Est plus facile à détecter",
-        "Utilise uniquement les SMS",
-        "Affiche des publicités malveillantes"
-      ],
-      "c": 0,
-      "e": "Le spear phishing personnalise l'attaque en utilisant des informations spécifiques sur la cible pour augmenter les chances de réussite."
-    },
-    {
-      "q": "Qu'est-ce que le social engineering ?",
-      "a": [
-        "Un outil de gestion réseau",
-        "Manipulation psychologique pour obtenir des informations confidentielles",
-        "Une méthode pour améliorer les réseaux sociaux",
-        "Un logiciel de communication"
-      ],
-      "c": 1,
-      "e": "Le social engineering exploite la psychologie humaine pour tromper les gens et les inciter à divulguer des informations sensibles."
-    },
-    {
-      "q": "Que désigne une vulnérabilité zero-day dans le contexte d'une attaque ?",
-      "a": [
-        "Un mot de passe expiré",
-        "Un virus qui disparaît à minuit",
-        "Une faille exploitée avant qu’un correctif soit disponible",
-        "Une sauvegarde quotidienne"
+        "Vise uniquement les dirigeants d'entreprise",
+        "Envoie le même message à des millions de personnes",
+        "Vise une personne précise avec des détails réels",
+        "Passe uniquement par des SMS frauduleux"
       ],
       "c": 2,
-      "e": "Le défenseur ne dispose pas encore d'un correctif pour cette faille au moment considéré. Des mesures de réduction d'exposition peuvent limiter le risque en attendant une correction."
+      "e": "Le spear phishing est personnalisé : nom, collègues, projets réels… ce qui le rend crédible. L'envoi massif identique, c'est le phishing classique ; viser spécialement les dirigeants s'appelle le « whaling », une forme particulière de spear phishing."
+    },
+    {
+      "q": "Qu'est-ce que l'ingénierie sociale ?",
+      "a": [
+        "Analyser les réseaux sociaux pour mieux les sécuriser",
+        "Créer de faux profils pour gagner des abonnés",
+        "Manipuler une personne pour obtenir des informations",
+        "Pirater un compte grâce à une faille technique du site"
+      ],
+      "c": 2,
+      "e": "L'ingénierie sociale exploite la confiance, l'urgence ou la peur plutôt qu'une faille technique. Les pirates s'en servent pour qu'on leur donne volontairement accès ou informations."
+    },
+    {
+      "q": "Que désigne une vulnérabilité « zero-day » ?",
+      "a": [
+        "Une faille exploitée avant qu'un correctif existe",
+        "Une attaque qui ne dure pas plus d'une journée",
+        "Un virus programmé pour s'activer à une date précise",
+        "Une faille corrigée le jour même de sa découverte"
+      ],
+      "c": 0,
+      "e": "« Zéro jour » : l'éditeur a eu zéro jour pour corriger la faille quand elle est exploitée. En attendant le correctif, on limite l'exposition. Un code qui s'active à une date précise est une « bombe logique »."
     },
     {
       "q": "Un rootkit est principalement conçu pour :",
       "a": [
-        "Sauvegarder les fichiers automatiquement",
-        "Améliorer les performances système",
-        "Nettoyer les fichiers temporaires",
-        "Se dissimuler dans le système et masquer d'autres malwares"
+        "Se cacher dans le système et masquer d'autres malwares",
+        "Enregistrer les frappes au clavier de l'utilisateur",
+        "Se propager tout seul d'un ordinateur à l'autre",
+        "Chiffrer tout le disque pour demander une rançon"
       ],
-      "c": 3,
-      "e": "Un rootkit se cache profondément dans le système (souvent au niveau de l'administrateur) pour camoufler d'autres logiciels malveillants."
+      "c": 0,
+      "e": "Un rootkit s'installe profondément (souvent avec les droits administrateur) pour devenir invisible et camoufler d'autres logiciels malveillants. Il est difficile à détecter : on réinstalle souvent le système."
     },
     {
       "q": "Le smishing est une variante de phishing qui utilise :",
       "a": [
+        "Des messages privés sur Instagram",
         "Des SMS frauduleux",
-        "Des vidéos piégées",
-        "Des emails professionnels usurpés",
-        "Les réseaux Wi-Fi publics"
+        "Des appels vocaux frauduleux",
+        "Des QR codes piégés"
       ],
-      "c": 0,
-      "e": "Smishing = SMS + Phishing. C'est l'envoi de messages texte frauduleux pour inciter les victimes à cliquer ou divulguer des infos."
+      "c": 1,
+      "e": "Smishing = SMS + phishing : faux colis, fausse amende, faux remboursement… Les appels, c'est le vishing ; les QR codes piégés, le « quishing »."
     },
     {
       "q": "Une injection SQL exploite principalement :",
       "a": [
-        "Une panne de disque",
-        "Une application qui intègre des données non fiables dans ses requêtes SQL",
-        "Un signal Wi-Fi faible",
-        "Un clavier débranché"
+        "Un formulaire envoyé sans chiffrement HTTPS",
+        "Un serveur de base de données sans pare-feu",
+        "Des saisies insérées telles quelles dans une requête",
+        "Un mot de passe administrateur trop simple et facile à deviner"
       ],
-      "c": 1,
-      "e": "Une entrée est interprétée comme une partie de la commande SQL. Des requêtes paramétrées séparent le code SQL des valeurs reçues."
+      "c": 2,
+      "e": "Si le site colle directement ce que tape l'utilisateur dans sa requête SQL, une saisie piégée devient une commande. Les requêtes paramétrées séparent le code SQL des valeurs reçues."
     },
     {
       "q": "Qu'est-ce qu'une attaque par force brute ?",
       "a": [
-        "Envoyer des milliers d'emails",
-        "Une attaque physique sur les serveurs",
-        "Tester automatiquement toutes les combinaisons pour craquer un mot de passe",
-        "Casser un câble réseau"
+        "Utiliser sur un site des identifiants volés ailleurs",
+        "Saturer le serveur de connexion jusqu'à le bloquer",
+        "Demander le mot de passe en se faisant passer pour le support",
+        "Essayer automatiquement de nombreuses combinaisons"
       ],
-      "c": 2,
-      "e": "La force brute essaie tous les mots de passe possibles jusqu'à trouver le bon. C'est lent mais peut réussir avec des mots de passe faibles."
+      "c": 3,
+      "e": "La force brute essaie des combinaisons jusqu'à trouver la bonne : efficace contre les mots de passe courts. Réutiliser des identifiants volés s'appelle le « credential stuffing »."
     },
     {
       "q": "Le vishing est une variante de phishing qui passe par :",
       "a": [
-        "Les clés USB abandonnées",
-        "Les messages instantanés",
-        "Les vidéos piégées",
-        "Les appels téléphoniques frauduleux"
+        "Les messages vidéo piégés",
+        "Les appels téléphoniques",
+        "Les SMS frauduleux",
+        "Les messageries instantanées"
       ],
-      "c": 3,
-      "e": "Vishing = Voice + Phishing. C'est l'ingénierie sociale par téléphone pour tromper les victimes et voler leurs données."
+      "c": 1,
+      "e": "Vishing = voice + phishing : un faux conseiller bancaire ou un faux technicien t'appelle pour obtenir tes codes. Raccroche et rappelle le numéro officiel."
     },
     {
       "q": "Un logiciel espion (spyware) est conçu pour :",
       "a": [
-        "Collecter et transmettre vos données à votre insu",
-        "Protéger votre vie privée",
-        "Optimiser votre connexion internet",
-        "Bloquer les pubs en ligne"
+        "Collecter tes données et les envoyer à ton insu",
+        "Bloquer ton écran jusqu'au paiement d'une rançon",
+        "Utiliser ton PC pour miner de la cryptomonnaie",
+        "Afficher des publicités pour générer des clics"
       ],
       "c": 0,
-      "e": "Un spyware s'installe discrètement pour surveiller votre activité et envoyer les données collectées à des tiers."
+      "e": "Un spyware surveille ton activité (sites, messages, position…) et transmet ces données à des tiers. Miner de la cryptomonnaie avec ton PC, c'est le « cryptojacking »."
     },
     {
       "q": "Qu'est-ce qu'un adware ?",
       "a": [
-        "Un outil d'administration réseau",
-        "Un logiciel qui affiche des publicités indésirables pour générer des revenus",
-        "Un antivirus publicitaire performant",
-        "Une extension de navigateur sécurisée"
+        "Un logiciel qui espionne ta webcam en arrière-plan",
+        "Un logiciel qui impose des publicités pour gagner de l'argent",
+        "Une extension qui chiffre toute ta navigation",
+        "Un logiciel qui bloque les publicités des sites web"
       ],
       "c": 1,
-      "e": "Un adware affiche des publicités intrusives et souvent redirige vers des sites malveillants pour générer des clics et des revenus."
+      "e": "Un adware affiche des publicités intrusives, change ta page d'accueil ou redirige vers des sites douteux. Il arrive souvent avec des logiciels gratuits téléchargés hors des sites officiels."
     },
     {
-      "q": "L'APT (Advanced Persistent Threat) désigne :",
+      "q": "Une APT (Advanced Persistent Threat) désigne :",
       "a": [
-        "Un type de sauvegarde automatique",
-        "Un antivirus très performant",
-        "Une attaque ciblée et prolongée, souvent d'origine étatique",
-        "Un protocole de sécurité réseau"
+        "Une attaque ciblée et durable, très organisée",
+        "Une attaque en masse contre des milliers de particuliers",
+        "Un virus très rapide qui infecte tout en quelques minutes",
+        "Un outil de test d'intrusion utilisé par les entreprises"
       ],
-      "c": 2,
-      "e": "Une APT est une attaque sophistiquée et durable menée par des acteurs compétents (hackers d'état, groupes organisés) visant des cibles précises."
+      "c": 0,
+      "e": "Une APT est menée par des groupes compétents (parfois liés à des États) qui s'installent discrètement pendant des mois chez une cible précise. C'est l'inverse d'une attaque rapide et massive."
     },
     {
-      "q": "Qu'est-ce que le 'drive-by download' ?",
+      "q": "Qu'est-ce qu'un « drive-by download » ?",
       "a": [
-        "Un service de streaming",
-        "Un téléchargement volontaire d'une application",
-        "Un logiciel de partage de fichiers",
-        "Un téléchargement automatique de malware lors de la visite d'un site piégé"
+        "Le téléchargement illégal de films ou de jeux",
+        "Un malware téléchargé juste en visitant un site piégé",
+        "Un vol de données sur les Wi-Fi captés en voiture",
+        "Un malware caché dans une appli installée volontairement"
       ],
-      "c": 3,
-      "e": "Un site compromis peut déclencher un téléchargement indésirable ou exploiter une faille du navigateur. Garder navigateur et système à jour réduit ce risque."
+      "c": 1,
+      "e": "Un site compromis peut exploiter une faille du navigateur pour installer un malware sans clic. Garder navigateur et système à jour réduit ce risque. Repérer les Wi-Fi en voiture s'appelle le « wardriving »."
     }
   ]
 }

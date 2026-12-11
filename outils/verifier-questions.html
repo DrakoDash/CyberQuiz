@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vérifier les questions — CyberQuiz</title>
+<style>
+  :root { color-scheme: light dark; --bg:#0f1220; --card:#181c2f; --txt:#e8ebff; --mut:#9aa3c7; --ok:#5ee0a0; --warn:#ffc46b; --bad:#ff7a8a; --line:#2a3050; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f4f6fb; --card:#fff; --txt:#1b2040; --mut:#5a6385; --ok:#14874f; --warn:#a86500; --bad:#c0263b; --line:#dfe3f0; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.5 system-ui, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .intro { color: var(--mut); margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline; }
+  .row h2 { font-size: 1.05rem; margin: 0; flex: 1 1 200px; }
+  .pill { font-weight: 600; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .lens { color: var(--mut); font-size: .9em; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; font-size: .9em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vérifier les questions</h1>
+  <p class="intro">Cette page relit tous les fichiers <code>questions/*.json</code> et signale les questions trop faciles à deviner : bonne réponse nettement plus longue (ou plus courte) que les autres, réponses en double, erreurs de format. Elle ne modifie rien.</p>
+  <div id="total" class="card">Chargement…</div>
+  <div id="out"></div>
+</main>
+<script>
+// Ajoute ici l'identifiant d'un nouveau quiz (même liste que dans site.js).
+const QUIZZES = ['debutant', 'pratiques', 'menaces', 'mdp', 'reseaux', 'wifi', 'vie-privee',
+  'ingenierie-sociale', 'reseaux-securite', 'avance', 'wifi-interactif', 'incident-response', 'quiz-final'];
+// Écart (en %) à partir duquel une bonne réponse est « nettement » plus longue ou plus courte.
+const ECART = 0.25;
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+
+async function check(id) {
+  const res = await fetch('../questions/' + id + '.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('fichier introuvable (' + res.status + ')');
+  const data = JSON.parse(await res.text());
+  const qs = data.questions || [];
+  let longest = 0, shortest = 0, slots = 0;
+  const notes = [];
+  qs.forEach((q, i) => {
+    const n = 'Q' + (i + 1);
+    if (!Array.isArray(q.a) || q.a.length < 2 || !Number.isInteger(q.c) || q.c < 0 || q.c >= q.a.length) {
+      notes.push({ cls: 'bad', text: n + ' : format incorrect ("a" ou "c").' }); return;
+    }
+    slots += 1 / q.a.length;
+    const lens = q.a.map(a => String(a).length);
+    const good = lens[q.c];
+    const others = lens.filter((_, k) => k !== q.c);
+    const maxO = Math.max(...others), minO = Math.min(...others);
+    if (good >= maxO) longest++;
+    if (good <= minO) shortest++;
+    if (good > maxO * (1 + ECART)) notes.push({ cls: 'warn', text: n + ' : bonne réponse nettement plus longue que les autres.', lens, q });
+    else if (good < minO * (1 - ECART)) notes.push({ cls: 'warn', text: n + ' : bonne réponse nettement plus courte que les autres.', lens, q });
+    const seen = new Set(q.a.map(a => String(a).trim().toLowerCase()));
+    if (seen.size !== q.a.length) notes.push({ cls: 'bad', text: n + ' : deux réponses identiques.' });
+    if (!q.e) notes.push({ cls: 'warn', text: n + ' : pas d’explication ("e").' });
+  });
+  return { id, title: data.titre || id, total: qs.length, longest, shortest, slots, notes };
+}
+
+function verdict(r) {
+  // Au hasard, la bonne réponse serait la plus longue environ « slots / total » du temps.
+  const base = r.total ? r.slots / r.total : 0;
+  const worst = Math.max(r.longest, r.shortest) / (r.total || 1);
+  if (worst > base + 0.2) return ['bad', 'À revoir'];
+  if (worst > base + 0.1) return ['warn', 'Moyen'];
+  return ['ok', 'Équilibré'];
+}
+
+(async () => {
+  const out = document.getElementById('out');
+  const rows = [];
+  let T = 0, L = 0, S = 0, B = 0;
+  for (const id of QUIZZES) {
+    const card = el('section', 'card');
+    try {
+      const r = await check(id);
+      T += r.total; L += r.longest; S += r.shortest; B += r.slots;
+      const [cls, label] = verdict(r);
+      const head = el('div', 'row');
+      head.append(el('h2', null, r.title + ' (' + id + ')'), el('span', 'pill ' + cls, label),
+        el('span', null, 'plus longue : ' + pct(r.longest, r.total) + ' %'),
+        el('span', null, 'plus courte : ' + pct(r.shortest, r.total) + ' %'),
+        el('span', 'lens', 'hasard ≈ ' + pct(r.slots, r.total) + ' %'));
+      card.append(head);
+      if (r.notes.length) {
+        const ul = el('ul');
+        r.notes.forEach(n => {
+          const li = el('li', n.cls, n.text);
+          if (n.lens) li.append(el('div', 'lens', n.q.q + ' — longueurs : ' + n.lens.join(' / ') + ' (bonne : ' + n.lens[n.q.c] + ')'));
+          ul.append(li);
+        });
+        card.append(ul);
+      }
+      rows.push(r);
+    } catch (err) {
+      card.append(el('h2', null, id), el('p', 'bad', 'Erreur : ' + err.message));
+    }
+    out.append(card);
+  }
+  const total = document.getElementById('total');
+  total.replaceChildren();
+  const [cls, label] = verdict({ total: T, longest: L, shortest: S, slots: B });
+  const row = el('div', 'row');
+  row.append(el('h2', null, 'Tous les quiz : ' + T + ' questions'), el('span', 'pill ' + cls, label),
+    el('span', null, 'plus longue : ' + pct(L, T) + ' %'), el('span', null, 'plus courte : ' + pct(S, T) + ' %'),
+    el('span', 'lens', 'hasard ≈ ' + pct(B, T) + ' %'));
+  total.append(row, el('p', 'lens', 'Objectif : que la bonne réponse ne soit pas plus souvent la plus longue (ni la plus courte) que si on tirait au hasard. Les quelques avertissements isolés sont acceptables ; c’est la tendance générale qui compte. La position (A, B, C…) n’a pas d’importance : elle est mélangée à chaque partie.'));
+})();
+</script>
+</body>
+</html>

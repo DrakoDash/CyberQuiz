@@ -128,14 +128,22 @@
     // Si les questions changent, l'ancienne partie en cours est abandonnée proprement.
     const signature = JSON.stringify(questions);
 
-    function freshState() {
-      const order = questions.map((_, i) => i);
-      // Fisher-Yates : chaque question apparaît une seule fois.
-      if (isFinal) for (let i = order.length - 1; i > 0; i--) {
+    function shuffled(list) {
+      // Fisher-Yates : chaque élément apparaît une seule fois.
+      for (let i = list.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [order[i], order[j]] = [order[j], order[i]];
+        [list[i], list[j]] = [list[j], list[i]];
       }
-      return { version: 1, signature, order, cur: 0,
+      return list;
+    }
+    function freshState() {
+      // En mode validation, l'ordre des questions est aussi mélangé.
+      const order = questions.map((_, i) => i);
+      if (isFinal) shuffled(order);
+      // L'ordre des réponses change aussi à chaque partie : la position ou la
+      // longueur d'une réponse ne doit jamais trahir la bonne.
+      const perm = order.map(index => shuffled(questions[index].a.map((_, i) => i)));
+      return { version: 2, signature, order, perm, cur: 0,
         answers: questions.map(() => null), locked: questions.map(() => false), finished: false };
     }
     function storageError() {
@@ -146,9 +154,12 @@
       try {
         const s = JSON.parse(localStorage.getItem(sessionKey));
         const n = questions.length;
-        if (!s || s.version !== 1 || s.signature !== signature ||
+        if (!s || s.version !== 2 || s.signature !== signature ||
             !Array.isArray(s.order) || s.order.length !== n || new Set(s.order).size !== n ||
             !s.order.every(i => Number.isInteger(i) && i >= 0 && i < n) ||
+            !Array.isArray(s.perm) || s.perm.length !== n || !s.perm.every((p, i) => Array.isArray(p) &&
+              p.length === questions[s.order[i]].a.length && new Set(p).size === p.length &&
+              p.every(k => Number.isInteger(k) && k >= 0 && k < p.length)) ||
             !Number.isInteger(s.cur) || s.cur < 0 || s.cur >= n ||
             !Array.isArray(s.answers) || s.answers.length !== n ||
             !s.answers.every((a, i) => a === null || (Number.isInteger(a) && a >= 0 && a < questions[s.order[i]].a.length)) ||
@@ -187,7 +198,8 @@
       $('scenario').textContent = q.scenario ? 'Situation : ' + q.scenario : '';
       $('ansBox').replaceChildren();
       const locked = isFinal && state.locked[state.cur];
-      q.a.forEach((answer, i) => {
+      state.perm[state.cur].forEach((i, pos) => {
+        const answer = q.a[i];
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'answer-btn' + (state.answers[state.cur] === i ? ' selected' : '');
@@ -198,13 +210,13 @@
           else if (state.answers[state.cur] === i) button.classList.add('wrong');
         }
         const badge = document.createElement('span'); badge.className = 'answer-badge';
-        badge.textContent = String.fromCharCode(65 + i); badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = String.fromCharCode(65 + pos); badge.setAttribute('aria-hidden', 'true');
         const text = document.createElement('span'); text.textContent = answer;
         button.append(badge, text);
         button.onclick = () => {
           if (state.finished || (isFinal && state.locked[state.cur])) return;
           state.answers[state.cur] = i; save();
-          renderQuestion(); $('ansBox').children[i].focus();
+          renderQuestion(); $('ansBox').children[pos].focus();
         };
         $('ansBox').append(button);
       });

@@ -194,7 +194,7 @@
        summary(rép)→ résumé de la réponse dans la correction
    ============================================================ */
 const quizId = 'simulation';
-const VERSION = 'simulation-v1';
+const VERSION = 'simulation-v2';
 const $ = id => document.getElementById(id);
 
 /* Petit créateur d'éléments : h('div', {class:'x'}, enfant1, enfant2) */
@@ -618,31 +618,31 @@ const simPwd = {
 const steps = [
   { type:'qcm', scenario:'8 h 45. Premier jour d’alternance chez NovaTech, une PME de 40 salariés.',
     q:'Le technicien te remet un mot de passe provisoire pour ta session. Que fais-tu en premier ?',
-    a:['Je le garde, il a été choisi par un professionnel', 'Je le remplace dès la première connexion par un mot de passe que je suis seul(e) à connaître', 'Je le note sur un post-it sous le clavier pour ne pas l’oublier', 'Je l’envoie à mon tuteur pour qu’il le connaisse aussi'],
-    c:1, e:'Un mot de passe provisoire est connu d’au moins une autre personne. On le remplace dès la première connexion par un secret personnel, idéalement rangé dans un gestionnaire de mots de passe.' },
+    a:['Je le garde : un technicien l’a choisi exprès pour moi', 'Je le note sous le clavier pour ne pas l’oublier', 'Je le garde et j’active la double authentification', 'Je le remplace dès ma première connexion par un secret à moi'],
+    c:3, e:'Un mot de passe provisoire est connu d’au moins une autre personne. On le remplace dès la première connexion par un secret personnel, idéalement rangé dans un gestionnaire de mots de passe.' },
   simMail,
   { type:'qcm',
     q:'Une pièce jointe s’appelle « Facture_Mars.pdf.exe ». De quoi s’agit-il réellement ?',
-    a:['D’un PDF compressé', 'D’un programme exécutable déguisé en PDF', 'D’une facture signée électroniquement', 'D’un PDF protégé par mot de passe'],
+    a:['D’un PDF compressé pour prendre moins de place', 'D’un programme déguisé en PDF', 'D’un PDF signé électroniquement par l’expéditeur', 'D’un PDF qui s’ouvre avec un lecteur spécial'],
     c:1, e:'C’est la dernière extension qui compte : .exe = programme. Windows masque souvent les extensions connues, on ne voit alors que « Facture_Mars.pdf ». Afficher les extensions aide à repérer ce piège.' },
   simFiles,
   simTasks,
   { type:'qcm',
     q:'Tu viens d’isoler le processus suspect. Quelle est la bonne suite ?',
-    a:['Je redémarre et je n’en parle à personne, c’est réglé', 'Je débranche le PC du réseau (câble et Wi-Fi) et je préviens immédiatement le service informatique', 'Je supprime moi-même tous les fichiers récents', 'J’installe un antivirus trouvé sur un forum'],
-    c:1, e:'Couper le réseau limite la propagation et l’envoi de données. Prévenir tout de suite le service informatique permet d’analyser, de conserver les traces et de vérifier les autres postes. Supprimer des fichiers soi-même efface des preuves.' },
+    a:['Je coupe le réseau et je préviens le service informatique', 'Je redémarre le PC, ça suffit à arrêter le processus', 'Je lance une analyse antivirus complète puis je reprends mon travail', 'Je supprime moi-même les fichiers récents suspects'],
+    c:0, e:'Couper le réseau limite la propagation et l’envoi de données. Prévenir tout de suite le service informatique permet d’analyser, de conserver les traces et de vérifier les autres postes. Redémarrer ou supprimer des fichiers soi-même efface des preuves, et un antivirus ne suffit pas à dire que tout est réglé.' },
   simCompose,
   simShare,
   { type:'qcm', scenario:'Tu termines un envoi depuis un café, sur le Wi-Fi gratuit « Cafe_Free_WiFi », sans mot de passe.',
     q:'Quelle est la meilleure option pour travailler en sécurité ?',
-    a:['Je me connecte directement : les sites sont en HTTPS, tout est protégé', 'J’utilise le partage de connexion de mon téléphone ou le VPN de l’entreprise', 'Je demande le mot de passe du Wi-Fi au serveur, ça le rend sûr', 'Je m’assois dos au mur pour que personne ne voie mon écran'],
-    c:1, e:'Un Wi-Fi ouvert peut être imité par un faux point d’accès. Le partage de connexion mobile ou le VPN de l’entreprise protègent tout le trafic. Le HTTPS protège le contenu des sites, mais pas les faux portails ni toutes les applications.' },
+    a:['Je me connecte : les sites en HTTPS protègent déjà tout', 'Je demande le mot de passe du Wi-Fi au serveur du café', 'J’utilise le partage 4G de mon téléphone ou le VPN', 'Je me connecte, mais seulement en navigation privée'],
+    c:2, e:'Un Wi-Fi ouvert peut être imité par un faux point d’accès. Le partage de connexion mobile ou le VPN de l’entreprise protègent tout le trafic. Le HTTPS protège le contenu des sites, mais pas les faux portails ni toutes les applications, et la navigation privée ne chiffre rien.' },
   simBrowser,
   simPwd,
   { type:'qcm', scenario:'17 h 30. Ta journée se termine, mais tu dois d’abord passer 10 minutes en réunion.',
     q:'Tu quittes ton poste quelques minutes. Que fais-tu ?',
-    a:['Rien, je reviens vite', 'Je verrouille ma session (touche Windows + L)', 'J’éteins seulement l’écran', 'Je ferme ma messagerie'],
-    c:1, e:'Une session ouverte permet à n’importe qui d’agir en ton nom en quelques secondes. Windows + L verrouille instantanément ; éteindre l’écran ne protège rien.' }
+    a:['Rien, je reviens dans quelques minutes', 'J’éteins l’écran pour que personne ne voie rien', 'Je ferme ma messagerie et mes documents', 'Je verrouille ma session (Windows + L)'],
+    c:3, e:'Une session ouverte permet à n’importe qui d’agir en ton nom en quelques secondes. Windows + L verrouille instantanément ; éteindre l’écran ne protège rien.' }
 ];
 
 /* ============================================================

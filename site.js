@@ -152,6 +152,7 @@ function findResume() {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(`cyberquiz_session_${q.key}`)); } catch { /* ignoré */ }
     if (!s || s.finished || !Array.isArray(s.answers) || !Number.isInteger(s.cur)) return;
+    if (s.version === 1 || s.version === 'simulation-v1') return; // anciennes parties, remises à zéro par la Beta 3.1
     if (!s.answers.some(a => a !== null)) return;               // page ouverte mais aucune réponse
     inProgress.push({ q, cur: Math.min(s.cur, s.answers.length - 1), total: s.answers.length });
   });

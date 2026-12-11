@@ -22,152 +22,152 @@
     {
       "q": "Comment gérer de nombreux comptes en limitant les risques ?",
       "a": [
-        "Utiliser un gestionnaire et un mot de passe long et unique par compte",
-        "Réutiliser un seul mot de passe",
-        "Envoyer ses mots de passe par messagerie"
+        "Un gestionnaire et un mot de passe unique par compte",
+        "Des variantes d'un même mot de passe selon le site",
+        "Un seul mot de passe très long et complexe pour tous les comptes"
       ],
       "c": 0,
-      "e": "Un gestionnaire aide à créer et conserver des secrets différents. Protège son coffre avec un secret principal robuste et une authentification multifacteur si possible."
+      "e": "Un gestionnaire aide à créer et conserver des secrets différents. Un mot de passe unique, même long, ou ses variantes prévisibles tombent tous ensemble en cas de fuite. Protège le coffre avec un secret principal robuste et le MFA."
     },
     {
       "q": "Avant de cliquer sur un lien reçu par message, quelle vérification est essentielle ?",
       "a": [
-        "Cliquer pour voir si le site semble normal",
-        "Vérifier l'expéditeur et survoler le lien pour voir l'URL réelle",
-        "Le partager avec vos amis pour avoir leur avis"
+        "Le logo officiel en haut du message",
+        "L'expéditeur réel et l'adresse exacte du lien",
+        "L'absence de fautes d'orthographe dans le texte"
       ],
       "c": 1,
-      "e": "Les fraudeurs imitent l'apparence de sites officiels. Toujours vérifier l'adresse URL complète avant de cliquer."
+      "e": "Les fraudeurs savent écrire sans fautes et copier les logos. Ce qui compte : qui a vraiment envoyé le message, et où mène réellement le lien (survole-le pour voir l'URL)."
     },
     {
       "q": "Pourquoi installer les mises à jour dès qu'elles sont disponibles ?",
       "a": [
-        "C'est principalement pour changer le design du logiciel",
-        "Elles servent à supprimer les fichiers trop anciens",
-        "Elles corrigent des failles de sécurité exploitées par les pirates"
+        "Elles corrigent des failles connues des pirates",
+        "Elles suppriment les virus déjà installés",
+        "Elles accélèrent le système en libérant de la place"
       ],
-      "c": 2,
-      "e": "Les correctifs de sécurité sont votre première défense contre les nouvelles menaces. Un système non à jour est vulnérable."
+      "c": 0,
+      "e": "Une fois un correctif publié, les pirates savent quelle faille viser : un système non à jour devient une cible facile. Une mise à jour ne nettoie pas une infection existante."
     },
     {
       "q": "Tu dois faire une opération sensible sur un Wi-Fi public inconnu. Quel réflexe adopter ?",
       "a": [
-        "Privilégier une connexion de confiance et vérifier HTTPS",
-        "Ignorer les alertes de certificat",
-        "Désactiver le pare-feu"
+        "Passer par une connexion de confiance (4G, VPN)",
+        "Accepter l'alerte de certificat pour continuer",
+        "Utiliser la navigation privée du navigateur"
       ],
       "c": 0,
-      "e": "Un point d'accès peut être malveillant. HTTPS protège les échanges chiffrés ; un VPN de confiance peut ajouter un tunnel jusqu'à son serveur, sans garantir que les sites visités sont honnêtes."
+      "e": "La navigation privée n'efface que l'historique local : elle ne protège pas le réseau. Une alerte de certificat peut signaler une interception. Un VPN de confiance chiffre le trafic jusqu'à son serveur, sans rendre les sites visités honnêtes."
     },
     {
-      "q": "Que faire face à un email suspect d'une administration demandant une action urgente ?",
+      "q": "Que faire face à un email d'une administration qui exige une action urgente ?",
       "a": [
-        "Répondre pour demander s'il s'agit d'une erreur",
-        "Signaler l'email comme tentative de phishing",
-        "Cliquer sur la pièce jointe pour vérifier les détails"
-      ],
-      "c": 1,
-      "e": "Ne te fie pas au nom affiché ni à l'urgence. Vérifie la demande via le site officiel ou un numéro déjà connu, puis signale le message suspect."
-    },
-    {
-      "q": "Pour protéger votre vie privée sur les réseaux sociaux, il est préférable de :",
-      "a": [
-        "Partager votre localisation en temps réel",
-        "Publier des photos de vos documents d'identité",
-        "Limiter la visibilité de vos infos aux personnes que vous connaissez"
+        "Ouvrir la pièce jointe en aperçu, sans l'enregistrer",
+        "Répondre au mail pour demander une confirmation écrite",
+        "Vérifier sur le site officiel, puis signaler le mail"
       ],
       "c": 2,
-      "e": "Moins vous exposez de données personnelles, moins vous donnez d'indices aux pirates pour vous cibler ou vous usurper."
+      "e": "Ne te fie ni au nom affiché ni à l'urgence. Répondre renseigne l'escroc, et une pièce jointe piégée peut agir même en aperçu. Passe par le site officiel ou un numéro déjà connu."
+    },
+    {
+      "q": "Pour protéger ta vie privée sur les réseaux sociaux, il est préférable de :",
+      "a": [
+        "Réserver tes publications aux personnes que tu connais",
+        "Garder un profil public mais sans photo de toi",
+        "Accepter les inconnus qui ont des amis en commun"
+      ],
+      "c": 0,
+      "e": "Moins tu exposes d'informations, moins tu donnes d'indices pour te cibler ou t'usurper. Des « amis en commun » ne prouvent rien : les faux profils les collectionnent."
     },
     {
       "q": "Pourquoi verrouiller son écran même pour une courte absence ?",
       "a": [
-        "Pour empêcher un accès physique direct à vos données privées",
-        "C'est uniquement pour l'apparence de l'écran d'accueil",
-        "Cela sert principalement à économiser la batterie"
-      ],
-      "c": 0,
-      "e": "Verrouiller la session limite l'accès direct aux fichiers et aux comptes par une personne passant près de ton appareil."
-    },
-    {
-      "q": "Meilleur réflexe si vous avez un doute sur la sécurité d'une application ?",
-      "a": [
-        "L'ignorer et continuer à l'utiliser normalement",
-        "Demander conseil à un expert ou faire une recherche en ligne",
-        "La télécharger quand même pour tester ses fonctionnalités"
+        "Pour fermer les applis ouvertes et éviter les bugs",
+        "Pour que personne n'agisse avec tes comptes",
+        "Pour que l'antivirus lance une analyse"
       ],
       "c": 1,
-      "e": "La prudence est la règle d'or en cybersécurité : en cas de doute, on ne télécharge pas et on vérifie d'abord."
+      "e": "Quelques secondes suffisent à une personne de passage pour lire, envoyer un message ou installer quelque chose à ta place. Le verrouillage ne ferme pas les applis et ne lance pas d'analyse."
     },
     {
-      "q": "À quoi servent principalement les sauvegardes régulières de vos données ?",
+      "q": "Meilleur réflexe si tu as un doute sur la sécurité d'une application ?",
       "a": [
-        "À encombrer inutilement vos disques durs",
-        "À supprimer automatiquement les fichiers les plus anciens",
-        "À récupérer vos fichiers en cas de panne, vol ou cyberattaque"
+        "L'installer puis la supprimer si elle semble bizarre",
+        "Lui faire confiance si elle a plus de 4 étoiles",
+        "Ne pas l'installer avant d'avoir vérifié l'éditeur"
       ],
       "c": 2,
-      "e": "Des copies séparées, dont une hors ligne ou protégée contre la modification, limitent les pertes. Teste leur restauration : une sauvegarde inutilisable ne permet pas de récupérer tes fichiers."
+      "e": "En cas de doute, on vérifie avant d'installer : une appli malveillante peut agir dès son installation. Les notes et avis peuvent être achetés ou faux."
+    },
+    {
+      "q": "À quoi servent principalement les sauvegardes régulières ?",
+      "a": [
+        "À libérer de la place sur le disque principal",
+        "À protéger l'ordinateur contre les virus",
+        "À retrouver tes fichiers après une panne ou une attaque"
+      ],
+      "c": 2,
+      "e": "Des copies séparées, dont une hors ligne ou protégée contre la modification, limitent les pertes. Une sauvegarde ne bloque pas les virus. Teste la restauration : une sauvegarde inutilisable ne sert à rien."
     },
     {
       "q": "Où chercher une application mobile en priorité ?",
       "a": [
-        "Dans une boutique officielle, en vérifiant son éditeur et ses permissions",
-        "Sur un lien publicitaire inconnu",
-        "Dans une pièce jointe reçue au hasard"
+        "Dans la boutique officielle, en vérifiant l'éditeur",
+        "Sur le site qui propose gratuitement la version premium",
+        "Sur un forum qui partage directement le fichier APK"
       ],
       "c": 0,
-      "e": "Une source officielle réduit les risques sans les supprimer. Vérifie aussi l'éditeur, les autorisations demandées et les mises à jour."
+      "e": "Une source officielle réduit les risques sans les supprimer. Les versions « premium gratuites » et les fichiers APK partagés sont un moyen classique de diffuser des malwares."
     },
     {
-      "q": "Face à un pop-up indiquant que votre PC est infecté, que faire ?",
+      "q": "Une fenêtre surgit : « Ton PC est infecté, appelle ce numéro ». Que fais-tu ?",
       "a": [
-        "Cliquer sur le bouton proposé pour nettoyer le PC",
-        "Fermer immédiatement la fenêtre sans rien télécharger",
-        "Donner ses informations pour recevoir de l'aide à distance"
+        "Appeler le numéro pour avoir de l'aide",
+        "Lancer l'outil de nettoyage proposé par la page",
+        "Fermer la page sans cliquer sur ses boutons"
       ],
-      "c": 1,
-      "e": "Ces fenêtres pop-up sont presque toujours des pièges conçus pour vous faire installer de vrais virus."
+      "c": 2,
+      "e": "C'est une arnaque au faux support technique : le « technicien » veut prendre la main sur ton PC ou te faire payer. Un vrai antivirus n'affiche pas de numéro à appeler dans une page web."
     },
     {
       "q": "À quoi sert un gestionnaire de mots de passe ?",
       "a": [
-        "À envoyer tes codes à tous tes contacts",
-        "À empêcher toute attaque à lui seul",
-        "À générer et conserver des secrets longs et uniques"
+        "À changer tous tes mots de passe tout seul, chaque mois",
+        "À créer et retenir un mot de passe différent par site",
+        "À remplacer complètement la double authentification"
       ],
-      "c": 2,
-      "e": "Il permet d'avoir un secret différent par service sans tous les mémoriser. Il complète les autres protections, notamment le MFA."
+      "c": 1,
+      "e": "Il permet d'avoir un secret unique par service sans tous les mémoriser. Il complète les autres protections, notamment le MFA, mais ne les remplace pas."
     },
     {
       "q": "Quand faut-il changer le mot de passe d'un compte important ?",
       "a": [
-        "Dès que vous soupçonnez une fuite de données ou un accès suspect",
-        "Seulement une fois par an",
-        "Il ne faut jamais le changer pour ne pas l'oublier"
-      ],
-      "c": 0,
-      "e": "Depuis un appareil sain, change le secret compromis et ceux réutilisés ailleurs. Révoque les sessions inconnues, vérifie les moyens de récupération et active le MFA."
-    },
-    {
-      "q": "Au travail, quel est le bon comportement vis-à-vis de votre session ?",
-      "a": [
-        "Laisser son poste ouvert pour que les collègues puissent aider",
-        "Verrouiller systématiquement sa session dès que l'on quitte son bureau",
-        "Partager ses identifiants avec son binôme pour plus d'efficacité"
-      ],
-      "c": 1,
-      "e": "Verrouiller la session empêche qu'une autre personne utilise facilement tes accès pendant ton absence. Ne partage pas tes identifiants."
-    },
-    {
-      "q": "Si vous trouvez une clé USB inconnue sur un parking, que faites-vous ?",
-      "a": [
-        "La brancher sur votre ordinateur par curiosité",
-        "La jeter directement à la poubelle sans réfléchir",
-        "La remettre au service informatique ou ne pas l'utiliser"
+        "Tous les mois, même s'il ne s'est rien passé",
+        "Seulement quand le site t'y oblige",
+        "Dès qu'une fuite ou une connexion suspecte apparaît"
       ],
       "c": 2,
-      "e": "Une clé USB abandonnée est une technique classique (baiting) pour infiltrer un malware dans un réseau d'entreprise."
+      "e": "Depuis un appareil sain, change le secret compromis et ceux réutilisés ailleurs, déconnecte les sessions inconnues et active le MFA. Les changements forcés sans raison poussent à des variantes prévisibles."
+    },
+    {
+      "q": "Au travail, quel est le bon comportement vis-à-vis de ta session ?",
+      "a": [
+        "La laisser ouverte si tu restes dans la salle",
+        "La verrouiller dès que tu quittes ton poste",
+        "La prêter à ton binôme s'il en a besoin"
+      ],
+      "c": 1,
+      "e": "Verrouiller empêche qu'une autre personne utilise tes accès pendant ton absence. Tout ce qui est fait depuis ta session est enregistré à ton nom : ne partage pas tes identifiants."
+    },
+    {
+      "q": "Tu trouves une clé USB inconnue sur un parking. Que fais-tu ?",
+      "a": [
+        "La brancher sur un PC sans réseau pour voir son contenu",
+        "La confier au service informatique sans la brancher",
+        "L'analyser avec l'antivirus avant de l'ouvrir"
+      ],
+      "c": 1,
+      "e": "Une clé piégée peut agir dès qu'elle est branchée, par exemple en se faisant passer pour un clavier. Ni l'antivirus ni un PC isolé ne suffisent : c'est la technique du « baiting »."
     }
   ]
 }
