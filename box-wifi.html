@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<title>Configurer sa box Wi-Fi — CyberQuiz</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CyberQuiz">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Configurer sa box Wi-Fi — CyberQuiz">
+<meta property="og:description" content="Mise en situation interactive de cybersécurité : configurer sa box Internet, sécuriser le Wi-Fi, repérer un intrus et ouvrir un port sans risque.">
+<meta property="og:url" content="https://drakodash.github.io/CyberQuiz/box-wifi.html">
+<meta property="og:image" content="https://drakodash.github.io/CyberQuiz/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CyberQuiz — quiz et mises en situation pour apprendre la cybersécurité">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drakodash.github.io/CyberQuiz/box-wifi.html">
+<meta name="description" content="Mise en situation interactive de cybersécurité : configurer sa box Internet, sécuriser le Wi-Fi, repérer un intrus et ouvrir un port sans risque.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="quiz-engine.css">
+<style>
+:root { --theme-rgb: 99, 216, 242; --accent2: #5b8cff; }
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* ============================================================
+   MISES EN SITUATION — fenêtres simulées
+   ============================================================ */
+.sim-zone { display:block; }
+.step-kind { display:inline-flex; align-items:center; gap:6px; margin:0 0 10px; padding:4px 9px; border-radius:5px; font:600 .62rem/1.4 ui-monospace,monospace; letter-spacing:1.4px; text-transform:uppercase; }
+.step-kind.is-sim { color:#08110b; background:var(--accent); }
+.step-kind.is-qcm { color:var(--accent); border:1px solid var(--border); }
+
+.sim { border:1px solid rgba(255,255,255,.10); border-radius:14px; overflow:hidden; background:#0a1020; box-shadow:0 14px 40px #0005; }
+.sim-bar { display:flex; align-items:center; gap:12px; padding:9px 14px; background:#121a30; border-bottom:1px solid rgba(255,255,255,.07); font-size:.76rem; color:#aab6ca; }
+.sim-dots { display:flex; gap:6px; }
+.sim-dots i { width:10px; height:10px; border-radius:50%; background:#ff6b6b; display:block; }
+.sim-dots i:nth-child(2) { background:#f7c948; }
+.sim-dots i:nth-child(3) { background:#5ad17a; }
+.sim-title { font-weight:600; letter-spacing:.3px; }
+.sim-body { padding:0; }
+.sim-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid rgba(255,255,255,.06); font-size:.78rem; color:#9fb0c7; }
+.sim-hint { font-size:.75rem; color:#8fa0b8; margin:10px 2px 0; }
+.sim button { font-family:inherit; }
+.sim .ok-mark { color:var(--success); font-weight:700; }
+.sim .ko-mark { color:#ff8686; font-weight:700; }
+
+/* Messagerie */
+.mail { display:grid; grid-template-columns:260px 1fr; min-height:330px; }
+.mail-list { border-right:1px solid rgba(255,255,255,.07); display:flex; flex-direction:column; }
+.mail-item { text-align:left; background:none; border:0; border-bottom:1px solid rgba(255,255,255,.05); color:#dce5f2; padding:11px 13px; cursor:pointer; display:grid; gap:2px; position:relative; }
+.mail-item:hover { background:rgba(var(--theme-rgb),.05); }
+.mail-item.active { background:rgba(var(--theme-rgb),.10); box-shadow:inset 3px 0 var(--accent); }
+.mail-item.correct { box-shadow:inset 3px 0 var(--success); }
+.mail-item.wrong { box-shadow:inset 3px 0 #ff8686; }
+.mail-from { font-weight:600; font-size:.82rem; display:flex; justify-content:space-between; gap:8px; }
+.mail-time { font-weight:400; color:#8292a8; font-size:.7rem; }
+.mail-subj { font-size:.76rem; color:#aebbd0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mail-tag { justify-self:start; margin-top:4px; font-size:.64rem; padding:2px 7px; border-radius:99px; border:1px solid; }
+.mail-tag.phish { color:#ffb36b; border-color:#ffb36b66; }
+.mail-tag.legit { color:var(--success); border-color:rgba(77,255,145,.4); }
+.mail-view { padding:18px 20px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+.mail-view h3 { margin:0; font-size:1rem; }
+.mail-meta { font-size:.76rem; color:#9fb0c7; word-break:break-all; }
+.mail-meta strong { color:#dce5f2; }
+.mail-text p { margin:0 0 8px; font-size:.86rem; line-height:1.6; color:#d3dceb; }
+.mail-link { align-self:flex-start; padding:9px 14px; border-radius:8px; border:0; background:#2d6cdf; color:#fff; font-weight:600; font-size:.82rem; cursor:pointer; }
+.statusbar { font:.72rem/1.4 ui-monospace,monospace; color:#9fb0c7; background:#060a14; border:1px solid rgba(255,255,255,.07); border-radius:6px; padding:6px 9px; min-height:28px; word-break:break-all; }
+.statusbar.warn { color:#ffd166; }
+.mail-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:8px; }
+.mail-why { font-size:.8rem; line-height:1.55; padding:10px 12px; border-radius:8px; background:rgba(var(--theme-rgb),.06); border:1px solid var(--border); }
+.mail-empty { margin:auto; color:#8292a8; font-size:.85rem; text-align:center; }
+
+/* Boutons génériques des simulations */
+.sbtn { padding:8px 13px; border-radius:8px; border:1px solid rgba(255,255,255,.14); background:#ffffff08; color:#dce5f2; font-size:.8rem; cursor:pointer; }
+.sbtn:hover:not(:disabled) { border-color:rgba(var(--theme-rgb),.6); }
+.sbtn[aria-pressed="true"] { border-color:var(--accent); background:rgba(var(--theme-rgb),.14); color:#fff; }
+.sbtn.danger[aria-pressed="true"] { border-color:#ffb36b; background:#ffb36b22; }
+.sbtn:disabled { cursor:default; opacity:.6; }
+
+/* Tableaux (explorateur, gestionnaire des tâches) */
+.sim-table { width:100%; border-collapse:collapse; font-size:.8rem; }
+.sim-table th { text-align:left; font-weight:500; color:#8fa0b8; font-size:.7rem; padding:8px 12px; border-bottom:1px solid rgba(255,255,255,.07); background:#0d1426; }
+.sim-table td { padding:9px 12px; border-bottom:1px solid rgba(255,255,255,.04); color:#d3dceb; }
+.sim-table tr.row { cursor:pointer; }
+.sim-table tr.row:hover td { background:rgba(var(--theme-rgb),.04); }
+.sim-table tr.row.active td { background:rgba(var(--theme-rgb),.10); }
+.sim-table tr.row.correct td:first-child { box-shadow:inset 3px 0 var(--success); }
+.sim-table tr.row.wrong td:first-child { box-shadow:inset 3px 0 #ff8686; }
+.sim-table input { accent-color:var(--accent); width:16px; height:16px; cursor:pointer; }
+.fname { display:flex; align-items:center; gap:8px; }
+.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.cpu-hot { color:#ff8686; font-weight:700; }
+.props { padding:12px 14px; font-size:.78rem; display:grid; grid-template-columns:auto 1fr; gap:4px 14px; background:#0d1426; border-top:1px solid rgba(255,255,255,.07); }
+.props dt { color:#8fa0b8; }
+.props dd { margin:0; color:#dce5f2; word-break:break-all; }
+.table-wrap { overflow-x:auto; }
+.switch { display:inline-flex; align-items:center; gap:7px; cursor:pointer; }
+.switch input { accent-color:var(--accent); width:16px; height:16px; }
+
+/* Rédaction d'un mail */
+.compose { padding:14px; display:grid; gap:8px; }
+.c-row { display:grid; grid-template-columns:52px 1fr; align-items:center; gap:10px; min-height:44px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.06); }
+.c-row > span { color:#8fa0b8; font-size:.8rem; }
+.c-zone { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.chip { display:inline-flex; gap:6px; align-items:center; padding:6px 11px; border-radius:99px; background:rgba(var(--theme-rgb),.14); border:1px solid var(--accent); font-size:.78rem; color:#fff; }
+.c-body { font-size:.84rem; line-height:1.6; color:#c9d3e3; padding:8px 0; }
+.attach-pick { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; }
+.attach-pick .sbtn { text-align:left; display:flex; gap:9px; align-items:center; padding:10px 12px; }
+.attach-pick small { display:block; color:#8fa0b8; font-size:.7rem; }
+
+/* Partage de fichier */
+.share { padding:14px; display:grid; gap:14px; }
+.share-file { display:flex; gap:12px; align-items:center; padding:10px 12px; border-radius:10px; background:#ffffff06; border:1px solid rgba(255,255,255,.08); font-size:.82rem; }
+.share-file .big { font-size:1.7rem; }
+.badge-conf { font-size:.62rem; padding:2px 7px; border-radius:4px; color:#ffb36b; border:1px solid #ffb36b66; margin-left:6px; }
+.opt-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; }
+.opt-grid .sbtn { text-align:left; padding:11px 12px; line-height:1.45; }
+.opt-grid .sbtn strong { display:block; font-size:.82rem; }
+.opt-grid .sbtn small { color:#8fa0b8; font-size:.7rem; }
+.set-row { display:grid; gap:6px; }
+.set-row > span { font-size:.76rem; color:#9fb0c7; }
+.seg { display:flex; flex-wrap:wrap; gap:6px; }
+.settings { display:grid; gap:12px; padding:12px; border-radius:10px; border:1px dashed rgba(255,255,255,.12); }
+
+/* Navigateur */
+.browser-url { flex:1; min-width:0; display:flex; align-items:center; gap:8px; background:#060a14; border:1px solid rgba(255,255,255,.08); border-radius:99px; padding:6px 12px; font:.76rem ui-monospace,monospace; color:#c9d3e3; }
+.results { padding:8px 14px 14px; display:grid; gap:6px; }
+.result { text-align:left; background:none; border:1px solid transparent; border-radius:10px; padding:10px 12px; cursor:pointer; color:#dce5f2; display:grid; gap:3px; }
+.result:hover:not(:disabled) { background:#ffffff06; }
+.result[aria-pressed="true"] { border-color:var(--accent); background:rgba(var(--theme-rgb),.08); }
+.result.correct { border-color:var(--success); }
+.result.wrong { border-color:#ff8686; }
+.result:disabled { cursor:default; }
+.r-url { font:.72rem ui-monospace,monospace; color:#7ee08f; word-break:break-all; }
+.r-title { color:#8ab4ff; font-size:.92rem; font-weight:600; }
+.r-desc { color:#a9b5c8; font-size:.78rem; }
+.r-ad { font-size:.62rem; font-weight:700; color:#dce5f2; border:1px solid #ffffff44; border-radius:3px; padding:0 4px; margin-right:6px; }
+.r-why { font-size:.76rem; color:#c9d3e3; margin-top:4px; }
+
+/* Mot de passe */
+.pwd { padding:18px; display:grid; gap:14px; max-width:520px; }
+.pwd label { font-size:.8rem; color:#9fb0c7; }
+.pwd-input { width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:#060a14; color:#fff; font:1rem ui-monospace,monospace; }
+.pwd-input:focus { border-color:var(--accent); outline:none; box-shadow:0 0 0 3px rgba(var(--theme-rgb),.2); }
+.meter { height:8px; border-radius:99px; background:#ffffff10; overflow:hidden; }
+.meter i { display:block; height:100%; width:0; border-radius:99px; transition:width .25s, background .25s; }
+.crit { list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:.82rem; }
+.crit li { display:flex; gap:8px; align-items:flex-start; color:#aebbd0; }
+.crit li.ok { color:var(--success); }
+.pwd-note { font-size:.75rem; color:#8fa0b8; }
+
+/* Interface de la box */
+.box-nav { display:flex; gap:4px; padding:8px 12px; overflow-x:auto; background:#0d1426; border-bottom:1px solid rgba(255,255,255,.07); font-size:.74rem; color:#8fa0b8; }
+.box-nav span { padding:5px 10px; border-radius:6px; white-space:nowrap; }
+.box-nav span.on { color:#fff; background:rgba(var(--theme-rgb),.16); box-shadow:inset 0 -2px var(--accent); }
+.kv { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; margin:0; font-size:.8rem; }
+.kv dt { color:#8fa0b8; }
+.kv dd { margin:0; color:#dce5f2; font-family:ui-monospace,monospace; }
+.tag-warn { font:600 .66rem system-ui,sans-serif; color:#ffb36b; border:1px solid #ffb36b66; border-radius:4px; padding:1px 6px; margin-left:4px; }
+.svc-list { display:grid; }
+.svc { display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px 14px; padding:12px 14px; border-bottom:1px solid rgba(255,255,255,.05); }
+.svc.correct { box-shadow:inset 3px 0 var(--success); }
+.svc.wrong { box-shadow:inset 3px 0 #ff8686; }
+.svc-name { display:flex; gap:9px; align-items:center; font-size:.84rem; color:#dce5f2; }
+.svc-why { grid-column:1 / -1; margin:0; font-size:.76rem; line-height:1.5; color:#c9d3e3; }
+.toggle { display:inline-flex; align-items:center; gap:8px; padding:4px 10px 4px 4px; border-radius:99px; border:1px solid rgba(255,255,255,.14); background:#ffffff08; color:#aebbd0; font:inherit; font-size:.74rem; cursor:pointer; min-width:116px; }
+.toggle .knob { width:30px; height:18px; border-radius:99px; background:#2a3350; position:relative; transition:background .2s; flex:none; }
+.toggle .knob::after { content:''; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#c9d3e3; transition:transform .2s; }
+.toggle[aria-checked="true"] { color:#fff; border-color:rgba(var(--theme-rgb),.6); }
+.toggle[aria-checked="true"] .knob { background:var(--accent); }
+.toggle[aria-checked="true"] .knob::after { transform:translateX(12px); background:#fff; }
+.toggle:disabled { cursor:default; opacity:.75; }
+@media (prefers-reduced-motion: reduce) { .toggle .knob, .toggle .knob::after { transition:none; } }
+
+@media(max-width:700px) {
+  .mail { grid-template-columns:1fr; }
+  .mail-list { border-right:0; border-bottom:1px solid rgba(255,255,255,.07); }
+  .hide-sm { display:none; }
+}
+</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#070b17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CyberQuiz">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<script src="maintenance.js"></script>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="theme-light.css">
+<script src="app.js"></script>
+</head><body>
+<div class="ambient-grid" aria-hidden="true"></div><canvas id="ambient-particles" aria-hidden="true"></canvas>
+<nav class="navbar" aria-label="Navigation principale"><a class="nav-back" href="situations.html">← Mises en situation</a><div class="nav-logo">CYBERQUIZ</div><span class="nav-badge">Bac Pro CIEL</span></nav>
+<main><div class="lesson-trail"><span>Mises en situation</span><strong>Parcours / 16</strong></div><div class="quiz-card">
+<div class="quiz-hero"><div class="hero-copy"><div class="hero-text"><div class="hero-label">Interactif · MODULE 16</div><h1>Configurer sa box Wi-Fi</h1><p>La nouvelle box de la famille vient d'arriver : sécurise l'administration et le Wi-Fi, coupe les services inutiles, repère un intrus et ouvre un port sans risque.</p></div><div class="topic-tags"><span>Box Internet</span><span>WPA3</span><span>Réseau invité</span><span>Ports</span></div></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle class="art-orbit" cx="100" cy="100" r="91"/><circle class="art-inner" cx="100" cy="100" r="75"/><path class="art-guides" d="M100 3v13m0 168v13M3 100h13m168 0h13"/><g class="art-symbol"><rect x="46" y="112" width="108" height="34" rx="8"/><path d="M70 112V84M130 112V84"/><path class="art-dash" d="M62 129h40"/><circle class="art-dot" cx="128" cy="129" r="3"/><circle class="art-dot" cx="140" cy="129" r="3"/><path class="art-bright" d="M78 74a32 32 0 0 1 44 0M88 86a16 16 0 0 1 24 0"/></g><circle class="art-satellite" cx="100" cy="9" r="4"/></svg></div></div>
+<div class="progress-zone"><div class="progress-bar" id="progressBar" role="progressbar" aria-label="Étapes validées" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><span id="progressLabel" class="progress-label"></span></div>
+<p id="storageNote" class="storage-note" role="status" hidden></p>
+<section class="quiz-body" id="quizStep" aria-labelledby="qText"><p class="play-hint">12 étapes · Questions et mises en situation interactives · Valide chaque étape pour voir l'explication.</p><p class="q-number" id="qNumber"></p><p id="scenario" class="feedback" hidden></p><h2 class="question-text" id="qText" tabindex="-1"></h2><div id="ansBox"></div>
+<p id="feedback" class="feedback" aria-live="polite" tabindex="-1" hidden></p>
+<div class="controls"><button class="btn btn-ghost" id="prevBtn" type="button">Précédent</button><button class="btn btn-primary" id="validateBtn" type="button">Valider</button><button class="btn btn-primary" id="nextBtn" type="button" hidden>Suivant</button></div></section>
+<section class="quiz-body" id="resultStep" hidden aria-labelledby="scoreMsg"><div class="score-ring"><svg width="130" height="130" viewBox="0 0 130 130" aria-hidden="true"><circle class="score-ring-track" cx="65" cy="65" r="55"/><circle class="score-ring-fill" id="ringFill" cx="65" cy="65" r="55"/></svg><div class="score-ring-text"><span class="score-number" id="scoreNum"></span><span class="score-total" id="scoreTotal"></span></div></div><h2 class="score-msg" id="scoreMsg" tabindex="-1"></h2><p class="score-sub" id="scoreSub"></p><div class="result-actions"><button class="btn btn-ghost" id="showCorrBtn">Voir la correction</button><button class="btn btn-primary" id="restartBtn">Recommencer</button><a class="btn btn-ghost" href="succes.html">🏆 Mes succès</a><a class="btn btn-ghost" href="accueil.html">Accueil</a></div></section>
+<section class="quiz-body" id="corrStep" hidden aria-labelledby="correctionTitle"><div class="corr-header"><h2 id="correctionTitle" tabindex="-1">Correction détaillée</h2></div><div class="corr-list" id="corrList"></div><div class="corr-footer"><button class="btn btn-ghost" id="backToResultBtn">Retour au score</button><a class="btn btn-primary" href="accueil.html">Accueil</a></div></section>
+</div><footer class="lesson-footer"><span>CyberQuiz · La box Fibrea, les noms et les adresses de ce module sont fictifs.</span><a href="accueil.html">Explorer les modules →</a></footer></main>
+<noscript><p>Active JavaScript dans ton navigateur pour utiliser ce quiz.</p></noscript>
+<script src="succes.js"></script>
+<script>
+'use strict';
+/* ============================================================
+   CyberQuiz — Module 16 : Configurer sa box Wi-Fi
+   Deux types d'étapes :
+   - type 'qcm' : question classique (q, a, c, e) comme les autres quiz
+   - type 'sim' : mise en situation interactive. Chaque simulation fournit :
+       init()      → réponse vide de départ (objet)
+       render(box, réponse, verrouillé, set, ui) → dessine la fenêtre
+       ready(rép)  → true si l'élève peut valider
+       check(rép)  → true si la réponse est juste
+       explain(rép)→ explication affichée après validation
+       summary(rép)→ résumé de la réponse dans la correction
+   ============================================================ */
+const quizId = 'box-wifi';
+const VERSION = 'box-wifi-v1';
+const $ = id => document.getElementById(id);
+
+/* Petit créateur d'éléments : h('div', {class:'x'}, enfant1, enfant2) */
+function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false));
+  return el;
+}
+/* Fenêtre façon système d'exploitation */
+function win(title, ...body) {
+  return h('div', {class:'sim'},
+    h('div', {class:'sim-bar'}, h('span', {class:'sim-dots', 'aria-hidden':'true'}, h('i'), h('i'), h('i')), h('span', {class:'sim-title', text:title})),
+    h('div', {class:'sim-body'}, ...body));
+}
+/* Redessine une simulation en gardant le focus clavier sur le même élément. */
+function redraw(box, build) {
+  const active = box.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  box.replaceChildren(build());
+  if (active) { const el = box.querySelector(`[data-k="${active}"]`); if (el) el.focus(); }
+}
+const mark = ok => h('span', {class: ok ? 'ok-mark' : 'ko-mark', text: ok ? '✓' : '✗', 'aria-label': ok ? 'correct' : 'incorrect'});
+
+/* ============================================================
+   SIMULATION 1 — Changer le mot de passe administrateur
+   Le mot de passe tapé n'est JAMAIS sauvegardé : seuls les critères le sont.
+   ============================================================ */
+const BANNED = ['admin', 'fibrea', 'box', 'password', 'motdepasse', 'azerty', 'qwerty', '123456', 'martin', 'wifi', '1234', '2026'];
+function analysePwd(p) {
+  const types = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter(r => r.test(p)).length;
+  const low = p.toLowerCase();
+  return { len: p.length, types, clean: p.length > 0 && !BANNED.some(w => low.includes(w)) };
+}
+const simAdmin = {
+  type:'sim', kind:'Interface de la box', action:'Enregistrer',
+  scenario:'10 h 10. Tu ouvres l’interface de la box en tapant http://192.168.1.1 dans le navigateur. Tu es connecté avec admin / admin.',
+  q:'Remplace le mot de passe d’usine par un mot de passe administrateur solide.',
+  init: () => ({ len:0, types:0, clean:false }),
+  ready: a => a.len > 0,
+  check: a => a.len >= 12 && a.types >= 3 && a.clean,
+  explain: a => {
+    const errs = [];
+    if (a.len < 12) errs.push(`il ne faisait que ${a.len} caractère(s), il en faut au moins 12`);
+    if (a.types < 3) errs.push('il mélangeait trop peu de types de caractères');
+    if (!a.clean) errs.push('il contenait un mot trop évident (admin, nom de la box, nom de famille, année…)');
+    return (errs.length ? '✗ Mot de passe trop faible : ' + errs.join(' ; ') + '. ' : '✓ Mot de passe solide ! ')
+      + 'Le mot de passe d’administration protège tous les réglages : quelqu’un qui le connaît peut couper la sécurité du Wi-Fi ou rediriger ta connexion. Il doit être différent de la clé Wi-Fi.';
+  },
+  summary: a => `${a.len} caractères, ${a.types} type(s) de caractères, ${a.clean ? 'sans mot évident' : 'avec un mot évident ou vide'}`,
+  render(box, a, locked, set, ui) {
+    if (ui.pwd === undefined) ui.pwd = '';
+    // Après un rechargement, on ne connaît plus le mot de passe : on repart de zéro.
+    if (!locked && ui.pwd === '' && a.len > 0) { a = Object.assign(a, this.init()); set(a); }
+    const crit = h('ul', {class:'crit'});
+    const meter = h('i');
+    const strength = h('span', {class:'pwd-note'});
+    const refresh = () => {
+      const s = locked ? a : analysePwd(ui.pwd);
+      const items = [
+        [s.len >= 12, `Au moins 12 caractères (${s.len})`],
+        [s.types >= 3, `Au moins 3 types parmi : minuscules, MAJUSCULES, chiffres, symboles (${s.types}/4)`],
+        [s.clean, 'Aucun mot évident (admin, fibrea, box, martin, 123456, année…)']
+      ];
+      crit.replaceChildren(...items.map(([ok, t]) => h('li', {class: ok ? 'ok' : ''}, h('span', {'aria-hidden':'true', text: ok ? '✓' : '○'}), t)));
+      const score = Math.min(100, (Math.min(s.len, 20) / 20) * 60 + s.types * 8 + (s.clean ? 8 : 0));
+      meter.style.width = (s.len ? score : 0) + '%';
+      meter.style.background = score >= 85 ? 'var(--success)' : score >= 55 ? '#f7c948' : '#ff6b6b';
+      strength.textContent = !s.len ? '' : score >= 85 ? 'Robustesse : élevée' : score >= 55 ? 'Robustesse : moyenne' : 'Robustesse : faible';
+      if (!locked) { Object.assign(a, s); set(a); }
+    };
+    const input = h('input', {class:'pwd-input', id:'pwdInput', type: ui.show ? 'text' : 'password', autocomplete:'off', spellcheck:'false', autocapitalize:'off',
+      value: ui.pwd, disabled: locked, placeholder: locked ? '••••••••••••' : 'Nouveau mot de passe administrateur…', 'data-k':'pwd',
+      oninput: e => { ui.pwd = e.target.value; refresh(); }});
+    box.replaceChildren(win('Fibrea Box — Administration · 192.168.1.1',
+      boxNav('Sécurité'),
+      h('div', {class:'pwd'},
+        h('dl', {class:'kv'}, h('dt', {text:'Identifiant'}), h('dd', {text:'admin'}),
+          h('dt', {text:'Mot de passe actuel'}), h('dd', {}, 'admin ', h('span', {class:'tag-warn', text:'⚠ mot de passe d’usine'}))),
+        h('label', {for:'pwdInput', text:'Nouveau mot de passe administrateur'}),
+        input,
+        locked ? null : h('label', {class:'switch'}, h('input', {type:'checkbox', checked: !!ui.show,
+          onchange: e => { ui.show = e.target.checked; input.type = ui.show ? 'text' : 'password'; }}), 'Afficher le mot de passe'),
+        h('div', {class:'meter'}, meter), strength, crit,
+        h('p', {class:'pwd-note', text:'🔒 Exercice : n’utilise pas un vrai mot de passe. Rien de ce que tu tapes n’est enregistré.'}))));
+    refresh();
+  }
+};
+
+/* Barre d'onglets de l'interface de la box (décor) */
+function boxNav(active) {
+  return h('div', {class:'box-nav', 'aria-hidden':'true'},
+    ['Accueil', 'Wi-Fi', 'Sécurité', 'Appareils', 'Réseau'].map(t => h('span', {class: t === active ? 'on' : '', text:t})));
+}
+
+/* ============================================================
+   SIMULATION 2 — Réglages du Wi-Fi : nom du réseau et sécurité
+   ============================================================ */
+const SSIDS = {
+  usine:  { name:'Fibrea-4F2A', sub:'Nom d’usine : révèle l’opérateur et le modèle de la box' },
+  perso:  { name:'Famille_Martin_Apt12', sub:'Facile à reconnaître pour tes invités' },
+  neutre: { name:'Nebula_42', sub:'Nom choisi, sans information personnelle' }
+};
+const MODES = {
+  ouvert:  'Aucune (réseau ouvert)',
+  wep:     'WEP',
+  tkip:    'WPA2-TKIP',
+  aes:     'WPA2-AES',
+  wpa3:    'WPA3 uniquement',
+  mixte:   'WPA2/WPA3 (mixte)'
+};
+const simWifi = {
+  type:'sim', kind:'Réglages Wi-Fi', action:'Appliquer',
+  scenario:'10 h 25. Onglet Wi-Fi. À la maison : 2 PC portables, 3 smartphones et la TV gèrent le WPA3. L’imprimante de 2017 ne connaît que le WPA2-AES, et elle doit rester connectée.',
+  q:'Choisis un nom de réseau et le mode de sécurité adaptés à la maison.',
+  init: () => ({ ssid:'usine', mode:'tkip', hidden:false }),
+  ready: a => !!a.touched,
+  check: a => a.ssid === 'neutre' && a.mode === 'mixte',
+  explain: a => {
+    const parts = [];
+    parts.push(a.ssid === 'neutre' ? '✓ Nom neutre : il ne dit ni qui tu es, ni où tu habites, ni quelle box tu as.'
+      : a.ssid === 'perso' ? '✗ Le nom de famille et l’appartement indiquent à tous les voisins à qui appartient le réseau.'
+      : '✗ Le nom d’usine révèle l’opérateur et le modèle : un attaquant sait quelles failles ou quels réglages par défaut essayer.');
+    parts.push(a.mode === 'mixte' ? '✓ WPA2/WPA3 mixte : les appareils récents utilisent WPA3 et l’imprimante reste connectée en WPA2-AES.'
+      : a.mode === 'wpa3' ? '✗ WPA3 seul est le plus sûr, mais ici l’imprimante ne pourrait plus se connecter. Le mode mixte est le bon compromis.'
+      : a.mode === 'aes' ? '✗ WPA2-AES fonctionne, mais prive les appareils récents de la protection WPA3 alors qu’ils la gèrent.'
+      : a.mode === 'tkip' ? '✗ TKIP est un ancien mode faible, à abandonner.'
+      : a.mode === 'wep' ? '✗ WEP se casse en quelques minutes.'
+      : '✗ Un réseau ouvert laisse n’importe qui se connecter et lire le trafic non chiffré.');
+    if (a.hidden) parts.push('Note : masquer le nom ne protège pas (il se retrouve facilement) et peut gêner la connexion des appareils.');
+    return parts.join(' ');
+  },
+  summary: a => `Nom : ${SSIDS[a.ssid]?.name || '—'} · sécurité : ${MODES[a.mode] || '—'}${a.hidden ? ' · nom masqué' : ''}`,
+  render(box, a, locked, set) {
+    const pick = (key, v) => () => { a[key] = v; a.touched = true; set(a); redraw(box, build); };
+    const build = () => win('Fibrea Box — Administration · 192.168.1.1',
+      boxNav('Wi-Fi'),
+      h('div', {class:'share'},
+        h('div', {class:'set-row'}, h('span', {text:'1. Nom du réseau (SSID)'}),
+          h('div', {class:'opt-grid'}, Object.entries(SSIDS).map(([k, s]) =>
+            h('button', {class:'sbtn', type:'button', 'data-k':'s-' + k, 'aria-pressed': String(a.ssid === k), disabled: locked, onclick: pick('ssid', k)},
+              h('strong', {}, '📶 ' + s.name, locked && a.ssid === k ? [' ', mark(k === 'neutre')] : null), h('small', {text:s.sub}))))),
+        h('div', {class:'set-row'}, h('span', {text:'2. Sécurité'}),
+          h('div', {class:'seg'}, Object.entries(MODES).map(([k, label]) =>
+            h('button', {class:'sbtn', type:'button', 'data-k':'m-' + k, 'aria-pressed': String(a.mode === k), disabled: locked, onclick: pick('mode', k)},
+              label, locked && a.mode === k ? [' ', mark(k === 'mixte')] : null)))),
+        h('label', {class:'switch'}, h('input', {type:'checkbox', checked: !!a.hidden, disabled: locked, 'data-k':'hide',
+          onchange: e => { a.hidden = e.target.checked; a.touched = true; set(a); }}), 'Masquer le nom du réseau'),
+        h('p', {class:'pwd-note', text:'Réglages d’usine : Fibrea-4F2A, WPA2-TKIP.'})));
+    redraw(box, build);
+  }
+};
+
+/* ============================================================
+   SIMULATION 3 — Services avancés à activer ou désactiver
+   ============================================================ */
+const SERVICES = [
+  { id:'wps', icon:'🔘', name:'WPS (connexion par bouton ou code PIN)', factory:true, want:false,
+    why:'Le code PIN du WPS peut être trouvé par essais en quelques heures. On le désactive et on connecte les appareils avec la clé Wi-Fi.' },
+  { id:'upnp', icon:'🔀', name:'UPnP (ouverture automatique de ports)', factory:true, want:false,
+    why:'L’UPnP laisse n’importe quel programme du réseau, malveillant compris, ouvrir des ports vers Internet sans te demander.' },
+  { id:'remote', icon:'🌍', name:'Accès à l’interface depuis Internet', factory:true, want:false,
+    why:'L’interface d’administration ne doit être joignable que depuis la maison : sinon, tout Internet peut tenter de s’y connecter.' },
+  { id:'ftp', icon:'💾', name:'Partage du disque USB sur Internet (FTP)', factory:true, want:false,
+    why:'FTP transmet tout en clair et expose tes fichiers sur Internet. Le partage reste possible sur le réseau local.' },
+  { id:'fw', icon:'🧱', name:'Pare-feu de la box', factory:true, want:true,
+    why:'Le pare-feu bloque les connexions entrantes non demandées : il doit rester actif.' },
+  { id:'update', icon:'🔄', name:'Mises à jour automatiques du micrologiciel', factory:false, want:true,
+    why:'Les mises à jour corrigent les failles de la box. Les automatiser évite de les oublier.' }
+];
+const simServices = {
+  type:'sim', kind:'Services de la box', action:'Appliquer',
+  scenario:'10 h 40. Onglet Sécurité → Services. La box est livrée avec plusieurs services activés « pour plus de confort ».',
+  q:'Active seulement ce qui protège et désactive ce qui expose la box inutilement.',
+  init: () => Object.fromEntries(SERVICES.map(s => [s.id, s.factory])),
+  ready: a => !!a.touched,
+  check: a => SERVICES.every(s => a[s.id] === s.want),
+  explain: a => {
+    const bad = SERVICES.filter(s => a[s.id] !== s.want);
+    return bad.length
+      ? 'À revoir : ' + bad.map(s => `${s.name} devait être ${s.want ? 'activé' : 'désactivé'} (${s.why})`).join(' ')
+      : '✓ Parfait : WPS, UPnP, accès distant et FTP coupés ; pare-feu et mises à jour automatiques actifs. Moins de services ouverts = moins de portes d’entrée (réduction de la surface d’attaque).';
+  },
+  summary: a => SERVICES.map(s => `${s.name.split(' (')[0]} : ${a[s.id] ? 'activé' : 'désactivé'}`).join(' · '),
+  render(box, a, locked, set) {
+    const build = () => win('Fibrea Box — Administration · 192.168.1.1',
+      boxNav('Sécurité'),
+      h('div', {class:'svc-list'}, SERVICES.map(s => {
+        const on = !!a[s.id];
+        return h('div', {class:'svc' + (locked ? (on === s.want ? ' correct' : ' wrong') : '')},
+          h('span', {class:'svc-name'}, h('span', {'aria-hidden':'true', text:s.icon}), s.name),
+          h('button', {class:'toggle', type:'button', role:'switch', 'aria-checked': String(on), 'aria-label': s.name, disabled: locked, 'data-k':'t-' + s.id,
+            onclick: () => { a[s.id] = !on; a.touched = true; set(a); redraw(box, build); }},
+            h('span', {class:'knob', 'aria-hidden':'true'}), h('span', {class:'toggle-txt', text: on ? 'Activé' : 'Désactivé'})),
+          locked ? h('p', {class:'svc-why'}, mark(on === s.want), ' ', s.why) : null);
+      })));
+    redraw(box, build);
+  }
+};
+
+/* ============================================================
+   SIMULATION 4 — Appareils connectés : repérer l'intrus
+   ============================================================ */
+const DEVICES = [
+  { id:'d1', icon:'💻', name:'PC-Lucas', ip:'192.168.1.20', mac:'3C:52:82:1A:9F:04', link:'Wi-Fi 5 GHz', since:'09:02', data:'1,4 Go' },
+  { id:'d2', icon:'📱', name:'Telephone-Maman', ip:'192.168.1.21', mac:'A4:83:E7:22:10:BC', link:'Wi-Fi 5 GHz', since:'07:45', data:'320 Mo' },
+  { id:'d3', icon:'📺', name:'TV-Salon', ip:'192.168.1.30', mac:'70:2A:D5:4E:08:61', link:'Ethernet', since:'Hier 18:10', data:'6,8 Go' },
+  { id:'d4', icon:'🖨️', name:'Imprimante-Bureau', ip:'192.168.1.40', mac:'00:1E:0B:7C:33:A2', link:'Wi-Fi 2,4 GHz', since:'Hier 08:30', data:'2 Mo' },
+  { id:'d5', icon:'🔌', name:'ESP_4A21B6', ip:'192.168.1.41', mac:'84:F3:EB:4A:21:B6', link:'Wi-Fi 2,4 GHz', since:'Hier 20:15', data:'5 Mo',
+    note:'Nom technique peu parlant, mais c’est la prise connectée installée hier soir par ta mère : son module Wi-Fi s’appelle « ESP ».' },
+  { id:'d6', icon:'❔', name:'android-7f3c2a', ip:'192.168.1.57', mac:'DA:91:5C:0E:7F:3C', link:'Wi-Fi 2,4 GHz', since:'02:14', data:'3,2 Go', bad:true,
+    note:'Aucun appareil de la famille ne porte ce nom, il s’est connecté à 2 h du matin et a déjà échangé 3,2 Go : quelqu’un utilise ta connexion.' },
+  { id:'d7', icon:'📱', name:'Telephone-Lucas', ip:'192.168.1.22', mac:'B2:4C:19:D0:5E:7A', link:'Wi-Fi 5 GHz', since:'08:50', data:'210 Mo' }
+];
+const simDevices = {
+  type:'sim', kind:'Appareils connectés', action:'Bloquer la sélection',
+  scenario:'11 h 05. La connexion rame depuis plusieurs jours. Chez toi : ton PC et ton téléphone, le téléphone de ta mère, la TV, l’imprimante, et la prise connectée installée hier soir par ta mère.',
+  q:'Coche le ou les appareils qui n’ont rien à faire sur ton réseau, puis bloque-les. Clique sur une ligne pour voir les détails.',
+  init: () => ({ sel: [] }),
+  ready: a => Array.isArray(a.sel) && a.sel.length > 0,
+  check: a => DEVICES.every(d => (a.sel || []).includes(d.id) === !!d.bad),
+  explain: a => {
+    const wrong = DEVICES.filter(d => (a.sel || []).includes(d.id) !== !!d.bad);
+    return wrong.length === 0
+      ? '✓ Bien vu : seul « android-7f3c2a » est un intrus (connecté à 2 h du matin, 3,2 Go échangés, inconnu de la famille). La prise « ESP_4A21B6 » a un nom étrange mais elle est légitime.'
+      : 'À revoir : ' + wrong.map(d => d.bad ? `${d.name} était l’intrus. ${d.note}` : `${d.name} est un appareil de la maison${d.note ? ' : ' + d.note : '.'}`).join(' ');
+  },
+  summary: a => 'Bloqués : ' + ((a.sel || []).map(id => DEVICES.find(d => d.id === id)?.name).filter(Boolean).join(', ') || 'aucun'),
+  render(box, a, locked, set, ui) {
+    if (!Array.isArray(a.sel)) a.sel = [];
+    if (!ui.focus) ui.focus = null;
+    const build = () => {
+      const rows = DEVICES.map(d => {
+        const on = a.sel.includes(d.id);
+        const cls = ['row', ui.focus === d.id ? 'active' : '', locked ? (on === !!d.bad ? 'correct' : 'wrong') : ''].join(' ');
+        return h('tr', {class:cls, onclick: e => { if (e.target.tagName !== 'INPUT') { ui.focus = d.id; redraw(box, build); } }},
+          h('td', {}, h('input', {type:'checkbox', checked: on, disabled: locked, 'data-k':'cb-' + d.id, 'aria-label':'Bloquer ' + d.name,
+            onchange: e => { a.sel = e.target.checked ? [...a.sel, d.id] : a.sel.filter(x => x !== d.id); ui.focus = d.id; set(a); redraw(box, build); }})),
+          h('td', {}, h('span', {class:'fname'}, h('span', {'aria-hidden':'true', text:d.icon}), d.name, locked ? [' ', mark(on === !!d.bad)] : null)),
+          h('td', {class:'hide-sm num', text:d.ip}),
+          h('td', {class:'hide-sm', text:d.link}),
+          h('td', {class:'num', text:d.since}),
+          h('td', {class:'num hide-sm', text:d.data}));
+      });
+      const d = DEVICES.find(x => x.id === ui.focus);
+      const props = d ? h('dl', {class:'props'},
+        h('dt', {text:'Nom'}), h('dd', {text:d.name}),
+        h('dt', {text:'Adresse IP'}), h('dd', {text:d.ip}),
+        h('dt', {text:'Adresse MAC'}), h('dd', {text:d.mac}),
+        h('dt', {text:'Connexion'}), h('dd', {text:d.link + ' · depuis ' + d.since}),
+        h('dt', {text:'Données échangées'}), h('dd', {text:d.data}),
+        locked && d.note ? [h('dt', {text:'Verdict'}), h('dd', {text:(d.bad ? '⚠ Intrus — ' : '✓ Légitime — ') + d.note})] : null)
+        : h('div', {class:'props'}, h('span', {text:'ℹ️'}), h('span', {text:'Clique sur une ligne pour afficher les détails de l’appareil.'}));
+      return win('Fibrea Box — Administration · 192.168.1.1',
+        boxNav('Appareils'),
+        h('div', {class:'sim-toolbar'}, h('span', {text:`${DEVICES.length} appareils connectés`}), h('span', {text:`${a.sel.length} à bloquer`})),
+        h('div', {class:'table-wrap'}, h('table', {class:'sim-table'},
+          h('thead', {}, h('tr', {}, h('th', {}, h('span', {class:'visually-hidden', text:'Bloquer'})), h('th', {text:'Appareil'}),
+            h('th', {class:'hide-sm', text:'Adresse IP'}), h('th', {class:'hide-sm', text:'Connexion'}), h('th', {text:'Depuis'}), h('th', {class:'hide-sm', text:'Données'}))),
+          h('tbody', {}, rows))),
+        props);
+    };
+    redraw(box, build);
+  }
+};
+
+/* ============================================================
+   SIMULATION 5 — Réseau invité pour la famille de passage
+   ============================================================ */
+const GUEST = {
+  principal: { title:'🔑 Donner la clé du Wi-Fi principal', sub:'Le plus simple : la clé est déjà sur le frigo' },
+  invite:    { title:'👥 Activer le réseau invité', sub:'Un second réseau, séparé du réseau de la maison' },
+  ouvert:    { title:'🌐 Ouvrir un réseau sans mot de passe', sub:'Pratique pour le week-end, personne n’a rien à taper' }
+};
+const simGuest = {
+  type:'sim', kind:'Réseau invité', action:'Activer',
+  scenario:'14 h 30. Tes cousins arrivent pour le week-end avec leurs téléphones et une console. Ils demandent le Wi-Fi.',
+  q:'Choisis comment leur donner Internet, puis règle l’accès pour protéger les appareils de la maison.',
+  init: () => ({ method:null, isolate:false, key:false, duration:'permanent' }),
+  ready: a => !!a.method,
+  check: a => a.method === 'invite' && a.isolate === true && a.key === true && a.duration === '48h',
+  explain: a => {
+    if (a.method === 'principal') return '✗ Avec la clé principale, les invités sont sur le même réseau que tes PC, l’imprimante et la prise connectée, et ils gardent l’accès pour toujours. Le réseau invité est fait pour ça.';
+    if (a.method === 'ouvert') return '✗ Un réseau ouvert accueille aussi les voisins et les passants, et rien n’y est chiffré : tout ce qu’ils feront passera par ta connexion.';
+    const errs = [];
+    if (!a.isolate) errs.push('les invités pouvaient voir et joindre les appareils de la maison : il faut bloquer l’accès au réseau local (isolation)');
+    if (!a.key) errs.push('le réseau invité était ouvert : il lui faut sa propre clé, différente de la clé principale');
+    if (a.duration !== '48h') errs.push('un accès permanent reste actif bien après le départ des cousins : limite-le à la durée du séjour');
+    return errs.length ? '✓ Bonne idée, le réseau invité, mais : ' + errs.join(' ; ') + '.'
+      : '✓ Parfait : réseau séparé, isolé du réseau de la maison, protégé par sa propre clé et coupé automatiquement après le séjour.';
+  },
+  summary: a => a.method !== 'invite' ? (GUEST[a.method]?.title || 'aucun choix')
+    : `Réseau invité · accès au réseau local ${a.isolate ? 'bloqué' : 'autorisé'} · ${a.key ? 'avec clé' : 'sans clé'} · ${a.duration === '48h' ? 'pendant 48 h' : 'permanent'}`,
+  render(box, a, locked, set) {
+    const seg = (key, opts) => h('div', {class:'seg'}, opts.map(([v, label]) =>
+      h('button', {class:'sbtn', type:'button', 'data-k':key + '-' + v, 'aria-pressed': String(a[key] === v), disabled: locked,
+        onclick: () => { a[key] = v; set(a); redraw(box, build); }}, label)));
+    const build = () => win('Fibrea Box — Administration · 192.168.1.1',
+      boxNav('Wi-Fi'),
+      h('div', {class:'share'},
+        h('div', {class:'set-row'}, h('span', {text:'1. Comment donner Internet aux invités ?'}),
+          h('div', {class:'opt-grid'}, Object.entries(GUEST).map(([k, m]) =>
+            h('button', {class:'sbtn', type:'button', 'data-k':'g-' + k, 'aria-pressed': String(a.method === k), disabled: locked,
+              onclick: () => { a.method = k; set(a); redraw(box, build); }},
+              h('strong', {}, m.title, locked && a.method === k ? [' ', mark(k === 'invite')] : null), h('small', {text:m.sub}))))),
+        a.method === 'invite' ? h('div', {class:'settings'},
+          h('div', {class:'set-row'}, h('span', {text:'2. Accès des invités aux appareils de la maison'}), seg('isolate', [[false, 'Autorisé'], [true, 'Bloqué (isolation)']])),
+          h('div', {class:'set-row'}, h('span', {text:'3. Clé du réseau invité'}), seg('key', [[false, 'Aucune'], [true, 'Clé dédiée, différente de la principale']])),
+          h('div', {class:'set-row'}, h('span', {text:'4. Durée'}), seg('duration', [['permanent', 'Permanent'], ['48h', '48 h (le temps du séjour)']]))
+        ) : a.method ? h('p', {class:'pwd-note', text:'Aucun réglage supplémentaire pour ce choix.'}) : null));
+    redraw(box, build);
+  }
+};
+
+/* ============================================================
+   SIMULATION 6 — Ouvrir un port pour un serveur de jeu
+   ============================================================ */
+const PORTWAYS = {
+  dmz:   { title:'🎯 Mettre PC-Lucas en DMZ', sub:'Tous les ports du PC deviennent joignables depuis Internet' },
+  regle: { title:'➡️ Créer une règle de redirection', sub:'Choisir précisément quel port ouvrir et vers quel appareil' },
+  upnp:  { title:'🔀 Réactiver l’UPnP', sub:'Le jeu ouvre lui-même les ports dont il a besoin' }
+};
+const simPorts = {
+  type:'sim', kind:'Redirection de ports', action:'Enregistrer la règle',
+  scenario:'17 h 00. Tu veux héberger un serveur Minecraft sur ton PC (PC-Lucas, 192.168.1.20) pour jouer avec tes amis. Le serveur écoute sur le port 25565 en TCP.',
+  q:'Rends le serveur joignable depuis Internet en ouvrant le strict nécessaire.',
+  init: () => ({ way:null, port:'all', proto:'both', dest:'d1' }),
+  ready: a => !!a.way,
+  check: a => a.way === 'regle' && a.port === '25565' && a.proto === 'tcp' && a.dest === 'd1',
+  explain: a => {
+    if (a.way === 'dmz') return '✗ La DMZ expose tout le PC (partages de fichiers, bureau à distance…) à Internet, pas seulement le jeu. On ouvre uniquement le port nécessaire.';
+    if (a.way === 'upnp') return '✗ Réactiver l’UPnP permettrait à n’importe quel programme du réseau d’ouvrir des ports, y compris un logiciel malveillant. Une règle manuelle est plus sûre.';
+    const errs = [];
+    if (a.port !== '25565') errs.push('ouvrir tous les ports revient presque à une DMZ : seul le 25565 est utile');
+    if (a.proto !== 'tcp') errs.push('le serveur n’utilise que TCP : ouvrir aussi UDP n’apporte rien');
+    if (a.dest !== 'd1') errs.push('la règle doit viser le PC qui héberge le serveur (192.168.1.20)');
+    return (errs.length ? '✓ Bonne méthode, mais : ' + errs.join(' ; ') + '. ' : '✓ Parfait : un seul port, un seul protocole, vers un seul appareil. ')
+      + 'Garde le serveur à jour, et supprime la règle quand tu ne joues plus : un port ouvert est une porte d’entrée.';
+  },
+  summary: a => a.way !== 'regle' ? (PORTWAYS[a.way]?.title || 'aucun choix')
+    : `Règle : port ${a.port === '25565' ? '25565' : '1-65535'} · ${a.proto === 'tcp' ? 'TCP' : 'TCP et UDP'} · vers ${a.dest === 'd1' ? 'PC-Lucas (192.168.1.20)' : 'TV-Salon (192.168.1.30)'}`,
+  render(box, a, locked, set) {
+    const seg = (key, opts) => h('div', {class:'seg'}, opts.map(([v, label]) =>
+      h('button', {class:'sbtn', type:'button', 'data-k':key + '-' + v, 'aria-pressed': String(a[key] === v), disabled: locked,
+        onclick: () => { a[key] = v; set(a); redraw(box, build); }}, label)));
+    const build = () => win('Fibrea Box — Administration · 192.168.1.1',
+      boxNav('Réseau'),
+      h('div', {class:'share'},
+        h('div', {class:'set-row'}, h('span', {text:'1. Méthode'}),
+          h('div', {class:'opt-grid'}, Object.entries(PORTWAYS).map(([k, m]) =>
+            h('button', {class:'sbtn', type:'button', 'data-k':'w-' + k, 'aria-pressed': String(a.way === k), disabled: locked,
+              onclick: () => { a.way = k; set(a); redraw(box, build); }},
+              h('strong', {}, m.title, locked && a.way === k ? [' ', mark(k === 'regle')] : null), h('small', {text:m.sub}))))),
+        a.way === 'regle' ? h('div', {class:'settings'},
+          h('div', {class:'set-row'}, h('span', {text:'2. Port externe'}), seg('port', [['all', '1-65535 (tous)'], ['25565', '25565 uniquement']])),
+          h('div', {class:'set-row'}, h('span', {text:'3. Protocole'}), seg('proto', [['both', 'TCP et UDP'], ['tcp', 'TCP']])),
+          h('div', {class:'set-row'}, h('span', {text:'4. Appareil de destination'}), seg('dest', [['d1', 'PC-Lucas · 192.168.1.20'], ['d3', 'TV-Salon · 192.168.1.30']]))
+        ) : a.way ? h('p', {class:'pwd-note', text:'Aucun réglage supplémentaire pour ce choix.'}) : null));
+    redraw(box, build);
+  }
+};
+
+/* ============================================================
+   LES 12 ÉTAPES DU MODULE
+   ============================================================ */
+const steps = [
+  { type:'qcm', scenario:'Samedi, 10 h. La nouvelle box Fibrea vient d’arriver. Tu te charges de l’installer pour toute la famille.',
+    q:'L’étiquette sous la box indique : identifiant « admin », mot de passe « admin ». Pourquoi faut-il le changer avant tout ?',
+    a:['Il expire au bout de 30 jours d’utilisation', 'Ces identifiants d’usine sont connus de tous', 'La box refuse les mises à jour tant qu’il est actif', 'Le fournisseur s’en sert pour surveiller ta connexion'],
+    c:1, e:'Les identifiants par défaut sont publiés dans les notices et testés en premier par les attaquants et les logiciels malveillants. Ils n’expirent jamais d’eux-mêmes et ne bloquent rien : c’est à toi de les changer.' },
+  simAdmin,
+  simWifi,
+  { type:'qcm',
+    q:'Quelle clé Wi-Fi choisir pour le réseau principal de la maison ?',
+    a:['« Martin2026! », avec majuscule et symbole', 'Le numéro de téléphone fixe de la maison', 'Quatre mots au hasard, avec des chiffres', 'La même que le mot de passe administrateur'],
+    c:2, e:'Une phrase de passe faite de mots tirés au hasard est longue, donc difficile à deviner, et facile à taper sur une console ou une TV. Un nom et une année se devinent malgré la majuscule et le symbole, un numéro de téléphone se trouve facilement, et la clé Wi-Fi ne doit jamais servir aussi à administrer la box.' },
+  simServices,
+  { type:'qcm',
+    q:'La box annonce une mise à jour de son micrologiciel (firmware). Que fais-tu ?',
+    a:['J’attends : tant que tout marche, rien ne presse', 'Je l’installe depuis l’interface de la box Fibrea', 'Je cherche une version plus récente sur un forum', 'Je la refuse : elle risque d’ajouter des failles'],
+    c:1, e:'Le micrologiciel est le système de la box : ses mises à jour corrigent des failles parfois activement exploitées. On les installe depuis l’interface ou le site officiel de l’opérateur, jamais depuis un fichier trouvé sur un forum, qui pourrait être piégé.' },
+  simDevices,
+  { type:'qcm', scenario:'Tu viens de bloquer l’appareil « android-7f3c2a ».',
+    q:'Que faut-il faire ensuite ?',
+    a:['Rien : un appareil bloqué ne peut plus revenir', 'Masquer le nom du réseau pour qu’il ne le voie plus', 'Changer la clé Wi-Fi et reconnecter tes appareils', 'Redémarrer la box pour effacer sa mémoire'],
+    c:2, e:'L’intrus connaît la clé Wi-Fi : en changeant d’adresse MAC, il peut contourner le blocage. Il faut changer la clé (et vérifier qu’elle n’était pas affichée ou partagée), puis reconnecter les appareils de la famille. Masquer le nom ou redémarrer ne lui retire pas la clé.' },
+  simGuest,
+  simPorts,
+  { type:'qcm', scenario:'Ta mère a acheté une caméra connectée à bas prix pour surveiller l’entrée.',
+    q:'Quel réglage faire en priorité sur la caméra ?',
+    a:['La mettre en DMZ pour la voir depuis l’extérieur', 'Changer son mot de passe, puis la mettre à jour', 'Lui donner une adresse IP fixe sur le réseau', 'Désactiver son chiffrement pour gagner en fluidité'],
+    c:1, e:'Beaucoup d’objets connectés sont livrés avec un mot de passe par défaut et des failles connues : c’est ainsi que se forment les botnets de caméras. On change le mot de passe, on installe les mises à jour, et l’idéal est de la placer sur le réseau invité, séparé des ordinateurs. La DMZ l’exposerait entièrement à Internet.' },
+  { type:'qcm', scenario:'18 h 00. Tout est configuré.',
+    q:'Où ranger la nouvelle clé Wi-Fi et le mot de passe administrateur ?',
+    a:['Sur une étiquette collée sous la box Internet', 'Dans un gestionnaire de mots de passe', 'Dans un SMS envoyé à toute la famille', 'Dans les notes du téléphone, en clair'],
+    c:1, e:'Un gestionnaire de mots de passe chiffre tes secrets et les retrouve facilement. Une étiquette sur la box est lisible par tous les visiteurs, et un SMS ou une note en clair peuvent être lus par quiconque accède au téléphone. La clé Wi-Fi peut se partager avec la famille ; le mot de passe administrateur, seulement avec qui gère la box.' }
+];
+
+/* ============================================================
+   MOTEUR DU QUIZ (sauvegarde, navigation, score)
+   ============================================================ */
+const sessionKey = 'cyberquiz_session_' + quizId;
+const resultKey = 'cyberquiz_' + quizId;
+const ui = steps.map(() => ({}));   // état d'affichage non sauvegardé (mail ouvert, etc.)
+
+function freshState() {
+  return { version: VERSION, cur: 0, answers: steps.map(() => null), locked: steps.map(() => false), finished: false };
+}
+function readState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(sessionKey));
+    const n = steps.length;
+    const okAnswer = (a, i) => a === null || (steps[i].type === 'qcm'
+      ? Number.isInteger(a) && a >= 0 && a < steps[i].a.length
+      : typeof a === 'object' && !Array.isArray(a));
+    if (!s || s.version !== VERSION || !Number.isInteger(s.cur) || s.cur < 0 || s.cur >= n ||
+        !Array.isArray(s.answers) || s.answers.length !== n || !s.answers.every(okAnswer) ||
+        !Array.isArray(s.locked) || s.locked.length !== n || !s.locked.every(v => typeof v === 'boolean') ||
+        s.locked.some((v, i) => v && s.answers[i] === null) || typeof s.finished !== 'boolean' ||
+        (s.finished && s.locked.includes(false))) return freshState();
+    // Une simulation verrouillée doit pouvoir être évaluée sans erreur.
+    s.answers.forEach((a, i) => { if (s.locked[i] && steps[i].type === 'sim') steps[i].check(a); });
+    return s;
+  } catch { return freshState(); }
+}
+let state = readState();
+function save() {
+  try { localStorage.setItem(sessionKey, JSON.stringify(state)); }
+  catch { $('storageNote').hidden = false; $('storageNote').textContent = 'La sauvegarde locale est indisponible. Tu peux continuer, mais la partie ne sera pas conservée.'; }
+}
+const isRight = i => state.answers[i] !== null && (steps[i].type === 'qcm' ? state.answers[i] === steps[i].c : !!steps[i].check(state.answers[i]));
+const isReady = i => state.answers[i] !== null && (steps[i].type === 'qcm' || !!steps[i].ready(state.answers[i]));
+function score() { return steps.reduce((sum, _, i) => sum + (state.locked[i] && isRight(i) ? 1 : 0), 0); }
+
+function progress() {
+  const done = state.locked.filter(Boolean).length;
+  $('progressFill').style.width = (done / steps.length * 100) + '%';
+  $('progressLabel').textContent = done + ' / ' + steps.length;
+  $('progressBar').setAttribute('aria-valuenow', done);
+}
+function showScreen(id) { ['quizStep', 'resultStep', 'corrStep'].forEach(x => { $(x).hidden = x !== id; }); $(id).style.display = 'block'; }
+
+function updateControls() {
+  const st = steps[state.cur], locked = state.locked[state.cur];
+  $('prevBtn').disabled = state.cur === 0;
+  $('validateBtn').hidden = locked;
+  $('validateBtn').disabled = !isReady(state.cur);
+  $('validateBtn').textContent = st.type === 'sim' ? st.action : 'Valider';
+  $('nextBtn').hidden = !locked;
+  $('nextBtn').textContent = state.cur === steps.length - 1 ? 'Voir mon score' : 'Suivant';
+}
+
+function renderStep(moveFocus = false) {
+  showScreen('quizStep');
+  const st = steps[state.cur], i = state.cur, locked = state.locked[i];
+  const kind = st.type === 'sim' ? '🖱️ Mise en situation · ' + st.kind : '❓ Question';
+  $('qNumber').replaceChildren(h('span', {class:'step-kind ' + (st.type === 'sim' ? 'is-sim' : 'is-qcm'), text:kind}), h('br'), `Étape ${i + 1} / ${steps.length}`);
+  $('scenario').hidden = !st.scenario;
+  $('scenario').textContent = st.scenario || '';
+  $('qText').textContent = st.q;
+  const box = $('ansBox');
+  box.replaceChildren();
+  if (st.type === 'qcm') {
+    box.className = 'answers';
+    st.a.forEach((answer, k) => {
+      const chosen = state.answers[i] === k;
+      const b = h('button', {type:'button', class:'answer-btn' + (chosen ? ' selected' : '') + (locked && k === st.c ? ' correct' : '') + (locked && chosen && k !== st.c ? ' wrong' : ''),
+        'aria-pressed': String(chosen), disabled: locked,
+        onclick: () => { state.answers[i] = k; save(); renderStep(); box.children[k].focus(); }},
+        h('span', {class:'answer-badge', 'aria-hidden':'true', text:String.fromCharCode(65 + k)}), h('span', {text:answer}));
+      box.append(b);
+    });
+  } else {
+    box.className = 'sim-zone';
+    const answer = state.answers[i] ?? st.init();
+    st.render(box, answer, locked, a => { state.answers[i] = a; save(); updateControls(); }, ui[i]);
+  }
+  $('feedback').hidden = !locked;
+  if (locked) {
+    const ok = isRight(i);
+    $('feedback').textContent = (ok ? '✅ Réussi ! ' : '❌ Pas tout à fait. ') + (st.type === 'qcm' ? (ok ? '' : 'Bonne réponse : ' + st.a[st.c] + '. ') + st.e : st.explain(state.answers[i]));
+  }
+  updateControls();
+  progress();
+  if (moveFocus) $('qText').focus();
+}
+
+$('validateBtn').onclick = () => {
+  const i = state.cur;
+  if (state.locked[i] || !isReady(i)) return;
+  state.locked[i] = true; save(); renderStep();
+  if (window.CyberSon) CyberSon.play(isRight(i) ? 'correct' : 'wrong');
+  $('feedback').focus();
+};
+$('nextBtn').onclick = () => {
+  if (!state.locked[state.cur]) return;
+  if (state.cur < steps.length - 1) { state.cur++; save(); renderStep(true); window.scrollTo({top: 0, behavior: 'smooth'}); }
+  else {
+    state.finished = true; save(); showResults(true);
+    if (window.CyberSucces) CyberSucces.enregistrerPartie(quizId, score(), steps.length);
+    if (window.CyberSon) CyberSon.play(score() / steps.length >= 0.7 ? 'finish-good' : 'finish-bad');
+  }
+};
+$('prevBtn').onclick = () => { if (!state.finished && state.cur > 0) { state.cur--; save(); renderStep(true); } };
+
+function showResults(moveFocus = false) {
+  if (!state.finished) return;
+  showScreen('resultStep'); progress();
+  const value = score(), total = steps.length, pct = Math.round(value / total * 100);
+  $('scoreNum').textContent = value;
+  $('scoreTotal').textContent = '/ ' + total;
+  const circumference = 2 * Math.PI * 55;
+  $('ringFill').style.strokeDasharray = circumference;
+  $('ringFill').style.strokeDashoffset = circumference * (1 - value / total);
+  $('scoreMsg').textContent = pct >= 90 ? 'Box blindée ! 🛡️' : pct >= 70 ? 'Bonne configuration !' : 'Configuration à revoir… réessaie !';
+  const sims = steps.map((s, i) => s.type === 'sim' && isRight(i)).filter(Boolean).length;
+  const nbSims = steps.filter(s => s.type === 'sim').length;
+  $('scoreSub').textContent = `${pct} % de réussite, dont ${sims} / ${nbSims} mises en situation réussies. Consulte la correction pour revoir chaque étape.`;
+  try { localStorage.setItem(resultKey, JSON.stringify({score: value, total, percent: pct})); } catch { /* stockage indisponible */ }
+  if (moveFocus) $('scoreMsg').focus();
+}
+$('showCorrBtn').onclick = () => {
+  if (!state.finished) return;
+  showScreen('corrStep'); $('corrList').replaceChildren();
+  steps.forEach((st, i) => {
+    const ok = isRight(i), a = state.answers[i];
+    $('corrList').append(h('article', {class:'corr-item ' + (ok ? 'ok' : 'ko')},
+      h('h3', {class:'corr-q', text:`${i + 1}. ${st.type === 'sim' ? '[' + st.kind + '] ' : ''}${st.q}`}),
+      h('p', {class:'corr-status ' + (ok ? 'ok' : 'ko'), text: ok ? '✓ Réussi' : '✗ À revoir'}),
+      h('p', {class:'corr-answers', text: st.type === 'qcm' ? `Ta réponse : ${st.a[a] ?? 'aucune'}. Bonne réponse : ${st.a[st.c]}` : 'Ta réponse : ' + st.summary(a)}),
+      h('p', {class:'corr-expl', text: st.type === 'qcm' ? st.e : st.explain(a)})));
+  });
+  $('correctionTitle').focus();
+};
+$('backToResultBtn').onclick = () => showResults(true);
+$('restartBtn').onclick = () => { state = freshState(); ui.forEach(u => { for (const k in u) delete u[k]; }); save(); renderStep(true); };
+
+save();
+if (state.finished) showResults(); else renderStep();
+</script>
+<script>
+// Décor uniquement : pas de données collectées, aucune incidence sur le score.
+(() => {
+  const canvas = document.getElementById('ambient-particles');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const rgb = getComputedStyle(document.documentElement).getPropertyValue('--theme-rgb').trim();
+  let width = 0, height = 0, dots = [], frame = null, last = 0;
+  function size() {
+    width = innerWidth; height = innerHeight;
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = width * ratio; canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    dots = Array.from({length: Math.min(55, Math.max(18, Math.floor(width*height/25000)))}, () => ({x:Math.random()*width,y:Math.random()*height,r:Math.random()*1.2+.4,speed:Math.random()*5+3}));
+  }
+  function draw(dt) {
+    ctx.clearRect(0,0,width,height);
+    for (const p of dots) {
+      p.y -= p.speed*dt; if (p.y < -5) p.y = height+5;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(${rgb},.45)`; ctx.fill();
+    }
+  }
+  function tick(time) { draw(last ? Math.min((time-last)/1000,.05) : 0); last=time; frame=requestAnimationFrame(tick); }
+  function sync() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null; last = 0; draw(0);
+    if (!preference.matches && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+  size(); sync();
+  window.addEventListener('resize', () => { size(); sync(); });
+  document.addEventListener('visibilitychange', sync);
+  preference.addEventListener('change', sync);
+})();
+</script>
+<script src="whatsnew.js" defer></script>
+<script src="audio.js" defer></script>
+<script src="pwa.js" defer></script>
+</body></html>

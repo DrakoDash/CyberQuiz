@@ -28,6 +28,7 @@
     { key: 'wifi-interactif',    title: 'Wi-Fi : mises en situation', total: 10 },
     { key: 'incident-response',  title: 'Réponse aux Incidents',      total: 15 },
     { key: 'simulation',         title: 'Premier jour au bureau',     total: 12 },
+    { key: 'box-wifi',           title: 'Configurer sa box Wi-Fi',    total: 12 },
     { key: 'quiz-final',         title: 'Contrôle Final',             total: 10 }
   ];
   const QUIZ_KEYS = QUIZZES.map(q => q.key);
@@ -104,6 +105,9 @@
     { id: 'agent-terrain', cat: 'Spécialités', icon: '🕵️', title: 'Agent de terrain',
       desc: 'Au moins 80 % au module interactif Premier jour au bureau.',
       check: s => auMoins(s, 'simulation', 80) },
+    { id: 'gardien-box', cat: 'Spécialités', icon: '📡', title: 'Gardien de la box',
+      desc: 'Au moins 80 % au module interactif Configurer sa box Wi-Fi.',
+      check: s => auMoins(s, 'box-wifi', 80) },
     { id: 'diplome', cat: 'Spécialités', icon: '🎓', title: 'Diplômé CyberQuiz',
       desc: 'Au moins 80 % au Contrôle Final.',
       check: s => auMoins(s, 'quiz-final', 80) }

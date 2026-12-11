@@ -89,6 +89,7 @@ const ALL_QUIZZES = [
   { key: 'reseaux-securite',   title: 'Sécurité des Réseaux',       url: 'reseaux-securite.html',   total: 15, category: 'quiz' },
   { key: 'avance',             title: 'Quiz Avancé',                url: 'avance.html',             total: 15, category: 'quiz' },
   { key: 'simulation',         title: 'Premier jour au bureau',     url: 'simulation.html',         total: 12, category: 'situations' },
+  { key: 'box-wifi',           title: 'Configurer sa box Wi-Fi',    url: 'box-wifi.html',           total: 12, category: 'situations' },
   { key: 'wifi-interactif',    title: 'Wi-Fi : mises en situation', url: 'wifi-interactif.html',    total: 10, category: 'situations' },
   { key: 'incident-response',  title: 'Réponse aux Incidents',      url: 'incident-response.html',  total: 15, category: 'situations' },
   { key: 'quiz-final',         title: 'Contrôle Final',             url: 'quiz-final.html',         total: 10, category: 'quiz' }
@@ -164,7 +165,7 @@ function updateMainCta(done, nextQuiz) {
   const set = (href, label, sub) => { cta.href = href; $id('mainCtaLabel').textContent = label; $id('mainCtaSub').textContent = sub; };
   const resume = findResume();
   if (resume) {
-    const unit = resume.q.category === 'situations' && resume.q.key === 'simulation' ? 'Étape' : 'Question';
+    const unit = ['simulation', 'box-wifi'].includes(resume.q.key) ? 'Étape' : 'Question';
     set(resume.q.url, 'Continuer', `${resume.q.title} · ${unit} ${resume.cur + 1}/${resume.total}`);
     cta.classList.add('is-resume');
   } else if (done === 0) set('debutant.html', 'Commencer', 'Les Fondamentaux');

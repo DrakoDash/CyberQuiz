@@ -65,7 +65,7 @@
   const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const QUIZ_PAGES = ['debutant', 'pratiques', 'menaces', 'mdp', 'reseaux', 'wifi', 'vie-privee', 'ingenierie-sociale',
     'avance', 'reseaux-securite', 'wifi-interactif', 'incident-response', 'quiz-final'].map(p => p + '.html');
-  const SITUATION_PAGES = ['simulation.html', 'wifi-interactif.html', 'incident-response.html'];
+  const SITUATION_PAGES = ['simulation.html', 'box-wifi.html', 'wifi-interactif.html', 'incident-response.html'];
   // Pages de quiz et de mises en situation : plein écran, sans barre d'onglets (voir app.css).
   const isQuizPage = QUIZ_PAGES.includes(page) || SITUATION_PAGES.includes(page);
   // Retient le dernier module ouvert (bouton « Continuer » de l'accueil).

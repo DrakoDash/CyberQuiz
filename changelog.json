@@ -1,7 +1,7 @@
 {
   "_aide": "Notes de version de CyberQuiz. Pour en ajouter une : copier le bloc de « _modele » tout en haut de la liste « versions » (la plus récente en premier). Mode d'emploi complet dans le README, section « Notes de version ».",
   "_modele": {
-    "version": "Beta 3.3",
+    "version": "Beta 3.4",
     "date": "2026-12-01",
     "titre": "Titre court de la mise à jour",
     "resume": "Une ou deux phrases qui résument la mise à jour (affichées dans la fenêtre « Quoi de neuf ? »).",
@@ -15,6 +15,20 @@
     ]
   },
   "versions": [
+    {
+      "version": "Beta 3.3",
+      "date": "2026-12-11",
+      "titre": "Nouvelle simulation : configurer sa box Wi-Fi",
+      "resume": "Un nouveau module interactif en 12 étapes : sécurise la box de la famille, du mot de passe administrateur jusqu'à la redirection de port.",
+      "essayer": { "texte": "Configurer la box", "lien": "box-wifi.html" },
+      "image": "",
+      "changements": [
+        { "type": "nouveau", "texte": "Mise en situation « Configurer sa box Wi-Fi » : 6 simulations de l'interface d'une box et 6 questions" },
+        { "type": "nouveau", "texte": "Simulations : mot de passe administrateur, nom du réseau et WPA2/WPA3, services à couper (WPS, UPnP…), intrus parmi les appareils connectés, réseau invité, redirection de port" },
+        { "type": "nouveau", "texte": "Nouveau succès « Gardien de la box » : au moins 80 % au module" },
+        { "type": "amelioration", "texte": "Page Mises en situation : la carte « Configurer sa box Wi-Fi » n'est plus « À venir »" }
+      ]
+    },
     {
       "version": "Beta 3.2",
       "date": "2026-12-11",
@@ -191,7 +205,6 @@
     }
   ],
   "a_venir": [
-    { "titre": "Configurer sa box Wi-Fi", "description": "Simulation : changer le mot de passe administrateur, passer en WPA3, désactiver le WPS.", "statut": "prevu", "icone": "📶" },
     { "titre": "Le pare-feu de l'entreprise", "description": "Simulation : autoriser ou bloquer des connexions selon des règles de ports et d'adresses.", "statut": "prevu", "icone": "🧱" },
     { "titre": "Mon smartphone en sécurité", "description": "Simulation : autorisations des applis, faux SMS et QR codes piégés.", "statut": "prevu", "icone": "📱" },
     { "titre": "Mode révision", "description": "Les questions ratées reviennent les jours suivants, jusqu'à être réussies.", "statut": "idee", "icone": "🔁" },
