@@ -22,19 +22,21 @@
     {
       "q": "Quel choix est préférable pour protéger un compte ?",
       "a": [
-        "Un mot de passe long et unique, créé au hasard",
+        "Le même mot de passe très fort sur tous tes comptes",
         "Un mot de passe court mais rempli de symboles",
-        "Le même mot de passe très fort sur tous tes comptes"
+        "Un mot de passe long et unique, créé au hasard",
+        "Ton prénom suivi de ta date de naissance"
       ],
-      "c": 0,
+      "c": 2,
       "e": "La longueur et l'unicité sont essentielles. Un mot de passe court reste vite deviné, même avec des symboles, et un mot de passe réutilisé, même fort, tombe partout en cas de fuite. Un gestionnaire peut en générer un différent pour chaque compte."
     },
     {
       "q": "Que faire si tu reçois un mail qui te demande tes identifiants ?",
       "a": [
         "Ne pas cliquer et signaler le message",
-        "Répondre pour demander qui l'a envoyé",
-        "Cliquer pour vérifier si le site est le vrai"
+        "Transférer le mail à tes amis pour les prévenir",
+        "Cliquer pour vérifier si le site est le vrai",
+        "Répondre pour demander qui l'a envoyé"
       ],
       "c": 0,
       "e": "Ne clique pas : même une simple visite peut suffire à te piéger, et répondre confirme que ton adresse est active. Vérifie la demande par un canal connu, puis signale le message (en entreprise, au service informatique)."
@@ -42,49 +44,54 @@
     {
       "q": "Quel outil analyse tes fichiers pour y détecter des logiciels malveillants ?",
       "a": [
+        "Un pare-feu",
         "Un VPN",
         "Un antivirus",
-        "Un pare-feu"
+        "Un gestionnaire de mots de passe"
       ],
-      "c": 1,
+      "c": 2,
       "e": "L'antivirus analyse les fichiers et les programmes. Le pare-feu filtre les connexions réseau et le VPN chiffre la connexion jusqu'à un serveur : aucun des deux ne recherche de virus dans tes fichiers."
     },
     {
       "q": "À quoi sert HTTPS lors d'une navigation web ?",
       "a": [
-        "À garantir que le site est honnête",
+        "À chiffrer les échanges avec le site",
         "À empêcher le téléchargement de virus",
-        "À chiffrer les échanges avec le site"
+        "À garantir que le site est honnête",
+        "À rendre ta navigation anonyme sur Internet"
       ],
-      "c": 2,
+      "c": 0,
       "e": "HTTPS protège les échanges en transit grâce au chiffrement TLS. Un site frauduleux peut aussi utiliser HTTPS : vérifie toujours le nom de domaine."
     },
     {
       "q": "Quel message ressemble le plus à une tentative de phishing ?",
       "a": [
         "Ton lycée rappelle la date du conseil de classe sur l'ENT",
-        "Ta banque te demande de confirmer tes codes via un lien",
-        "Ta banque annonce une mise à jour de son appli, sans lien"
+        "Un ami te partage une vidéo sur une messagerie",
+        "Ta banque annonce une mise à jour de son appli, sans lien",
+        "Ta banque te demande de confirmer tes codes via un lien"
       ],
-      "c": 1,
+      "c": 3,
       "e": "Le phishing usurpe une identité pour te faire transmettre des informations. Une banque ne demande jamais tes codes par message. Vérifie toute demande inattendue par un canal connu."
     },
     {
       "q": "À quoi sert surtout une mise à jour de sécurité ?",
       "a": [
         "À libérer de l'espace sur le disque",
+        "À ajouter de nouvelles fonctions au système",
         "À supprimer les virus déjà présents",
         "À corriger des failles connues"
       ],
-      "c": 2,
+      "c": 3,
       "e": "Les mises à jour corrigent des failles que les pirates connaissent et exploitent. Elles ne nettoient pas une infection déjà présente : c'est le rôle de l'antivirus."
     },
     {
       "q": "Quelle habitude limite le plus les dégâts si un site se fait pirater ?",
       "a": [
-        "Ajouter un chiffre à la fin de ton mot de passe",
+        "Changer de mot de passe tous les mois",
         "Un mot de passe différent pour chaque site",
-        "Changer de mot de passe tous les mois"
+        "Ajouter un chiffre à la fin de ton mot de passe",
+        "Un mot de passe très long, utilisé partout"
       ],
       "c": 1,
       "e": "Avec un mot de passe unique par site, une fuite ne touche qu'un seul compte. Changer souvent ou ajouter un chiffre ne sert à rien si le même mot de passe (ou presque) est utilisé ailleurs."
@@ -93,8 +100,9 @@
       "q": "Quel téléchargement présente le plus de risque ?",
       "a": [
         "Une mise à jour lancée depuis les paramètres",
-        "Une appli du store officiel avec de bons avis",
-        "Un fichier setup.exe envoyé par un inconnu"
+        "Un document PDF ouvert depuis l'ENT du lycée",
+        "Un fichier setup.exe envoyé par un inconnu",
+        "Une appli du store officiel avec de bons avis"
       ],
       "c": 2,
       "e": "Un programme venant d'une source inconnue peut installer un logiciel malveillant. Les sources officielles réduisent le risque, sans le supprimer complètement."
@@ -102,51 +110,56 @@
     {
       "q": "Que désigne le mot « malware » ?",
       "a": [
+        "Un programme qui ralentit l'ordinateur",
         "Un logiciel qui fonctionne mal",
         "Tout logiciel conçu pour nuire",
         "Uniquement les virus qui se recopient"
       ],
-      "c": 1,
+      "c": 2,
       "e": "Malware (logiciel malveillant) regroupe virus, vers, chevaux de Troie, rançongiciels, logiciels espions… Un logiciel simplement buggé n'est pas un malware : il n'a pas été conçu pour nuire."
     },
     {
       "q": "Où ranger une sauvegarde pour qu'elle reste vraiment utile ?",
       "a": [
-        "Sur une clé USB qui reste toujours branchée",
         "Sur un support séparé, débranché après la copie",
-        "Dans un autre dossier du même ordinateur"
+        "Dans un autre dossier du même ordinateur",
+        "Sur une clé USB qui reste toujours branchée",
+        "Sur le bureau, dans un dossier « Sauvegarde »"
       ],
-      "c": 1,
+      "c": 0,
       "e": "Une copie sur le même appareil, ou sur un support toujours branché, peut être perdue ou chiffrée en même temps que l'original (panne, vol, rançongiciel)."
     },
     {
       "q": "Quel indice doit t'alerter sur un faux site bancaire ?",
       "a": [
         "La présence d'un cadenas dans la barre d'adresse",
-        "Une adresse avec une lettre différente du vrai nom",
-        "Une page qui demande ton identifiant client"
+        "Une page qui affiche le logo de la banque",
+        "Une page qui demande ton identifiant client",
+        "Une adresse avec une lettre différente du vrai nom"
       ],
-      "c": 1,
+      "c": 3,
       "e": "Les fraudeurs imitent les noms de domaine (une lettre changée, un tiret ajouté) et copient les logos. Le cadenas (HTTPS) ne prouve pas l'identité du site, et une page de connexion demande forcément ton identifiant."
     },
     {
       "q": "Avant d'installer une appli, que faut-il vérifier en priorité ?",
       "a": [
-        "L'éditeur et les autorisations demandées",
+        "Qu'elle soit gratuite et sans publicité",
+        "Le nombre d'étoiles et les commentaires positifs",
         "Seulement le nombre de téléchargements affiché",
-        "Qu'elle soit gratuite et sans publicité"
+        "L'éditeur et les autorisations demandées"
       ],
-      "c": 0,
+      "c": 3,
       "e": "De fausses applis peuvent cumuler téléchargements et faux avis. Vérifie qui la publie et si les autorisations demandées sont logiques (une lampe torche n'a pas besoin de tes contacts)."
     },
     {
       "q": "Avant d'utiliser un Wi-Fi public, quelle précaution prendre ?",
       "a": [
-        "Choisir le réseau au nom le plus officiel",
+        "Garder les opérations sensibles pour un réseau sûr",
         "Se connecter au réseau qui a le meilleur signal possible",
-        "Garder les opérations sensibles pour un réseau sûr"
+        "Choisir le réseau au nom le plus officiel",
+        "Se connecter en navigation privée pour être protégé"
       ],
-      "c": 2,
+      "c": 0,
       "e": "N'importe qui peut créer un point d'accès portant le nom d'un café ou d'une gare. Pour ta banque ou tes comptes, utilise ta connexion mobile ou un VPN de confiance, et n'ignore jamais une alerte de certificat."
     },
     {
@@ -154,7 +167,8 @@
       "a": [
         "Tu donnes la carte mais pas le code à 3 chiffres",
         "Tu refuses et vérifies l'offre sur le site officiel",
-        "Tu paies seulement les frais de port, ce n'est presque rien"
+        "Tu paies seulement les frais de port, ce n'est presque rien",
+        "Tu donnes seulement les 4 derniers chiffres de ta carte"
       ],
       "c": 1,
       "e": "Une promesse de cadeau pour obtenir un paiement ou des données est un signal d'alerte classique. Même un petit montant permet de récupérer ta carte ; ne te laisse pas pousser par l'urgence."
@@ -162,11 +176,12 @@
     {
       "q": "Pourquoi éviter de réutiliser un mot de passe ?",
       "a": [
+        "Un site peut alors voir tes autres mots de passe",
         "Une fuite sur un site ouvre tes autres comptes",
         "Les sites détectent les doublons et te bloquent",
-        "Un site peut alors voir tes autres mots de passe"
+        "Le site risque de refuser un mot de passe déjà utilisé"
       ],
-      "c": 0,
+      "c": 1,
       "e": "Des attaquants testent automatiquement les identifiants volés sur d'autres services : c'est le « credential stuffing ». Un mot de passe unique par compte limite les dégâts."
     },
     {
@@ -174,7 +189,8 @@
       "a": [
         "Il enregistre en secret tout ce que tu tapes au clavier",
         "Il affiche des publicités en continu",
-        "Il chiffre tes fichiers et réclame une rançon"
+        "Il chiffre tes fichiers et réclame une rançon",
+        "Il ralentit l'ordinateur pour miner des cryptomonnaies"
       ],
       "c": 2,
       "e": "Le rançongiciel bloque l'accès à tes données en les chiffrant, puis exige un paiement. Celui qui enregistre les frappes est un keylogger ; celui qui affiche des pubs, un adware."
@@ -182,39 +198,43 @@
     {
       "q": "Sur un réseau social, quelle pratique réduit le plus les risques ?",
       "a": [
-        "Garder un profil public mais avec un pseudo",
         "Supprimer tes anciennes publications chaque année",
-        "Limiter ton profil aux personnes que tu connais"
+        "Limiter ton profil aux personnes que tu connais",
+        "Garder un profil public mais avec un pseudo",
+        "Accepter toutes les demandes d'amis de ton lycée"
       ],
-      "c": 2,
+      "c": 1,
       "e": "Un pseudo ne suffit pas : photos, amis et lieux permettent souvent de t'identifier. Limiter la visibilité réduit les informations utilisables pour une arnaque ou une usurpation d'identité."
     },
     {
       "q": "Pourquoi faut-il se méfier d'un lien raccourci inattendu ?",
       "a": [
-        "Il cache le site vers lequel il mène",
+        "Il ne fonctionne qu'une seule fois",
+        "Il est interdit sur la plupart des sites",
         "Il contient forcément un virus",
-        "Il ne fonctionne qu'une seule fois"
+        "Il cache le site vers lequel il mène"
       ],
-      "c": 0,
+      "c": 3,
       "e": "Un lien raccourci n'est pas forcément dangereux, mais il masque sa destination. Vérifie la source et privilégie l'accès direct au service officiel."
     },
     {
       "q": "Quel est le principal intérêt d'un gestionnaire de mots de passe ?",
       "a": [
-        "Avoir un mot de passe fort et différent partout",
         "Ne plus jamais avoir besoin d'un mot de passe principal",
-        "Empêcher à lui seul tout piratage de compte"
+        "Avoir un mot de passe fort et différent partout",
+        "Empêcher à lui seul tout piratage de compte",
+        "Partager facilement tes mots de passe avec tes amis"
       ],
-      "c": 0,
+      "c": 1,
       "e": "Il crée et retient pour toi des mots de passe forts et uniques. Il reste protégé par un mot de passe principal solide et complète d'autres protections, comme la double authentification."
     },
     {
       "q": "Le phishing (hameçonnage) cherche avant tout à :",
       "a": [
         "Te piéger pour obtenir tes informations",
-        "Remplir ta boîte mail de publicités",
-        "Prendre le contrôle de ta webcam"
+        "Bloquer ton compte pour exiger une rançon",
+        "Prendre le contrôle de ta webcam",
+        "Remplir ta boîte mail de publicités"
       ],
       "c": 0,
       "e": "Le phishing imite un expéditeur de confiance pour te faire donner tes identifiants, tes codes ou ta carte. Les publicités en masse, c'est du spam."

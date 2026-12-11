@@ -1,7 +1,7 @@
 {
   "_aide": "Notes de version de CyberQuiz. Pour en ajouter une : copier le bloc de « _modele » tout en haut de la liste « versions » (la plus récente en premier). Mode d'emploi complet dans le README, section « Notes de version ».",
   "_modele": {
-    "version": "Beta 3.2",
+    "version": "Beta 3.3",
     "date": "2026-12-01",
     "titre": "Titre court de la mise à jour",
     "resume": "Une ou deux phrases qui résument la mise à jour (affichées dans la fenêtre « Quoi de neuf ? »).",
@@ -15,6 +15,19 @@
     ]
   },
   "versions": [
+    {
+      "version": "Beta 3.2",
+      "date": "2026-12-11",
+      "titre": "Quatre choix pour chaque question",
+      "resume": "Toutes les questions proposent maintenant quatre réponses, A, B, C et D : plus de pièges, moins de chances de deviner au hasard.",
+      "essayer": { "texte": "Tester un quiz", "lien": "quiz.html" },
+      "image": "",
+      "changements": [
+        { "type": "amelioration", "texte": "77 questions passent de 3 à 4 réponses : Fondamentaux, Bonnes pratiques, Mots de passe, Wi-Fi et Wi-Fi en situation" },
+        { "type": "amelioration", "texte": "Les nouveaux pièges gardent des longueurs équilibrées : la plus longue réponse n'est toujours pas un indice" },
+        { "type": "correction", "texte": "Les parties en cours de ces cinq quiz sont remises à zéro une fois (les scores et les succès sont conservés)" }
+      ]
+    },
     {
       "version": "Beta 3.1",
       "date": "2026-12-11",

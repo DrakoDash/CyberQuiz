@@ -10,14 +10,15 @@ Ouvre le fichier du quiz (sur GitHub : icône crayon ✏️) et modifie la liste
 ```json
 {
   "q": "Le texte de la question ?",
-  "a": ["Réponse A", "Réponse B", "Réponse C"],
+  "a": ["Réponse A", "Réponse B", "Réponse C", "Réponse D"],
   "c": 1,
   "e": "L'explication affichée dans la correction.",
   "scenario": "Mise en contexte (facultatif, à supprimer si inutile)"
 }
 ```
 
-- `c` = numéro de la **bonne réponse en commençant à 0** : 0 = A, 1 = B, 2 = C…
+- Tous les quiz utilisent **4 réponses (A, B, C, D)** : une bonne et trois pièges.
+- `c` = numéro de la **bonne réponse en commençant à 0** : 0 = A, 1 = B, 2 = C, 3 = D.
 - Entre deux questions, il faut une **virgule** `},` — mais **pas** après la dernière.
 - Les guillemets à l'intérieur d'un texte s'écrivent `\"` (ou utilise les guillemets français « »).
 - Si le fichier contient une erreur, la page du quiz affiche un message qui indique où chercher.

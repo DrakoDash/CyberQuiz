@@ -24,7 +24,8 @@
       "a": [
         "Réponse A",
         "Réponse B (la bonne)",
-        "Réponse C"
+        "Réponse C",
+        "Réponse D"
       ],
       "c": 1,
       "e": "Pourquoi B est la bonne réponse."
@@ -34,7 +35,9 @@
       "scenario": "Tu reçois un SMS de ta banque…",
       "a": [
         "Réponse A (la bonne)",
-        "Réponse B"
+        "Réponse B",
+        "Réponse C",
+        "Réponse D"
       ],
       "c": 0,
       "e": "Explication."

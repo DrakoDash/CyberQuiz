@@ -23,18 +23,20 @@
       "q": "Quel mot de passe est particulièrement facile à deviner ?",
       "a": [
         "Quatre mots tirés au hasard et séparés par des tirets bas",
+        "Une phrase de passe générée par un gestionnaire",
         "Une suite de 16 caractères créée par un gestionnaire",
         "Le prénom de ton chat suivi de ton année de naissance"
       ],
-      "c": 2,
+      "c": 3,
       "e": "Des informations publiques et des motifs prévisibles facilitent les essais. La robustesse dépend de la longueur et du caractère imprévisible du secret."
     },
     {
       "q": "À génération aléatoire comparable, quel changement rend un mot de passe plus difficile à deviner ?",
       "a": [
         "Augmenter sa longueur",
+        "Mettre une majuscule au début",
         "Ajouter un point d'exclamation à la fin",
-        "Mettre une majuscule au début"
+        "Remplacer les « o » par des « 0 »"
       ],
       "c": 0,
       "e": "Chaque caractère en plus multiplie le nombre de combinaisons. Une majuscule au début ou un « ! » à la fin sont des habitudes si courantes que les outils d'attaque les testent en premier."
@@ -42,71 +44,78 @@
     {
       "q": "Pourquoi éviter des mots du dictionnaire dans son mot de passe ?",
       "a": [
+        "Ils sont plus difficiles à taper sans erreur",
+        "Ils utilisent trop peu de lettres différentes",
         "Les outils d'attaque testent d'abord les mots courants",
-        "La plupart des sites refusent les vrais mots",
-        "Ils utilisent trop peu de lettres différentes"
+        "La plupart des sites refusent les vrais mots"
       ],
-      "c": 0,
+      "c": 2,
       "e": "Les attaques par dictionnaire essaient des millions de mots courants et leurs variantes. Des mots choisis au hasard et assez nombreux (phrase de passe) restent possibles : ce qui compte, c'est l'imprévisibilité."
     },
     {
       "q": "Est-il sûr d'utiliser ta date de naissance dans un mot de passe ?",
       "a": [
         "Oui, si tu l'écris à l'envers",
+        "Oui, si elle est suivie d'un symbole",
         "Non, elle est facile à trouver en ligne",
-        "Oui, si elle est suivie d'un symbole"
+        "Oui, si tu ajoutes ton prénom avant"
       ],
-      "c": 1,
+      "c": 2,
       "e": "Ta date de naissance apparaît souvent sur les réseaux sociaux ou dans des fuites. Écrite à l'envers ou suivie d'un symbole, elle reste prévisible."
     },
     {
       "q": "Quelle méthode est conçue pour résister au phishing du site de connexion ?",
       "a": [
-        "Un code d'appli d'authentification",
         "Un code reçu par SMS",
+        "Un code d'appli d'authentification",
+        "Une question secrète personnelle",
         "Une clé de sécurité FIDO2"
       ],
-      "c": 2,
+      "c": 3,
       "e": "FIDO2/WebAuthn (clés de sécurité, passkeys) lie la connexion au vrai site. Un code temporaire, même venant d'une appli, peut être recopié par la victime sur un faux site."
     },
     {
       "q": "Quelle méthode de double authentification est la plus solide ?",
       "a": [
-        "Une appli d'authentification ou une clé",
         "Une question secrète en plus du mot de passe",
-        "Un code envoyé par SMS"
+        "Un code envoyé par SMS",
+        "Une appli d'authentification ou une clé",
+        "Un code envoyé par e-mail"
       ],
-      "c": 0,
+      "c": 2,
       "e": "Les applis d'authentification et les clés de sécurité résistent mieux que le SMS (détournement de numéro). Une question secrète n'est pas un second facteur : sa réponse se devine ou se trouve en ligne."
     },
     {
       "q": "Pourquoi les SMS ne sont-ils pas le meilleur second facteur ?",
       "a": [
+        "Les SMS ne sont pas chiffrés par le téléphone",
         "Le numéro peut être détourné (SIM swapping)",
         "Le code SMS est trop court pour être sûr",
-        "Les SMS ne sont pas chiffrés par le téléphone"
+        "Le SMS peut arriver en retard"
       ],
-      "c": 0,
+      "c": 1,
       "e": "Avec le SIM swapping, un escroc convainc l'opérateur de transférer ton numéro sur sa carte SIM et reçoit tes codes. Le SMS reste toutefois bien mieux que pas de second facteur du tout."
     },
     {
       "q": "Est-ce grave d'utiliser le même mot de passe sur plusieurs sites ?",
       "a": [
-        "Non, si ce sont tous des sites connus et sérieux",
         "Oui, une seule fuite ouvre tous ces comptes",
+        "Non, si tu changes une lettre selon le site",
+        "Non, si ce sont tous des sites connus et sérieux",
         "Non, s'il est long et complexe"
       ],
-      "c": 1,
+      "c": 0,
       "e": "Un attaquant teste automatiquement les identifiants divulgués sur d'autres services. Même un mot de passe très fort ne protège plus rien une fois qu'il a fuité, et les grands sites aussi se font pirater."
     },
     {
       "q": "Pourquoi « 123456 » est-il un mauvais mot de passe ?",
       "a": [
-        "Il est interdit par tous les sites web",
+        "Il est trop court pour être chiffré par le site",
         "Il lui manque une majuscule pour être accepté",
+        "Il est interdit par tous les sites web",
         "C'est l'un des premiers testés par les pirates"
       ],
-      "c": 2,
+      "c": 3,
       "e": "Ce secret figure en tête des listes de mots de passe les plus utilisés : il est essayé immédiatement. Ajouter une majuscule (« A123456 ») ne le rendrait pas imprévisible."
     },
     {
@@ -114,7 +123,8 @@
       "a": [
         "Moins d'une seconde",
         "Plusieurs semaines de calcul",
-        "Environ une journée"
+        "Environ une journée",
+        "Environ une heure"
       ],
       "c": 0,
       "e": "« 123456 » fait partie des tout premiers essais de n'importe quel outil d'attaque. Pour un mot de passe vraiment aléatoire, le temps dépend de sa longueur et des protections du site."
@@ -122,29 +132,32 @@
     {
       "q": "Un mot de passe noté sur un post-it collé sous le clavier, c'est :",
       "a": [
+        "Sans danger s'il n'y a pas le nom du site",
         "Acceptable si le bureau ferme à clé",
-        "Risqué : c'est la première cachette vérifiée",
-        "Sans danger s'il n'y a pas le nom du site"
+        "Sans risque si tu es seul à utiliser ce bureau",
+        "Risqué : c'est la première cachette vérifiée"
       ],
-      "c": 1,
+      "c": 3,
       "e": "Sous le clavier, derrière l'écran, dans le tiroir : ce sont les premiers endroits regardés. Utilise un gestionnaire ou, pour des codes de secours, un lieu de conservation vraiment protégé."
     },
     {
       "q": "Tu dois mémoriser un mot de passe principal. Quel choix privilégier ?",
       "a": [
-        "Ton prénom avec des @ et des 0 à la place des lettres",
         "Une phrase de passe de mots tirés au hasard",
+        "Ton prénom avec des @ et des 0 à la place des lettres",
+        "Le nom de ton équipe préférée suivi de 2024",
         "Une citation célèbre suivie de chiffres"
       ],
-      "c": 1,
+      "c": 0,
       "e": "Des mots choisis au hasard sont moins prévisibles qu'une citation connue ou qu'un prénom déguisé. N'utilise jamais un exemple vu en cours comme vrai mot de passe."
     },
     {
       "q": "Qu'est-ce qu'une phrase de passe ?",
       "a": [
+        "Un mot de passe composé uniquement de lettres",
         "Une question secrète et sa réponse",
-        "Un code à usage unique reçu par SMS ou mail",
-        "Un secret long fait de plusieurs mots"
+        "Un secret long fait de plusieurs mots",
+        "Un code à usage unique reçu par SMS ou mail"
       ],
       "c": 2,
       "e": "Une phrase de passe sert de mot de passe. Sa robustesse vient de sa longueur et du choix imprévisible des mots, pas seulement des espaces ou des symboles."
@@ -152,11 +165,12 @@
     {
       "q": "Pour un compte ordinaire, faut-il imposer un nouveau mot de passe chaque mois sans signe de compromission ?",
       "a": [
+        "Oui, c'est la règle conseillée pour tous les comptes",
         "Non, seulement en cas de fuite ou de doute",
         "Oui, en alternant entre deux mots de passe",
         "Oui, en ajoutant le numéro du mois à la fin"
       ],
-      "c": 0,
+      "c": 1,
       "e": "Le renouvellement forcé pousse à des variantes prévisibles (« Motdepasse11 », « Motdepasse12 »…). Change un secret exposé ou suspect, et respecte les règles particulières de ton organisation."
     },
     {
@@ -164,7 +178,8 @@
       "a": [
         "Ajouter un chiffre à la fin du même mot de passe",
         "Le changer et déconnecter les autres sessions",
-        "Surveiller le compte et agir si quelque chose se passe"
+        "Surveiller le compte et agir si quelque chose se passe",
+        "Prévenir tes contacts sans changer le mot de passe"
       ],
       "c": 1,
       "e": "Depuis un appareil sain, change le secret, ferme les sessions suspectes et vérifie les moyens de récupération. Changer le mot de passe seul ne ferme pas toujours les sessions déjà ouvertes."
@@ -172,51 +187,56 @@
     {
       "q": "Quel avantage apporte une clé FIDO2 face à un code SMS ?",
       "a": [
-        "Elle protège aussi l'ordinateur des virus",
+        "Elle empêche le site de subir une fuite de données",
+        "Elle ne répond qu'au vrai site, pas à un faux",
         "Elle chiffre tout ce que tu fais ensuite sur le site",
-        "Elle ne répond qu'au vrai site, pas à un faux"
+        "Elle protège aussi l'ordinateur des virus"
       ],
-      "c": 2,
+      "c": 1,
       "e": "La clé vérifie l'adresse du site avant de répondre : un faux site ne peut rien en tirer. Elle ne remplace ni l'antivirus ni HTTPS."
     },
     {
       "q": "Que prévoir avant de protéger un compte par une clé de sécurité ?",
       "a": [
         "Prêter un double de la clé à un ami",
-        "Désactiver complètement le mot de passe du compte",
-        "Un moyen de secours si tu perds la clé"
+        "Un moyen de secours si tu perds la clé",
+        "Noter le code PIN directement sur la clé",
+        "Désactiver complètement le mot de passe du compte"
       ],
-      "c": 2,
+      "c": 1,
       "e": "Sans clé de secours ni codes de récupération rangés en lieu sûr, perdre la clé peut te bloquer hors de ton compte. Une clé de sécurité ne se partage pas."
     },
     {
       "q": "Remplacer le « a » par « @ » dans un mot courant suffit-il ?",
       "a": [
-        "Oui, si tu remplaces aussi tous les o par des 0",
         "Non, les pirates testent ces substitutions",
-        "Oui, si le mot fait plus de 8 lettres"
+        "Oui, si le mot fait plus de 8 lettres",
+        "Oui, si tu remplaces aussi tous les o par des 0",
+        "Oui, si tu ajoutes une majuscule au début"
       ],
-      "c": 1,
+      "c": 0,
       "e": "Les outils d'attaque connaissent toutes les substitutions courantes (@ pour a, 0 pour o, 3 pour e…). Préfère un secret long et imprévisible à un mot courant légèrement déguisé."
     },
     {
       "q": "Où activer la double authentification (MFA) d'un service ?",
       "a": [
+        "Dans les réglages de ta box Internet",
         "Dans l'antivirus de ton ordinateur",
-        "Dans les paramètres de sécurité du compte",
-        "Dans les réglages de ton navigateur"
+        "Dans les réglages de ton navigateur",
+        "Dans les paramètres de sécurité du compte"
       ],
-      "c": 1,
+      "c": 3,
       "e": "Le MFA se règle compte par compte, dans les paramètres de sécurité ou de connexion du service (le nom exact du menu varie). Conserve les codes de récupération en lieu sûr."
     },
     {
       "q": "Pourquoi garder les codes de récupération donnés à l'activation du MFA ?",
       "a": [
+        "Pour les donner au support s'il te les demande",
+        "Pour accélérer la connexion sur un nouvel appareil",
         "Pour entrer dans ton compte si tu perds ton téléphone",
-        "Pour te connecter sans mot de passe au quotidien",
-        "Pour les donner au support s'il te les demande"
+        "Pour te connecter sans mot de passe au quotidien"
       ],
-      "c": 0,
+      "c": 2,
       "e": "Rangés en lieu sûr (gestionnaire, papier sous clé), ils te dépannent si ton téléphone ou ta clé disparaît. Un vrai support ne te les demandera jamais : qui les réclame est un escroc."
     }
   ]

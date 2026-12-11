@@ -23,33 +23,36 @@
       "q": "Quel réglage choisir parmi ces propositions ?",
       "scenario": "Tu configures une nouvelle box pour plusieurs appareils.",
       "a": [
-        "WEP avec une clé longue",
         "WPA3, ou WPA2-AES si besoin",
-        "WPA2-TKIP pour la compatibilité"
+        "WEP avec une clé longue",
+        "WPA2-TKIP pour la compatibilité",
+        "Un réseau ouvert avec portail captif"
       ],
-      "c": 1,
+      "c": 0,
       "e": "WEP est cassé quelle que soit la clé, et TKIP est un mode ancien et faible. Choisis WPA3 si tous les appareils le gèrent, sinon WPA2-AES, et maintiens la box à jour."
     },
     {
       "q": "Que désigne WPA2-Personal avec une clé prépartagée (PSK) ?",
       "scenario": "Vous devez sécuriser votre WiFi avec un mot de passe que vos visiteurs connaîtront.",
       "a": [
-        "Un certificat numérique par utilisateur",
         "Un mot de passe partagé par tous",
-        "Un compte et un mot de passe par personne"
+        "Un compte et un mot de passe par personne",
+        "Une connexion sans aucun mot de passe",
+        "Un certificat numérique par utilisateur"
       ],
-      "c": 1,
+      "c": 0,
       "e": "En WPA2-Personal (PSK), tout le monde partage le même secret. Un compte ou un certificat par personne correspond à WPA2-Enterprise (802.1X). Un réseau invité séparé évite de donner l'accès au réseau principal."
     },
     {
       "q": "Vous détectez un réseau WiFi sans nom visible. De quoi s'agit-il ?",
       "scenario": "Vous explorez les réseaux WiFi disponibles et voyez plusieurs noms, mais l'un d'eux est caché.",
       "a": [
-        "Un réseau dont le SSID est masqué",
         "Un réseau invisible et donc mieux protégé",
+        "Un réseau dont le SSID est masqué",
+        "Un réseau en panne qui n'émet plus",
         "Un réseau forcément piégé par un pirate"
       ],
-      "c": 0,
+      "c": 1,
       "e": "Masquer le SSID ne protège pas : le nom se retrouve facilement en analysant le trafic. Ce n'est pas non plus forcément un piège : c'est de la sécurité par obscurité."
     },
     {
@@ -58,7 +61,8 @@
       "a": [
         "TKIP",
         "WEP-104",
-        "AES-CCMP"
+        "AES-CCMP",
+        "RC4"
       ],
       "c": 2,
       "e": "AES-CCMP est le chiffrement à utiliser en WPA2. TKIP est un ancien mode de transition et WEP est cassé depuis longtemps."
@@ -68,8 +72,9 @@
       "scenario": "En arrivant au café, vous voyez deux réseaux 'CafeFreeWiFi'. Comment identifier le vrai ?",
       "a": [
         "Un faux réseau qui imite le vrai",
+        "Un répéteur qui double la portée du vrai",
         "Le même réseau diffusé en 2,4 et 5 GHz",
-        "Un répéteur qui double la portée du vrai"
+        "Un virus qui se copie sur le routeur"
       ],
       "c": 0,
       "e": "Un Evil Twin reprend le nom d'un réseau légitime pour intercepter les échanges. Attention : un même nom peut aussi apparaître pour un répéteur ou deux bandes de fréquence, d'où l'intérêt de demander au personnel."
@@ -78,33 +83,36 @@
       "q": "Quelle fonction le bouton WPS propose-t-il ?",
       "scenario": "Vous trouvez un bouton 'WPS' sur votre routeur et vous vous demandez à quoi il sert.",
       "a": [
+        "Masquer le nom du réseau Wi-Fi",
         "Simplifier la connexion d'un appareil",
         "Chiffrer le réseau en WPA3",
         "Accélérer le débit du Wi-Fi pour tous les appareils"
       ],
-      "c": 0,
+      "c": 1,
       "e": "WPS simplifie l'association. Le mode WPS par code PIN présente notamment des risques ; le bouton fonctionne différemment. Désactive WPS si cette fonction est inutile."
     },
     {
       "q": "Quel est le risque d’une clé Wi-Fi prévisible ?",
       "scenario": "Un collègue propose une clé Wi-Fi très prévisible comme '12345678'.",
       "a": [
+        "Elle fonctionne moins bien à distance",
         "Elle sera trouvée par des essais courants",
         "Aucun, si le réseau est en WPA3",
         "Aucun, si très peu de monde capte le signal de ta box"
       ],
-      "c": 0,
+      "c": 1,
       "e": "Les attaquants essaient d'abord les mots de passe les plus courants. Même WPA3 ne protège pas une clé devinable, et le signal porte souvent plus loin qu'on ne le pense. Choisis une clé longue et imprévisible."
     },
     {
       "q": "À quoi sert la fragmentation de trames ?",
       "scenario": "Pendant un TP réseau, tu observes que certaines données sont transmises en plusieurs fragments.",
       "a": [
+        "Compresser les fichiers échangés",
         "Rendre les données illisibles en les découpant",
-        "Découper les données pour les transmettre",
-        "Accélérer le chiffrement du réseau"
+        "Accélérer le chiffrement du réseau",
+        "Découper les données pour les transmettre"
       ],
-      "c": 1,
+      "c": 3,
       "e": "La fragmentation est un mécanisme de transmission, pas une protection de confidentialité. Elle ne remplace pas le chiffrement."
     },
     {
@@ -113,18 +121,20 @@
       "a": [
         "Le masquage du nom du réseau",
         "Le filtrage des adresses MAC",
+        "La réduction de la portée du signal",
         "Un mot de passe fort en WPA2/WPA3"
       ],
-      "c": 2,
+      "c": 3,
       "e": "Vérifie les appareils connectés, la configuration et les mises à jour. Un filtrage MAC seul n'est pas une authentification forte : les adresses peuvent être copiées."
     },
     {
       "q": "Qu'est-ce qu'une attaque KRACK (Key Reinstallation Attack) en WiFi ?",
       "scenario": "Une faille critique a été découverte dans WPA2. Vous devez comprendre le risque.",
       "a": [
-        "Deviner le mot de passe Wi-Fi par force brute",
+        "Copier le réseau pour en créer un faux",
         "Saturer le routeur de demandes de connexion",
-        "Réinstaller des clés pour déchiffrer le trafic"
+        "Réinstaller des clés pour déchiffrer le trafic",
+        "Deviner le mot de passe Wi-Fi par force brute"
       ],
       "c": 2,
       "e": "KRACK vise la gestion de réinstallation de clés dans certaines implémentations WPA2. Les mises à jour des appareils et points d'accès corrigent ces défauts ; changer seulement le mot de passe n'est pas un correctif."

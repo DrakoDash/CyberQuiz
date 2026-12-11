@@ -22,21 +22,23 @@
     {
       "q": "Quel réglage protège le mieux un réseau Wi-Fi domestique ?",
       "a": [
-        "Un réseau ouvert avec filtrage des adresses MAC",
+        "WPA3, ou WPA2-AES si un appareil l'exige",
+        "WPA2-TKIP pour rester compatible",
         "WEP avec une clé très longue",
-        "WPA3, ou WPA2-AES si un appareil l'exige"
+        "Un réseau ouvert avec filtrage des adresses MAC"
       ],
-      "c": 2,
+      "c": 0,
       "e": "WEP se casse en quelques minutes, quelle que soit la longueur de la clé. Le filtrage MAC se contourne facilement (une adresse MAC se copie). Utilise WPA3 ou WPA2-AES, un secret robuste et une box à jour."
     },
     {
       "q": "Pourquoi se méfier d'un point d'accès public inconnu ?",
       "a": [
+        "Il installe automatiquement des virus sur ton appareil",
+        "Il est forcément plus lent et moins stable qu'un réseau privé",
         "Il désactive le chiffrement HTTPS des sites",
-        "N'importe qui peut créer un réseau du même nom",
-        "Il est forcément plus lent et moins stable qu'un réseau privé"
+        "N'importe qui peut créer un réseau du même nom"
       ],
-      "c": 1,
+      "c": 3,
       "e": "Un faux réseau peut imiter celui d'un café ou d'une gare. Vérifie son nom auprès du lieu et préfère une connexion de confiance pour les usages sensibles."
     },
     {
@@ -44,6 +46,7 @@
       "a": [
         "Ton identité face aux sites où tu te connectes",
         "Ton trafic sur le réseau local, jusqu'au serveur VPN",
+        "Tes comptes contre les mails de phishing",
         "Ton ordinateur contre les virus téléchargés"
       ],
       "c": 1,
@@ -53,8 +56,9 @@
       "q": "Que signifie VPN ?",
       "a": [
         "Virtual Private Network",
-        "Virtual Public Node",
-        "Verified Protection Network"
+        "Verified Private Node",
+        "Verified Protection Network",
+        "Virtual Public Node"
       ],
       "c": 0,
       "e": "Un réseau privé virtuel crée un tunnel entre ton appareil et un serveur. Correctement configuré, ce tunnel est chiffré."
@@ -63,48 +67,53 @@
       "q": "Que cherche une attaque de type « HTTPS stripping » ?",
       "a": [
         "Retirer le certificat d'un site pour le bloquer",
-        "Copier un site HTTPS sur un autre nom de domaine",
-        "Ramener ta connexion vers du HTTP non chiffré"
+        "Ramener ta connexion vers du HTTP non chiffré",
+        "Saturer un site HTTPS de requêtes",
+        "Copier un site HTTPS sur un autre nom de domaine"
       ],
-      "c": 2,
+      "c": 1,
       "e": "L'attaquant placé au milieu empêche le passage en HTTPS pour lire les échanges en clair. Taper https:// et le mécanisme HSTS des sites limitent ce risque."
     },
     {
       "q": "Que permet de vérifier un certificat TLS valide ?",
       "a": [
+        "Que le site respecte le RGPD",
         "Que l'entreprise derrière le site est honnête",
-        "Que la connexion est bien établie avec ce domaine",
-        "Que le site ne contient aucun logiciel malveillant"
+        "Que le site ne contient aucun logiciel malveillant",
+        "Que la connexion est bien établie avec ce domaine"
       ],
-      "c": 1,
+      "c": 3,
       "e": "Le navigateur vérifie que le certificat correspond au domaine visité et qu'il est signé par une autorité reconnue. Un site d'arnaque peut tout à fait avoir un certificat valide."
     },
     {
       "q": "Sur un Wi-Fi ouvert, des échanges HTTPS bien établis sont-ils lisibles par tous ?",
       "a": [
+        "Non, aucune attaque n'est possible avec HTTPS",
         "Non, mais le réseau peut tenter d'autres attaques",
         "Oui, sans mot de passe Wi-Fi rien n'est chiffré sur ce réseau",
         "Oui, sauf si tu utilises la navigation privée"
       ],
-      "c": 0,
+      "c": 1,
       "e": "Le chiffrement HTTPS ne dépend pas du mot de passe Wi-Fi. Certaines informations restent visibles (sites visités), et un réseau malveillant peut tenter un faux portail ou un HTTPS stripping."
     },
     {
       "q": "Qu'est-ce qu'un « Evil Twin » ?",
       "a": [
-        "Un faux point d'accès qui imite un vrai réseau",
         "Un virus qui se copie sur deux appareils à la fois",
-        "Un second routeur qui étend la portée du Wi-Fi"
+        "Un second routeur qui étend la portée du Wi-Fi",
+        "Un faux point d'accès qui imite un vrai réseau",
+        "Un réseau Wi-Fi protégé par deux mots de passe"
       ],
-      "c": 0,
+      "c": 2,
       "e": "Le nom d'un réseau ne prouve pas son identité : un « jumeau maléfique » porte le même nom que le vrai. Désactive la connexion automatique aux réseaux inconnus."
     },
     {
       "q": "Changer le nom du Wi-Fi suffit-il à le sécuriser ?",
       "a": [
-        "Oui, si le réseau est masqué (SSID caché)",
         "Oui, si le nouveau nom ne révèle ni ton nom ni l'opérateur de la box",
-        "Non, il faut un chiffrement et un mot de passe solides"
+        "Oui, si le réseau est masqué (SSID caché)",
+        "Non, il faut un chiffrement et un mot de passe solides",
+        "Oui, à condition de redémarrer la box ensuite"
       ],
       "c": 2,
       "e": "Un nom neutre évite de donner des indices, mais ne protège rien. Un réseau masqué reste détectable avec des outils simples. Seuls le chiffrement et l'authentification protègent l'accès."
@@ -112,31 +121,34 @@
     {
       "q": "Quel réglage protège réellement une box Internet ?",
       "a": [
+        "Masquer le nom du réseau pour que personne ne le voie",
+        "Réduire la puissance d'émission au minimum",
         "Changer le mot de passe d'administration et la mettre à jour",
-        "Activer seulement le filtrage des adresses MAC des appareils",
-        "Masquer le nom du réseau pour que personne ne le voie"
+        "Activer seulement le filtrage des adresses MAC des appareils"
       ],
-      "c": 0,
+      "c": 2,
       "e": "Le mot de passe d'administration par défaut (admin/admin) est connu de tous. Change-le, installe les mises à jour et utilise un secret Wi-Fi différent. Masquer le réseau et filtrer les MAC se contournent."
     },
     {
       "q": "Le signal Wi-Fi dépasse ton logement. Qu'est-ce que cela implique ?",
       "a": [
         "Le chiffrement fonctionne moins bien à distance",
-        "Des inconnus le captent : le mot de passe est essentiel",
-        "Ton mot de passe Wi-Fi devient visible par les voisins et depuis la rue"
+        "Rien : le signal est chiffré, donc invisible",
+        "Ton mot de passe Wi-Fi devient visible par les voisins et depuis la rue",
+        "Des inconnus le captent : le mot de passe est essentiel"
       ],
-      "c": 1,
+      "c": 3,
       "e": "Recevoir le signal ne veut pas dire pouvoir se connecter : c'est l'authentification et le chiffrement qui empêchent l'accès, quelle que soit la distance."
     },
     {
       "q": "Qu'est-ce que le « packet sniffing » ?",
       "a": [
-        "La recherche du mot de passe Wi-Fi par essais",
+        "La capture et l'analyse des paquets d'un réseau",
+        "Le blocage des sites dangereux sur un réseau",
         "L'envoi massif de paquets pour couper un réseau",
-        "La capture et l'analyse des paquets d'un réseau"
+        "La recherche du mot de passe Wi-Fi par essais"
       ],
-      "c": 2,
+      "c": 0,
       "e": "La capture sert au diagnostic dans un cadre autorisé (Wireshark, par exemple). Un contenu correctement chiffré reste illisible même capturé. Couper un réseau par saturation, c'est un déni de service."
     }
   ]
