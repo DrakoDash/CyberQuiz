@@ -1,0 +1,188 @@
+{
+  "id": "avance",
+  "titre": "Quiz Avancé",
+  "titre_onglet": "Quiz Avancé — CyberQuiz",
+  "categorie": "quiz",
+  "niveau": "Difficile",
+  "module": "09",
+  "parcours": "Apprendre à se protéger",
+  "description": "Explore les mécanismes techniques qui renforcent la sécurité.",
+  "themes": [
+    "Cryptographie",
+    "Code",
+    "Contrôle d’accès"
+  ],
+  "couleur": "144, 166, 255",
+  "couleur2": "#cf9bff",
+  "mode": "entrainement",
+  "consigne": "15 questions · Choisis tes réponses, puis consulte la correction à la fin.",
+  "pied_de_page": "CyberQuiz · Apprendre, comprendre, progresser.",
+  "illustration": "<rect x=\"62\" y=\"62\" width=\"76\" height=\"76\" rx=\"10\"/><path d=\"M79 43v19m21-19v19m21-19v19M79 138v19m21-19v19m21-19v19M43 79h19m-19 21h19m-19 21h19M138 79h19m-19 21h19m-19 21h19\"/><path class=\"art-bright\" d=\"m87 87-13 13 13 13m26-26 13 13-13 13m-9-31-8 36\"/>",
+  "questions": [
+    {
+      "q": "Quel objectif vise la confidentialité ?",
+      "a": [
+        "Rendre les services disponibles en permanence, même pendant un incident",
+        "Limiter l’accès aux seules personnes autorisées",
+        "Supprimer régulièrement les sauvegardes",
+        "Publier les journaux d’activité sur un site public"
+      ],
+      "c": 1,
+      "e": "La confidentialité se distingue de l'intégrité, qui protège contre les modifications non autorisées, et de la disponibilité, qui concerne l'accès au service."
+    },
+    {
+      "q": "Quelle mesure limite une injection SQL ?",
+      "a": [
+        "Concaténer les champs reçus dans la requête",
+        "Utiliser des requêtes paramétrées",
+        "Masquer le formulaire avec du CSS",
+        "Renommer la base"
+      ],
+      "c": 1,
+      "e": "Les paramètres séparent les valeurs du code SQL. La validation des entrées et le moindre privilège complètent cette protection."
+    },
+    {
+      "q": "Pour afficher du texte non fiable dans une page, quelle propriété évite de l’interpréter comme du HTML ?",
+      "a": [
+        "innerHTML",
+        "outerHTML",
+        "textContent",
+        "document.write"
+      ],
+      "c": 2,
+      "e": "textContent traite la valeur comme du texte. Cela convient aux questions et réponses du quiz lorsqu'aucune mise en forme HTML n'est attendue."
+    },
+    {
+      "q": "Comment stocker les mots de passe côté serveur ?",
+      "a": [
+        "En clair dans la base de données du service",
+        "Chiffrés avec une clé publique que tout le monde peut consulter",
+        "Encodés en Base64, ce qui suffit à les protéger",
+        "Hachés avec une fonction lente et un sel unique"
+      ],
+      "c": 3,
+      "e": "Le serveur vérifie une empreinte calculée avec une fonction adaptée, par exemple Argon2id correctement configuré. Base64 n'est pas du chiffrement."
+    },
+    {
+      "q": "À quoi sert un sel dans le stockage des mots de passe ?",
+      "a": [
+        "À remplacer le mot de passe saisi par l’utilisateur au moment de la connexion",
+        "Rendre chaque empreinte unique, contre les tables précalculées",
+        "À rendre les mots de passe lisibles par les administrateurs du service",
+        "À supprimer la nécessité de s’authentifier auprès du service"
+      ],
+      "c": 1,
+      "e": "Un sel doit être distinct pour chaque secret ; il n'a pas besoin d'être confidentiel. Il complète une fonction de dérivation adaptée."
+    },
+    {
+      "q": "Que signifie le moindre privilège ?",
+      "a": [
+        "Donner les droits administrateur à tous les membres de l’équipe",
+        "Accorder seulement les droits nécessaires à la tâche confiée",
+        "Créer des comptes sans jamais limiter leurs autorisations",
+        "Partager un compte unique entre tous les collaborateurs"
+      ],
+      "c": 1,
+      "e": "Limiter les droits réduit les conséquences d'une erreur ou d'une compromission. Réévalue les accès lorsqu'un rôle change."
+    },
+    {
+      "q": "Pourquoi segmenter un réseau ?",
+      "a": [
+        "Pour remplacer TLS sur les échanges internes",
+        "Pour rendre les appareils accessibles depuis Internet",
+        "Pour cloisonner et limiter la propagation d’un incident",
+        "Pour supprimer les mises à jour de sécurité"
+      ],
+      "c": 2,
+      "e": "La segmentation doit être accompagnée de règles de filtrage. Un VLAN seul n'est pas une politique complète de sécurité."
+    },
+    {
+      "q": "Quelle différence distingue généralement IDS et IPS ?",
+      "a": [
+        "Un IDS chiffre les données et un IPS les compresse",
+        "Un IDS détecte et alerte, un IPS bloque aussi le trafic",
+        "Ils sont tous deux de simples antivirus sans aucune autre fonction",
+        "Un IDS supprime toujours les paquets suspects"
+      ],
+      "c": 1,
+      "e": "La capacité de prévention dépend du positionnement et de la configuration. Les alertes doivent être surveillées et ajustées."
+    },
+    {
+      "q": "Quel est le rôle de DNSSEC ?",
+      "a": [
+        "Chiffrer automatiquement toute la navigation sur le réseau",
+        "Cacher les noms de domaine à tous les utilisateurs du réseau",
+        "Remplacer un pare-feu sur les réseaux d’entreprise",
+        "Vérifier l’intégrité et l’origine des réponses DNS signées"
+      ],
+      "c": 3,
+      "e": "DNSSEC ajoute des signatures aux données DNS. Il ne chiffre pas les requêtes DNS ni le contenu des sites."
+    },
+    {
+      "q": "Que fait HSTS lorsqu’il est appliqué par le navigateur ?",
+      "a": [
+        "Désactive la vérification des certificats",
+        "Impose l’usage de HTTPS pour le domaine concerné",
+        "Stocke tous les mots de passe de l’utilisateur sur le serveur",
+        "Garantit que le site visité ne peut pas être malveillant"
+      ],
+      "c": 1,
+      "e": "HSTS limite le retour à HTTP. Sa protection initiale dépend notamment d'une politique déjà connue ou d'un préchargement ; il ne remplace pas TLS."
+    },
+    {
+      "q": "Comment vérifier qu’une sauvegarde permet réellement une reprise ?",
+      "a": [
+        "En regardant seulement le nom du fichier de sauvegarde",
+        "En supprimant les fichiers originaux pour comparer",
+        "En laissant la sauvegarde branchée en permanence sur le réseau",
+        "En réalisant un test de restauration en environnement isolé"
+      ],
+      "c": 3,
+      "e": "Un test contrôle la lisibilité, la complétude et la procédure de récupération. Des sauvegardes séparées réduisent l'impact d'un incident."
+    },
+    {
+      "q": "Une clé d’API secrète a été publiée sur GitHub. Que faire ?",
+      "a": [
+        "Supprimer seulement la ligne du dernier commit publié",
+        "La révoquer et en générer une nouvelle",
+        "La renommer dans le fichier de configuration du projet",
+        "La passer en Base64 pour la masquer aux regards"
+      ],
+      "c": 1,
+      "e": "Un secret publié peut avoir été copié ou rester dans l'historique. Le retrait du code ne remplace pas sa révocation."
+    },
+    {
+      "q": "Pourquoi garder des journaux de sécurité horodatés ?",
+      "a": [
+        "Pour remplacer les correctifs de sécurité installés sur le système",
+        "Pour enregistrer en clair tous les mots de passe des utilisateurs",
+        "Pour reconstituer les événements et détecter des anomalies",
+        "Pour empêcher toute attaque informatique, à elles seules"
+      ],
+      "c": 2,
+      "e": "Protège les journaux, synchronise les horloges et limite les données collectées. Des logs utiles facilitent l'analyse, sans garantir une détection automatique."
+    },
+    {
+      "q": "Quelle différence existe entre authentification et autorisation ?",
+      "a": [
+        "Aucune, les deux termes désignent exactement la même chose dans la pratique",
+        "L’authentification identifie ; l’autorisation contrôle les droits",
+        "L’autorisation chiffre les fichiers stockés sur le serveur",
+        "L’authentification sauvegarde régulièrement les données"
+      ],
+      "c": 1,
+      "e": "Un utilisateur connecté n'a pas nécessairement le droit d'accéder à tous les objets. Les contrôles de droits doivent être appliqués côté serveur."
+    },
+    {
+      "q": "Une signature numérique valide sur un logiciel garantit-elle son innocuité ?",
+      "a": [
+        "Oui, dans tous les cas, sans aucune exception ni vérification",
+        "Oui, s’il est récent et publié par un éditeur connu et très reconnu",
+        "Non : elle atteste l’origine et l’intégrité, pas toute la sécurité",
+        "Oui, sans vérifier l’identité du signataire ni son historique"
+      ],
+      "c": 2,
+      "e": "Un logiciel signé peut contenir une faille ou provenir d'une chaîne de publication compromise. Vérifie la source et les informations de sécurité."
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "reseaux-securite",
+  "titre": "Sécurité des Réseaux",
+  "titre_onglet": "Sécurité des Réseaux — CyberQuiz",
+  "categorie": "quiz",
+  "niveau": "Moyen",
+  "module": "10",
+  "parcours": "Apprendre à se protéger",
+  "description": "Relie les notions réseau aux protections qui comptent.",
+  "themes": [
+    "Protocoles",
+    "Pare-feu",
+    "Segmentation"
+  ],
+  "couleur": "103, 221, 205",
+  "couleur2": "#75b9ff",
+  "mode": "entrainement",
+  "consigne": "15 questions · Choisis tes réponses, puis consulte la correction à la fin.",
+  "pied_de_page": "CyberQuiz · Apprendre, comprendre, progresser.",
+  "illustration": "<rect x=\"76\" y=\"42\" width=\"48\" height=\"38\" rx=\"7\"/><rect x=\"37\" y=\"122\" width=\"48\" height=\"38\" rx=\"7\"/><rect x=\"115\" y=\"122\" width=\"48\" height=\"38\" rx=\"7\"/><path d=\"M100 80v21H61v21m39-21h39v21M86 56h28M47 138h28M125 138h28\"/>",
+  "questions": [
+    {
+      "q": "Quel protocole protège les échanges d’une navigation web ?",
+      "a": [
+        "HTTPS",
+        "HTTP",
+        "FTP sans TLS",
+        "Telnet"
+      ],
+      "c": 0,
+      "e": "HTTPS utilise TLS pour chiffrer les échanges et vérifier l'identité du serveur selon son certificat. Il ne prouve pas qu'un site est honnête."
+    },
+    {
+      "q": "Qu'est-ce qu'un firewall ?",
+      "a": [
+        "Un logiciel de nettoyage qui supprime les fichiers inutiles",
+        "Un système qui filtre le trafic réseau entrant et sortant",
+        "Un type de virus qui se propage par les réseaux locaux",
+        "Un navigateur web sécurisé pour la navigation en ligne"
+      ],
+      "c": 1,
+      "e": "Un firewall est un dispositif ou logiciel qui filtre et contrôle le trafic réseau entrant et sortant."
+    },
+    {
+      "q": "Quel type d'attaque intercepte les données entre deux points ?",
+      "a": [
+        "Attaque DDoS qui sature un serveur de requêtes simultanées",
+        "Phishing par faux message dans la messagerie de la victime",
+        "Attaque Man-in-the-Middle (MITM) sur le trafic",
+        "Attaque Brute Force sur les mots de passe d’un compte"
+      ],
+      "c": 2,
+      "e": "Une attaque MITM intercepte la communication entre un client et un serveur pour voler les données."
+    },
+    {
+      "q": "À quoi sert une adresse IP ?",
+      "a": [
+        "Remplacer un mot de passe oublié sur un site en ligne",
+        "Identifier pour toujours une personne sur tous les réseaux",
+        "Chiffrer les fichiers stockés sur un disque dur externe",
+        "Adresser une interface et acheminer des paquets"
+      ],
+      "c": 3,
+      "e": "Une adresse IP peut être privée ou publique, fixe ou dynamique. Elle n'identifie pas à elle seule une personne ; plusieurs appareils peuvent partager une adresse publique via NAT."
+    },
+    {
+      "q": "Que protège SMTP utilisé avec TLS ?",
+      "a": [
+        "La connexion de transport sur laquelle TLS est établi",
+        "Le contenu du mail protégé contre tout destinataire non autorisé",
+        "Le disque dur du destinataire contre toute forme de piratage",
+        "Le mot de passe Wi-Fi du réseau domestique de l’expéditeur"
+      ],
+      "c": 0,
+      "e": "TLS protège un transport, pas nécessairement tous les relais ni un chiffrement de bout en bout du message. SMTP peut utiliser TLS implicite ou STARTTLS selon la configuration."
+    },
+    {
+      "q": "Que signifie VPN ?",
+      "a": [
+        "Virtual Public Network",
+        "Virtual Private Network",
+        "Virus Protection Network",
+        "Visual Programming Network"
+      ],
+      "c": 1,
+      "e": "Un VPN (Virtual Private Network) crée un tunnel chiffré entre votre appareil et un serveur, protégeant votre connexion."
+    },
+    {
+      "q": "Qu'est-ce qu'un port réseau ?",
+      "a": [
+        "Une connexion physique sur la carte réseau de l’appareil",
+        "Un type de pare-feu utilisé pour filtrer le trafic",
+        "Un numéro qui identifie un service sur une machine",
+        "Un câble de réseau rigide utilisé en entreprise"
+      ],
+      "c": 2,
+      "e": "Un port est un numéro qui identifie un processus ou service spécifique sur une machine. Par exemple : 80 pour HTTP, 443 pour HTTPS."
+    },
+    {
+      "q": "Qu'est-ce qu'une attaque DDoS ?",
+      "a": [
+        "Vol de données confidentielles stockées sur les serveurs",
+        "Un type de firewall utilisé pour protéger les réseaux",
+        "Un virus informatique qui se propage par pièce jointe",
+        "Envoi massif de requêtes qui surcharge un serveur"
+      ],
+      "c": 3,
+      "e": "Une attaque DDoS (Distributed Denial of Service) vise à rendre un service indisponible en le surchargeant de requêtes."
+    },
+    {
+      "q": "Quel est l'avantage principal du chiffrement ?",
+      "a": [
+        "Augmente la vitesse du réseau pour tous les appareils connectés",
+        "Rend le contenu intercepté illisible sans la bonne clé",
+        "Réduit la bande passante utilisée par chaque appareil du réseau",
+        "Améliore le signal WiFi dans toutes les pièces du logement"
+      ],
+      "c": 1,
+      "e": "Le chiffrement rend les données illisibles pour toute personne qui les intercepte, protégeant la confidentialité."
+    },
+    {
+      "q": "Qu'est-ce qu'un proxy ?",
+      "a": [
+        "Un antivirus qui analyse les fichiers téléchargés sur le poste",
+        "Un serveur intermédiaire qui relaye les requêtes réseau",
+        "Un type de malware qui se cache dans les navigateurs",
+        "Un mot de passe utilisé pour l’accès au réseau interne"
+      ],
+      "c": 1,
+      "e": "Un proxy relaie des requêtes. Il peut appliquer des règles de filtrage ; sa présence ne garantit ni chiffrement ni anonymat."
+    },
+    {
+      "q": "Qu'est-ce que le DNS ?",
+      "a": [
+        "Un logiciel malveillant qui redirige les utilisateurs",
+        "Un type de virus qui infecte les serveurs de noms de domaine",
+        "Un système qui traduit les noms de domaine en adresses IP",
+        "Un protocole FTP utilisé pour le transfert de fichiers"
+      ],
+      "c": 2,
+      "e": "Le DNS (Domain Name System) traduit les noms de domaine (google.com) en adresses IP pour permettre l'accès aux sites."
+    },
+    {
+      "q": "Que décrit un masque de sous-réseau IPv4 ?",
+      "a": [
+        "Le nom du réseau Wi-Fi diffusé par le routeur domestique",
+        "La vitesse maximale du câble Ethernet branché au routeur",
+        "Le chiffrement TLS utilisé pour sécuriser les connexions web",
+        "La séparation entre la partie réseau et la partie hôte"
+      ],
+      "c": 3,
+      "e": "Il aide à déterminer si une destination est dans le même sous-réseau. Les règles de routage et de filtrage restent nécessaires pour contrôler les communications."
+    },
+    {
+      "q": "Quelle pratique protège un équipement réseau ?",
+      "a": [
+        "Appliquer les correctifs et limiter l’accès d’administration",
+        "Conserver ses identifiants d’usine par facilité de maintenance",
+        "Ne jamais le mettre à jour pour éviter les risques de bug",
+        "Désactiver tous ses journaux d’événements pour économiser l’espace"
+      ],
+      "c": 0,
+      "e": "Sécurise la gestion, retire les services inutiles et protège les secrets. Un changement de mot de passe ne remplace pas une correction de vulnérabilité."
+    },
+    {
+      "q": "Qu'est-ce qu'une DMZ (Demilitarized Zone) ?",
+      "a": [
+        "Une zone interdite aux utilisateurs non autorisés",
+        "Un segment réseau isolé entre le réseau privé et Internet",
+        "Un logiciel antivirus pour les réseaux d’entreprise",
+        "Un type de malware qui se propage en se cachant dans les paquets réseau"
+      ],
+      "c": 1,
+      "e": "Une DMZ est une zone de sécurité intermédiaire qui isole les serveurs publics du réseau privé pour plus de sécurité."
+    },
+    {
+      "q": "Quel protocole est dépassé et non sécurisé ?",
+      "a": [
+        "HTTPS",
+        "SSH",
+        "Telnet",
+        "DNS-SEC"
+      ],
+      "c": 2,
+      "e": "Telnet transmet les données en clair sans chiffrement, le rendant vulnérable. SSH le remplace de façon sécurisée."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "vie-privee",
+  "titre": "Vie Privée Numérique",
+  "titre_onglet": "Vie Privée Numérique — CyberQuiz",
+  "categorie": "quiz",
+  "niveau": "Moyen",
+  "module": "07",
+  "parcours": "Apprendre à se protéger",
+  "description": "Choisis les informations que tu partages et les traces que tu laisses.",
+  "themes": [
+    "Données",
+    "Permissions",
+    "Cookies"
+  ],
+  "couleur": "205, 166, 255",
+  "couleur2": "#a3b9ff",
+  "mode": "entrainement",
+  "consigne": "10 questions · Choisis tes réponses, puis consulte la correction à la fin.",
+  "pied_de_page": "CyberQuiz · Apprendre, comprendre, progresser.",
+  "illustration": "<rect x=\"62\" y=\"89\" width=\"76\" height=\"66\" rx=\"13\"/><path d=\"M77 89V70a23 23 0 0 1 46 0v19\"/><circle class=\"art-bright\" cx=\"100\" cy=\"117\" r=\"6\"/><path class=\"art-bright\" d=\"M100 123v13\"/><path class=\"art-dash\" d=\"M46 96V55h17M154 108v47h-17\"/>",
+  "questions": [
+    {
+      "q": "Laquelle de ces informations peut être une donnée personnelle ?",
+      "a": [
+        "Une adresse mail permettant d’identifier quelqu’un",
+        "La couleur d’un câble vendu en série dans le commerce",
+        "Une formule mathématique générale utilisée en physique théorique",
+        "Un schéma technique sans aucune donnée sur une personne"
+      ],
+      "c": 0,
+      "e": "Une donnée personnelle concerne une personne identifiée ou identifiable, directement ou en croisant plusieurs informations."
+    },
+    {
+      "q": "Une application lampe torche demande tes contacts. Que fais-tu ?",
+      "a": [
+        "Tu acceptes toutes les permissions demandées par l’application et ses partenaires",
+        "Tu refuses cet accès, puis tu vérifies l’application",
+        "Tu lui envoies ta carte d’identité pour prouver ton identité",
+        "Tu désactives le verrouillage de ton téléphone pour gagner du temps"
+      ],
+      "c": 1,
+      "e": "Une autorisation doit correspondre à un besoin réel. Tu peux revoir et retirer les permissions dans les réglages de l'appareil."
+    },
+    {
+      "q": "Que fait principalement le mode navigation privée ?",
+      "a": [
+        "Il te rend totalement anonyme pour tous les sites que tu visites",
+        "Il cache forcément ton activité à ton employeur et à ton fournisseur d’accès",
+        "Il limite les traces gardées par le navigateur après fermeture",
+        "Il chiffre tous les fichiers présents sur ton ordinateur portable"
+      ],
+      "c": 2,
+      "e": "Le mode privé limite notamment l'historique local de cette session. Les sites et le réseau peuvent encore observer des informations ; les téléchargements restent sur l'appareil."
+    },
+    {
+      "q": "Tu veux limiter le suivi publicitaire d’un site. Quel choix faire sur son bandeau ?",
+      "a": [
+        "Tout accepter systématiquement",
+        "Entrer ton numéro de téléphone",
+        "Ignorer toujours le bandeau en supposant avoir refusé",
+        "Refuser les traceurs publicitaires non nécessaires"
+      ],
+      "c": 3,
+      "e": "Les traceurs publicitaires nécessitent en principe ton accord. Certains traceurs strictement nécessaires au service n'en ont pas besoin. Tu dois pouvoir revenir sur ton choix."
+    },
+    {
+      "q": "Pourquoi limiter la géolocalisation d’une application à son utilisation ?",
+      "a": [
+        "Pour réduire l’accès à ta position quand elle n’est pas utile",
+        "Pour rendre le téléphone totalement invisible aux autres applications",
+        "Pour doubler la mémoire vive du téléphone",
+        "Pour désactiver HTTPS sur ton navigateur"
+      ],
+      "c": 0,
+      "e": "La position peut révéler des habitudes et des lieux sensibles. Accorde seulement la précision et la durée utiles au service."
+    },
+    {
+      "q": "Avant de publier une photo, que faut-il vérifier en plus de l’image ?",
+      "a": [
+        "La marque de ton chargeur de téléphone et son câble d’origine",
+        "Les infos visibles et les métadonnées de localisation",
+        "Le nombre de boutons physiques présents sur ton téléphone portable",
+        "Le niveau sonore de ton appareil photo lors de la prise de vue"
+      ],
+      "c": 1,
+      "e": "Une photo peut montrer une adresse ou contenir des coordonnées de prise de vue. Les plateformes ne traitent pas toutes ces informations de la même manière."
+    },
+    {
+      "q": "Un profil privé empêche-t-il toute diffusion de tes publications ?",
+      "a": [
+        "Oui, aucune copie n’est possible une fois publiée",
+        "Oui, même si tu partages ton compte avec d’autres personnes",
+        "Non, un abonné autorisé peut capturer ou repartager",
+        "Oui, les photos disparaissent toujours après quelques jours"
+      ],
+      "c": 2,
+      "e": "Limiter l'audience réduit les risques sans garantir le contrôle de toutes les copies. Choisis les informations que tu publies avec prudence."
+    },
+    {
+      "q": "À quoi sert le droit d’accès aux données personnelles ?",
+      "a": [
+        "À obtenir le mot de passe d’un autre utilisateur du service",
+        "À pirater une base de données confidentielle de l’entreprise",
+        "À supprimer toutes les archives publiques en ligne de l’État",
+        "À savoir quelles données un organisme traite à ton sujet"
+      ],
+      "c": 3,
+      "e": "Le RGPD prévoit notamment un droit d'accès. La demande s'adresse à l'organisme concerné, qui peut vérifier ton identité de façon adaptée."
+    },
+    {
+      "q": "Un service demande ta date de naissance complète sans raison claire. Quel réflexe adopter ?",
+      "a": [
+        "Vérifier pourquoi elle est demandée et limiter le facultatif",
+        "Inventer les données de ton voisin pour le remplacer dans le formulaire",
+        "Envoyer aussi une pièce d’identité pour confirmer ton inscription",
+        "Publier ces données sur ton profil pour demander conseil à tes amis"
+      ],
+      "c": 0,
+      "e": "Ne communique pas plus d'informations que nécessaire. Consulte les explications du service et distingue les champs obligatoires des champs facultatifs."
+    },
+    {
+      "q": "Avant de revendre ton téléphone, que faire ?",
+      "a": [
+        "Supprimer seulement le fond d’écran personnalisé de ton téléphone",
+        "Sauvegarder, déconnecter les comptes et effacer l’appareil",
+        "Retirer seulement la coque de protection et le film d’écran",
+        "Laisser les applications connectées pour que l’acheteur les retrouve"
+      ],
+      "c": 1,
+      "e": "Vérifie la récupération de tes comptes et du MFA avant l'effacement. Retire les cartes SIM et supports amovibles selon le matériel."
+    }
+  ]
+}

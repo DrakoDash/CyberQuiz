@@ -1,0 +1,223 @@
+{
+  "id": "mdp",
+  "titre": "Mots de Passe",
+  "titre_onglet": "Mots de Passe — CyberQuiz",
+  "categorie": "quiz",
+  "niveau": "Moyen",
+  "module": "04",
+  "parcours": "Apprendre à se protéger",
+  "description": "Des accès solides commencent par des secrets bien protégés.",
+  "themes": [
+    "Secrets uniques",
+    "Gestionnaire",
+    "MFA"
+  ],
+  "couleur": "255, 209, 112",
+  "couleur2": "#ff9b71",
+  "mode": "entrainement",
+  "consigne": "20 questions · Choisis tes réponses, puis consulte la correction à la fin.",
+  "pied_de_page": "CyberQuiz · Apprendre, comprendre, progresser.",
+  "illustration": "<circle cx=\"79\" cy=\"80\" r=\"29\"/><circle cx=\"72\" cy=\"73\" r=\"8\"/><path class=\"art-bright\" d=\"m99 101 44 44 13-13-12-12 7-7-12-12-8 8-14-14\"/>",
+  "questions": [
+    {
+      "q": "Quel mot de passe est particulièrement facile à deviner ?",
+      "a": [
+        "Une longue suite de caractères générée aléatoirement par un outil",
+        "Le prénom de ton chat suivi de ton année de naissance",
+        "Plusieurs mots choisis au hasard, sans lien évident entre eux"
+      ],
+      "c": 1,
+      "e": "Des informations publiques et des motifs prévisibles facilitent les essais. La robustesse dépend notamment de la longueur et du caractère imprévisible du secret."
+    },
+    {
+      "q": "À génération aléatoire comparable, quel changement rend un mot de passe plus difficile à deviner ?",
+      "a": [
+        "Le raccourcir",
+        "Augmenter sa longueur",
+        "Le réutiliser ailleurs"
+      ],
+      "c": 1,
+      "e": "La longueur augmente le nombre de combinaisons possibles. Une longueur minimale isolée ne garantit pas la robustesse : la prévisibilité compte aussi."
+    },
+    {
+      "q": "Pourquoi éviter des mots du dictionnaire dans son mot de passe ?",
+      "a": [
+        "Ils sont plus faciles à retenir pour l’utilisateur au quotidien",
+        "Ils rendent le mot de passe plus unique et plus original",
+        "Ils peuvent être devinés par des attaques par dictionnaire"
+      ],
+      "c": 2,
+      "e": "Les attaquants utilisent des dictionnaires pour tester des mots courants. Les mots de passe doivent être imprévisibles."
+    },
+    {
+      "q": "Est-il sûr d'utiliser un mot de passe contenant votre date de naissance ?",
+      "a": [
+        "Non, ces informations sont facilement accessibles",
+        "Oui, c'est facile à retenir pour toute la famille au quotidien",
+        "Ça dépend de la région où l’on habite et de sa culture"
+      ],
+      "c": 0,
+      "e": "Les données personnelles comme la date de naissance sont souvent publiques. Elles ne doivent jamais être dans un mot de passe."
+    },
+    {
+      "q": "Quelle méthode est conçue pour résister au phishing du site de connexion ?",
+      "a": [
+        "Un code SMS recopié sur tout site",
+        "Une clé de sécurité FIDO2/WebAuthn",
+        "Un code reçu par mail recopié sur tout site"
+      ],
+      "c": 1,
+      "e": "FIDO2/WebAuthn lie l'authentification au site attendu. Un code temporaire saisi manuellement peut encore être volé par un faux site. Aucun mécanisme ne remplace toutes les autres protections."
+    },
+    {
+      "q": "Quelle est la meilleure méthode de MFA pour sécuriser un compte ?",
+      "a": [
+        "SMS uniquement, car c’est la méthode la plus simple à utiliser",
+        "Email uniquement, car il reste toujours accessible depuis un téléphone",
+        "Authentification par application ou clé de sécurité"
+      ],
+      "c": 2,
+      "e": "Les applications authenticator et les clés de sécurité offrent plus de protection que SMS/email contre les interceptions."
+    },
+    {
+      "q": "Pourquoi les SMS comme deuxième facteur ne sont-ils pas idéaux ?",
+      "a": [
+        "Ils peuvent être interceptés ou détournés (SIM swapping)",
+        "Ils sont trop rapides et arrivent souvent avant qu’on ait pu les lire",
+        "Ils coûtent trop cher aux opérateurs et aux entreprises utilisatrices"
+      ],
+      "c": 0,
+      "e": "Le SIM swapping permet à des attaquants de se faire transférer votre numéro pour recevoir les codes SMS."
+    },
+    {
+      "q": "Un mot de passe déjà utilisé sur un autre site pose-t-il problème ?",
+      "a": [
+        "Non, il n’y a aucun risque réel tant que le site reste connu et fiable",
+        "Oui, une fuite peut ouvrir les autres comptes utilisant ce secret",
+        "Non, si le mot de passe est assez long, il ne peut jamais être deviné"
+      ],
+      "c": 1,
+      "e": "Un secret réutilisé est exposé dès qu’un seul des sites qui l’utilisent fuite : un mot de passe unique par compte limite les dégâts."
+    },
+    {
+      "q": "Pourquoi '123456' est-il un mauvais mot de passe ?",
+      "a": [
+        "Il est trop long",
+        "Il contient des caractères impossibles à saisir",
+        "Il figure parmi les premiers essais prévisibles"
+      ],
+      "c": 2,
+      "e": "Ce secret très courant peut être testé immédiatement. Le temps nécessaire pour trouver un mot de passe dépend du système, des protections et du type d'attaque : il n'existe pas de durée universelle."
+    },
+    {
+      "q": "Combien de temps faut-il pour craquer un mot de passe simple comme '123456' ?",
+      "a": [
+        "Plusieurs années, même avec un ordinateur très puissant",
+        "Il ne peut pas être craqué, car il est trop court pour être deviné",
+        "Quelques secondes à quelques minutes"
+      ],
+      "c": 2,
+      "e": "'123456' et autres mots de passe simples peuvent être trouvés en secondes par les outils de force brute modernes."
+    },
+    {
+      "q": "Pourquoi éviter un mot de passe sur un post-it visible ?",
+      "a": [
+        "Parce que le papier bloque Internet",
+        "Une personne de passage peut le lire",
+        "Parce que cela chiffre le mot de passe"
+      ],
+      "c": 1,
+      "e": "Un secret exposé est facile à copier. Utilise un gestionnaire ou, pour les codes de secours, un lieu de conservation réellement protégé."
+    },
+    {
+      "q": "Tu dois mémoriser un secret principal. Quel choix privilégier ?",
+      "a": [
+        "Ton prénom suivi de ta date de naissance complète",
+        "Une citation célèbre reprise telle quelle sans modification",
+        "Une phrase de passe longue de mots choisis au hasard"
+      ],
+      "c": 2,
+      "e": "Des mots choisis au hasard sont moins prévisibles qu'une citation ou une phrase personnelle. N'utilise pas les exemples publics d'un cours comme vrais mots de passe."
+    },
+    {
+      "q": "Qu'est-ce qu'une phrase de passe ?",
+      "a": [
+        "Un identifiant public affiché sur le profil de l’utilisateur",
+        "Un secret long, fait de plusieurs mots",
+        "Un antivirus de nouvelle génération pour particuliers"
+      ],
+      "c": 1,
+      "e": "Une phrase de passe sert de mot de passe. Sa robustesse dépend de sa longueur et du choix imprévisible des mots, pas seulement des espaces ou symboles."
+    },
+    {
+      "q": "Pour un compte utilisateur ordinaire, faut-il imposer un nouveau mot de passe chaque mois sans signe de compromission ?",
+      "a": [
+        "Oui, en ajoutant seulement le numéro du mois en cours",
+        "Non : un secret robuste, changé en cas de compromission",
+        "Oui, en alternant deux mots de passe déjà utilisés ailleurs"
+      ],
+      "c": 1,
+      "e": "Le renouvellement périodique des comptes ordinaires favorise souvent des variantes prévisibles. Change un secret exposé ou suspect et respecte les règles particulières de ton organisation, notamment pour les comptes privilégiés."
+    },
+    {
+      "q": "Faut-il changer régulièrement son mot de passe même sans soupçon de fuite ?",
+      "a": [
+        "Oui, tous les mois, sans exception et sans raison particulière",
+        "Oui, tous les 90 jours au maximum pour rester en sécurité",
+        "Non, tant qu’aucun signe de compromission n’est détecté"
+      ],
+      "c": 2,
+      "e": "Un changement régulier sans raison n’apporte pas forcément plus de sécurité : on change en cas de soupçon ou de fuite, et l’on privilégie un secret robuste."
+    },
+    {
+      "q": "Quel avantage apporte une clé FIDO2/WebAuthn face à un code SMS ?",
+      "a": [
+        "Elle vérifie le site auquel elle répond et résiste au phishing",
+        "Elle rend toute infection par un logiciel malveillant totalement impossible",
+        "Elle remplace les sauvegardes régulières des données"
+      ],
+      "c": 0,
+      "e": "Une clé FIDO2/WebAuthn ne transmet pas un code réutilisable sur un autre site. Prévois un moyen de récupération sûr en cas de perte."
+    },
+    {
+      "q": "Quel est l'avantage d'une clé de sécurité (security key) par rapport aux codes SMS ?",
+      "a": [
+        "Elle est moins chère à l’achat pour les particuliers",
+        "Elle ne peut pas être interceptée à distance",
+        "Elle fonctionne sans aucune connexion Internet ni réseau mobile"
+      ],
+      "c": 1,
+      "e": "Les clés de sécurité (USB, NFC) utilisent la cryptographie et ne peuvent pas être phishées ou interceptées comme les SMS."
+    },
+    {
+      "q": "Remplacer le 'a' par '@' dans un mot courant suffit-il ?",
+      "a": [
+        "Oui, cela suffit toujours à protéger le mot de passe contre les attaques",
+        "Oui, même avec quatre caractères seulement, pourvu qu’il y en ait",
+        "Non, cette substitution est prévisible"
+      ],
+      "c": 2,
+      "e": "Les outils d'essai connaissent les substitutions courantes. Préfère un secret long et imprévisible plutôt qu'un mot courant légèrement transformé."
+    },
+    {
+      "q": "Où chercher pour activer le MFA sur un service ?",
+      "a": [
+        "Dans les paramètres de sécurité du compte",
+        "Dans le fond d’écran personnalisé de l’appareil",
+        "Uniquement dans le menu de l’imprimante du bureau partagé"
+      ],
+      "c": 0,
+      "e": "Le nom exact du menu varie selon le service. Configure une méthode proposée et conserve les codes de récupération en lieu sûr."
+    },
+    {
+      "q": "Comment activer l'authentification multi-facteur sur un compte Google ?",
+      "a": [
+        "C'est impossible pour un compte grand public sans abonnement payant",
+        "Dans les paramètres de sécurité, « Vérification en 2 étapes »",
+        "Seulement avec un email spécialisé"
+      ],
+      "c": 1,
+      "e": "Google offre la 2FA dans les paramètres de compte. On peut choisir entre SMS, appels, ou l'application Google Authenticator."
+    }
+  ]
+}
