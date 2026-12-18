@@ -1319,37 +1319,29 @@ html.reduce-motion .fx-glow { display: none; }
   #cq-decor { -webkit-mask-image: none; mask-image: none; opacity: .35 !important; }
 }
 
-/* ── 27. Icônes des cartes : tuiles façon icônes d'application ── */
+/* ── 27. Icônes des cartes : tuiles sobres ──────────────────────
+   Fond teinté très discret, icône fine à deux tons dans la couleur du thème
+   de la carte. Pas de reflet ni d'ombre lumineuse. */
 html:root .card-icon-wrap {
-  position: relative;
-  width: 56px; height: 56px;
-  border-radius: 15px;
-  background: linear-gradient(150deg, var(--tile-a, #64d2ff) 0%, var(--tile-b, #0a7cff) 100%) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .35),      /* reflet sur l'arête du haut */
-    inset 0 -2px 6px rgba(0, 0, 0, .18),          /* léger volume en bas */
-    0 6px 16px -6px var(--tile-b, #0a7cff);       /* ombre colorée sous la tuile */
-  color: #fff !important;
-  overflow: hidden;
-  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s;
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tile-b, #0a7cff) 16%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile-a, #64d2ff) 18%, transparent);
+  color: var(--tile-a, #64d2ff) !important;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), background .3s;
 }
-/* Brillance diagonale, comme un verre poli */
-html:root .card-icon-wrap::before {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(160deg, rgba(255, 255, 255, .32) 0%, rgba(255, 255, 255, .06) 42%, transparent 60%);
-  pointer-events: none;
+html:root .card-icon-wrap::before { content: none; }
+html:root .card-icon-wrap .ic-tile { width: 28px; height: 28px; color: inherit; filter: none; --ic-duo: currentColor; --ic-duo-op: .22; }
+html.theme-light:root .card-icon-wrap {
+  background: color-mix(in srgb, var(--tile-a, #64d2ff) 16%, #fff) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile-b, #0a7cff) 14%, transparent);
+  color: color-mix(in srgb, var(--tile-b, #0a7cff) 85%, #000) !important;
 }
-html:root .card-icon-wrap .ic-tile {
-  position: relative; width: 30px; height: 30px; color: #fff;
-  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .25));
-}
-html.theme-light:root .card-icon-wrap { color: #fff !important; }
-/* Au survol : la tuile se soulève un peu */
 html:root a.quiz-card:hover .card-icon-wrap {
-  transform: translateY(-2px) scale(1.06) rotate(-3deg);
-  background: linear-gradient(150deg, var(--tile-a, #64d2ff) 0%, var(--tile-b, #0a7cff) 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 -2px 6px rgba(0, 0, 0, .18), 0 10px 22px -8px var(--tile-b, #0a7cff);
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--tile-b, #0a7cff) 24%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile-a, #64d2ff) 28%, transparent);
 }
-/* Cartes « à venir » : tuile désaturée */
-html:root div.quiz-card.soon .card-icon-wrap { filter: grayscale(.85) brightness(.85); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2); }
+html.theme-light:root a.quiz-card:hover .card-icon-wrap { background: color-mix(in srgb, var(--tile-a, #64d2ff) 24%, #fff) !important; }
+html:root div.quiz-card.soon .card-icon-wrap { filter: grayscale(1); opacity: .7; }
 @media (prefers-reduced-motion: reduce) { html:root a.quiz-card:hover .card-icon-wrap { transform: none; } }

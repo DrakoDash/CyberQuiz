@@ -26,7 +26,7 @@
         { "type": "nouveau", "texte": "Décor 3D : des cartes façon Arduino Uno, avec LED qui clignotent, traversent lentement l'écran" },
         { "type": "nouveau", "texte": "Clique sur une carte dans une zone vide : elle démarre et fait un tour sur elle-même" },
         { "type": "amelioration", "texte": "Nouvelles icônes colorées sur tout le site (menu, titres, succès, simulations…)" },
-        { "type": "amelioration", "texte": "Quiz et mises en situation : chaque carte a son icône en tuile colorée, façon icône d'application" },
+        { "type": "amelioration", "texte": "Quiz et mises en situation : chaque carte a sa propre icône, dans une tuile sobre à la couleur du thème" },
         { "type": "amelioration", "texte": "Sons d'interface recomposés : notes de verre, souffles d'air, son qui suit la souris de gauche à droite" },
         { "type": "amelioration", "texte": "Nouvelle musique d'ambiance : grandes nappes, notes scintillantes, sans batterie" },
         { "type": "amelioration", "texte": "Cartes qui s'inclinent et s'éclairent sous la souris, apparition en douceur au défilement, titre qui se déchiffre" },
