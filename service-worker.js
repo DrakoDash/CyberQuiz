@@ -10,7 +10,7 @@
    racine d'un domaine que dans un sous-dossier (GitHub Pages :
    https://drakodash.github.io/CyberQuiz/).
    ============================================================ */
-const CACHE_VERSION = 'v3.3';
+const CACHE_VERSION = 'v4.0';
 const CACHE_APP   = `cyberquiz-app-${CACHE_VERSION}`;   // pages + scripts + icônes
 const CACHE_CDN   = `cyberquiz-cdn-${CACHE_VERSION}`;   // ressources externes éventuelles (plus utilisées : tout est hébergé sur le site)
 
@@ -53,6 +53,7 @@ const PRECACHE = [
   'quiz-engine.css',
   'quiz-engine.js',
   'theme-light.css',
+  'apple.css',
   'app.css',
   'app.js',
   'audio.js',
