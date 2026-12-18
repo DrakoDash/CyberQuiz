@@ -1216,8 +1216,11 @@ html:root body:has(.quiz-hero) .quiz-card {
   width: 100vw; height: 100vh;
   z-index: -1;
   pointer-events: none;
-  transition: opacity .6s ease;
+  opacity: 0;                                   /* invisible tant que la 3D n'est pas prête */
+  transition: opacity .9s ease;
 }
+#cq-decor.is-ready { opacity: var(--decor-op, .72); }
+#cq-decor.is-quick { transition-duration: .35s; }   /* retour depuis une autre page : apparition rapide */
 html:root body:has(.quiz-hero) #cq-decor { z-index: 0; }
 
 /* ── 25. Icônes (icones.js + assets/icons.svg) ───────────────── */
@@ -1316,7 +1319,7 @@ html.reduce-motion .fx-glow { display: none; }
   mask-image: linear-gradient(90deg, #000 0%, #000 12%, rgba(0, 0, 0, .3) 32%, rgba(0, 0, 0, .3) 68%, #000 88%, #000 100%);
 }
 @media (max-width: 700px) {
-  #cq-decor { -webkit-mask-image: none; mask-image: none; opacity: .35 !important; }
+  #cq-decor { -webkit-mask-image: none; mask-image: none; --decor-op: .35 !important; }
 }
 
 /* ── 27. Icônes des cartes : tuiles sobres ──────────────────────
@@ -1345,3 +1348,12 @@ html:root a.quiz-card:hover .card-icon-wrap {
 html.theme-light:root a.quiz-card:hover .card-icon-wrap { background: color-mix(in srgb, var(--tile-a, #64d2ff) 24%, #fff) !important; }
 html:root div.quiz-card.soon .card-icon-wrap { filter: grayscale(1); opacity: .7; }
 @media (prefers-reduced-motion: reduce) { html:root a.quiz-card:hover .card-icon-wrap { transform: none; } }
+
+/* ── 28. Transitions entre les pages ───────────────────────────
+   Navigateurs récents (Chrome, Edge, Safari 18) : la page suivante apparaît en fondu
+   au lieu d'un écran qui « clignote », et le menu du haut reste en place. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; animation-timing-function: ease; }
+html:root .navbar { view-transition-name: cq-navbar; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+html.reduce-motion::view-transition-group(*), html.reduce-motion::view-transition-old(*), html.reduce-motion::view-transition-new(*) { animation: none !important; }

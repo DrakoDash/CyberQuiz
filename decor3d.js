@@ -27,10 +27,11 @@ function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
   catch { return false; }
 }
-if (webglOK() && !window.__cqDecor) start();
+// On laisse d'abord la page s'afficher (deux images), puis on construit la 3D.
+if (webglOK() && !window.__cqDecor) { window.__cqDecor = true; requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(start, 0))); }
 
 function start() {
-  window.__cqDecor = true;
+  performance.mark('decor-start');
 
   /* ── Toile plein écran, derrière le contenu ── */
   const canvas = document.createElement('canvas');
@@ -92,7 +93,7 @@ function start() {
 
   /* Sérigraphie et pistes de cuivre dessinées sur une image (dessus de la carte) */
   function silkscreen(seed) {
-    const S = 16;                                   // pixels par millimètre
+    const S = 12;                                   // pixels par millimètre
     const c = document.createElement('canvas'); c.width = Math.round(W * S); c.height = Math.round(H * S);
     const g = c.getContext('2d');
     const X = x => x * S, Y = y => (H - y) * S;     // repère : origine en bas à gauche
@@ -246,13 +247,19 @@ function start() {
     return [base, base, base, base, top, base];
   }
 
+  // Deux sérigraphies seulement, partagées par toutes les cartes (démarrage plus rapide)
+  const silkCache = {};
+  const silkFor = seed => silkCache[seed % 2] || (silkCache[seed % 2] = new THREE.MeshStandardMaterial({ map: silkscreen(seed % 2 + 1), roughness: 0.42, metalness: 0.05 }));
+  const bottomMat = new THREE.MeshStandardMaterial({ map: null, roughness: 0.5, side: THREE.BackSide });
+
   function makeBoard(seed) {
     const g = new THREE.Group();
     // Circuit imprimé
     const pcb = new THREE.Mesh(pcbGeom, [M.pcbSide, M.pcbSide]); g.add(pcb);
-    const top = new THREE.Mesh(faceGeom, new THREE.MeshStandardMaterial({ map: silkscreen(seed), roughness: 0.42, metalness: 0.05 }));
+    const top = new THREE.Mesh(faceGeom, silkFor(seed));
     top.position.z = T + 0.16; g.add(top);
-    const bottom = new THREE.Mesh(faceGeom, new THREE.MeshStandardMaterial({ map: bottomTex, roughness: 0.5, side: THREE.BackSide }));
+    if (!bottomMat.map) bottomMat.map = bottomTex;
+    const bottom = new THREE.Mesh(faceGeom, bottomMat);
     bottom.position.z = -0.16; g.add(bottom);
 
     // Prise USB-B (dépasse du bord gauche)
@@ -335,7 +342,7 @@ function start() {
     b.userData.boost = 0; b.userData.boot = 0;
     scene.add(b); boards.push(b);
   }
-  canvas.style.opacity = isQuizPage ? '0.5' : (isIntro ? '0.85' : '0.72');
+  canvas.style.setProperty('--decor-op', isQuizPage ? '0.5' : (isIntro ? '0.85' : '0.72'));
 
   /* Vue de contrôle : decor3d.js?…  ou adresse de page avec #decor-test → une seule carte, immobile, au centre */
   const TEST = location.hash === '#decor-test';
@@ -365,6 +372,32 @@ function start() {
   }
   resize();
   boards.forEach((b, i) => place(b, i, true));
+
+  /* Continuité entre les pages : on mémorise où en sont les cartes en quittant la page,
+     et la page suivante les reprend au même endroit (au lieu d'en tirer de nouvelles). */
+  const STATE = 'cq_decor_state';
+  let restored = false;
+  try {
+    const st = JSON.parse(sessionStorage.getItem(STATE) || 'null');
+    const elapsed = st ? (Date.now() - st.t) / 1000 : 99;
+    if (st && elapsed < 20 && !TEST) {
+      st.boards.slice(0, COUNT).forEach((d, i) => {
+        const b = boards[i], u = b.userData;
+        b.scale.setScalar(d.sc); u.z = d.z; u.speed = d.speed; u.baseY = d.baseY; u.phase = d.phase;
+        u.half = viewAt(d.z).w / 2 + 70 * d.sc;
+        b.position.set(Math.min(d.x + d.speed * elapsed, u.half), d.baseY, d.z);
+        b.rotation.set(d.rx, d.ry, d.rz); u.spin.set(d.vx, d.vy, d.vz);
+      });
+      restored = true;
+    }
+  } catch { /* stockage indisponible : nouvelles positions */ }
+  addEventListener('pagehide', () => {
+    try {
+      sessionStorage.setItem(STATE, JSON.stringify({ t: Date.now(), boards: boards.map(b => ({
+        x: b.position.x, z: b.userData.z, sc: b.scale.x, speed: b.userData.speed, baseY: b.userData.baseY, phase: b.userData.phase,
+        rx: b.rotation.x, ry: b.rotation.y, rz: b.rotation.z, vx: b.userData.spin.x, vy: b.userData.spin.y, vz: b.userData.spin.z })) }));
+    } catch { /* ignoré */ }
+  });
   if (TEST) {
     boards.forEach((b, i) => { b.visible = i === 0; });
     const b = boards[0]; b.position.set(0, 0, 120); b.scale.setScalar(2.2); b.rotation.set(-0.85, 0.25, 0.12);
@@ -450,5 +483,9 @@ function start() {
     if (reduced()) { pause(); step(0); renderOnce(); } else play();
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
   canvas.classList.toggle('is-light', isLight());
-  play();
+  if (restored) canvas.classList.add('is-quick');
+  // Les shaders sont préparés avant la première image (pas d'à-coup), puis la toile apparaît en fondu.
+  performance.mark('decor-built');
+  const ready = () => { performance.mark('decor-ready'); step(0); renderOnce(); requestAnimationFrame(() => canvas.classList.add('is-ready')); play(); };
+  (renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve()).then(ready, ready);
 }
