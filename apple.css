@@ -926,6 +926,237 @@ html:root #resultStep { padding: 32px 44px 40px; }
 @media (max-width: 480px) { html:root #resultStep { padding: 20px 20px 24px; } }
 html:root .result-actions { gap: 10px; }
 html:root .sim .switch { font-size: .84rem; color: #c7c7cc; }
-html.theme-light:root .hero-compact .hero-eyebrow { background: none; color: var(--ap-link); }
+html.theme-light:root .hero-compact .hero-eyebrow { background: linear-gradient(90deg, #0070a8, #4b48c8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--ap-link); }
 html:root .lesson-footer { background: transparent !important; border: 0 !important; }
 html:root .cl-filter.active .cl-count { color: inherit; }
+
+/* ============================================================
+   22. FOND ET COULEURS
+   Un fond « aurore » (grandes taches de couleur floues qui bougent
+   très lentement), une trame de points discrète, les particules
+   d'origine en léger, et des touches de couleur sur les cartes.
+   Pour revenir au noir uni : supprimer toute cette section.
+   ============================================================ */
+html:root {
+  --ap-c-cyan: #00bfff;
+  --ap-c-blue: #0a84ff;
+  --ap-c-indigo: #5e5ce6;
+  --ap-c-purple: #bf5af2;
+  --ap-c-pink: #ff375f;
+  --ap-c-green: #30d158;
+  --ap-c-teal: #40c8e0;
+  --ap-c-orange: #ff9f0a;
+  --ap-aurora-a: .30;            /* intensité du fond */
+}
+html.theme-light:root { --ap-aurora-a: .16; }
+
+/* Aurore : posée derrière tout le contenu */
+html:root body::before {
+  display: block !important;
+  content: "";
+  position: fixed;
+  inset: -25vmax;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 1;
+  background:
+    radial-gradient(32vmax 26vmax at 22% 18%, rgba(0, 191, 255, var(--ap-aurora-a)), transparent 70%),
+    radial-gradient(30vmax 24vmax at 80% 22%, rgba(94, 92, 230, var(--ap-aurora-a)), transparent 70%),
+    radial-gradient(34vmax 26vmax at 72% 78%, rgba(191, 90, 242, calc(var(--ap-aurora-a) * .8)), transparent 70%),
+    radial-gradient(28vmax 24vmax at 20% 82%, rgba(48, 209, 88, calc(var(--ap-aurora-a) * .55)), transparent 70%);
+  filter: blur(40px);
+}
+/* Trame de points, plus visible en haut de page */
+html:root body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 20%, transparent 75%);
+}
+html.theme-light:root body::after { background-image: radial-gradient(rgba(0, 0, 0, .09) 1px, transparent 1.4px); }
+@media (prefers-reduced-motion: no-preference) {
+  html:root:not(.reduce-motion) body::before { animation: ap-aurora 38s ease-in-out infinite alternate; }
+}
+@keyframes ap-aurora {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(4vmax, -3vmax, 0) rotate(8deg) scale(1.08); }
+  100% { transform: translate3d(-3vmax, 3vmax, 0) rotate(-6deg) scale(1.04); }
+}
+/* Les particules d'origine reviennent, en discret */
+html:root :is(#particles, #ambient-particles) { display: block !important; opacity: .35; z-index: -1; }
+html.theme-light:root :is(#particles, #ambient-particles) { opacity: .25; }
+/* Le contenu des quiz passe devant le fond */
+html:root body:has(.quiz-hero) main { position: relative; z-index: 1; }
+/* Menu : un peu plus transparent pour laisser deviner les couleurs */
+html:root .navbar { background: rgba(0, 0, 0, .55) !important; }
+html.theme-light:root .navbar { background: rgba(255, 255, 255, .6) !important; }
+
+/* Cartes : légèrement translucides + reflet coloré dans un coin */
+html:root { --ap-card-glass: rgba(28, 28, 30, .82); }
+html.theme-light:root { --ap-card-glass: rgba(255, 255, 255, .86); }
+html:root :is(a.quiz-card, .portal, .dash-card, .featured, .set-card, .cl-version, .cl-road-card, .cl-latest,
+              .info-card, .ab-card, .ab-cta, .summary-item, .achv, .tip, div.quiz-card.soon) {
+  background:
+    radial-gradient(120% 90% at 0% 0%, var(--ap-tint, rgba(0, 191, 255, .10)), transparent 55%),
+    var(--ap-card-glass) !important;
+  -webkit-backdrop-filter: saturate(160%) blur(24px);
+  backdrop-filter: saturate(160%) blur(24px);
+}
+html:root :is(a.quiz-card, .portal, .featured):hover {
+  background:
+    radial-gradient(120% 90% at 0% 0%, var(--ap-tint-hover, rgba(0, 191, 255, .18)), transparent 60%),
+    var(--ap-card-glass) !important;
+}
+/* Fenêtre de quiz : reflet de la couleur du module */
+html:root body:has(.quiz-hero) .quiz-card {
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(var(--theme-rgb), .20), transparent 60%),
+    radial-gradient(70% 50% at 0% 0%, rgba(0, 191, 255, .08), transparent 60%),
+    var(--ap-card-glass) !important;
+  -webkit-backdrop-filter: saturate(160%) blur(24px);
+  backdrop-filter: saturate(160%) blur(24px);
+}
+
+/* Couleur de chaque carte */
+html:root .progress-card { --ap-tint: rgba(0, 191, 255, .16); }
+html:root .featured      { --ap-tint: rgba(191, 90, 242, .22); --ap-tint-hover: rgba(191, 90, 242, .30); }
+html:root .portal.quiz   { --ap-tint: rgba(10, 132, 255, .18); --ap-tint-hover: rgba(10, 132, 255, .26); }
+html:root .portal.situations { --ap-tint: rgba(48, 209, 88, .16); --ap-tint-hover: rgba(48, 209, 88, .24); }
+html:root a.quiz-card, html:root div.quiz-card.soon {
+  --ap-tint: rgba(0, 191, 255, .12);
+  --ap-tint: color-mix(in srgb, var(--card-accent, #00bfff) 16%, transparent);
+  --ap-tint-hover: color-mix(in srgb, var(--card-accent, #00bfff) 26%, transparent);
+}
+html:root .cl-latest { --ap-tint: rgba(94, 92, 230, .22); }
+html:root .ab-cta    { --ap-tint: rgba(0, 191, 255, .18); }
+html:root .achv.unlocked { --ap-tint: rgba(48, 209, 88, .18); }
+html:root .summary-item:nth-child(1) { --ap-tint: rgba(0, 191, 255, .18); }
+html:root .summary-item:nth-child(2) { --ap-tint: rgba(48, 209, 88, .16); }
+html:root .summary-item:nth-child(3) { --ap-tint: rgba(255, 159, 10, .16); }
+html:root .summary-item:nth-child(4) { --ap-tint: rgba(191, 90, 242, .18); }
+html:root .set-card:nth-of-type(4n+2) { --ap-tint: rgba(94, 92, 230, .14); }
+html:root .set-card:nth-of-type(4n+3) { --ap-tint: rgba(48, 209, 88, .12); }
+html:root .set-card:nth-of-type(4n)   { --ap-tint: rgba(255, 159, 10, .12); }
+html:root .set-card.danger { --ap-tint: rgba(255, 69, 58, .14); }
+html:root .ab-card:nth-child(4n+2) { --ap-tint: rgba(94, 92, 230, .14); }
+html:root .ab-card:nth-child(4n+3) { --ap-tint: rgba(48, 209, 88, .12); }
+html:root .ab-card:nth-child(4n)   { --ap-tint: rgba(255, 159, 10, .12); }
+html:root .cl-version:nth-of-type(3n+1) { --ap-tint: rgba(0, 191, 255, .10); }
+html:root .cl-version:nth-of-type(3n+2) { --ap-tint: rgba(94, 92, 230, .12); }
+html:root .cl-version:nth-of-type(3n)   { --ap-tint: rgba(191, 90, 242, .10); }
+
+/* Tuiles d'icônes en couleur (comme des icônes d'app) */
+html:root .portal-ico { color: #fff; }
+html:root .portal.quiz .portal-ico       { background: linear-gradient(135deg, #40c8e0, #0a84ff); }
+html:root .portal.situations .portal-ico { background: linear-gradient(135deg, #6be88d, #30b0c7); }
+html:root .card-icon-wrap {
+  color: var(--card-accent, var(--ap-link));
+  background: color-mix(in srgb, var(--card-accent, #00bfff) 20%, transparent);
+}
+html.theme-light:root .card-icon-wrap { color: color-mix(in srgb, var(--card-accent, #00bfff) 70%, #000); }
+html:root a.quiz-card:hover .card-icon-wrap { background: color-mix(in srgb, var(--card-accent, #00bfff) 30%, transparent); }
+html:root .achv.unlocked .achv-icon { background: linear-gradient(135deg, rgba(48, 209, 88, .35), rgba(0, 191, 255, .25)); }
+
+/* Titres et chiffres en dégradé */
+html:root .hero-compact .hero-title,
+html:root #hero .hero-title,
+html:root .error-code {
+  background: linear-gradient(100deg, #ffffff 10%, #9ee8ff 38%, #00bfff 58%, #8e8cff 80%, #d38cff 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+html.theme-light:root .hero-compact .hero-title,
+html.theme-light:root #hero .hero-title,
+html.theme-light:root .error-code {
+  background: linear-gradient(100deg, #1d1d1f 10%, #005f8f 45%, #3634a3 75%, #7a2fa8 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html:root .hero-eyebrow, html:root .featured-tag {
+  background: linear-gradient(90deg, #00bfff, #8e8cff);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.theme-light:root .hero-eyebrow, html.theme-light:root .featured-tag {
+  background: linear-gradient(90deg, #0070a8, #4b48c8);
+  -webkit-background-clip: text; background-clip: text;
+}
+html:root .summary-item:nth-child(1) .summary-num { color: #5ad4ff; }
+html:root .summary-item:nth-child(2) .summary-num { color: var(--ap-green); }
+html:root .summary-item:nth-child(3) .summary-num { color: var(--ap-orange); }
+html:root .summary-item:nth-child(4) .summary-num { color: var(--ap-purple); }
+html.theme-light:root .summary-item:nth-child(1) .summary-num { color: #0070a8; }
+html:root .featured-art { color: #c89bff; }
+html.theme-light:root .featured-art { color: #7a2fa8; }
+
+/* Barres de progression et boutons principaux : dégradé cyan → bleu */
+html:root :is(.portal-bar i, .progress-fill, .global-fill, .achv-progress-fill, .term-bar-fill) {
+  background: linear-gradient(90deg, #00bfff, #5e5ce6);
+}
+html:root .portal.situations .portal-bar i { background: linear-gradient(90deg, #30d158, #40c8e0); }
+html:root body:has(.quiz-hero) .progress-fill { background: linear-gradient(90deg, rgb(var(--theme-rgb)), #00bfff); }
+html:root :is(.btn-primary, .next-link, .cl-btn-primary, .set-btn.primary, .enter-btn),
+html:root body .wn-actions a {
+  background: linear-gradient(135deg, #00d4ff, #00a2ff);
+}
+html:root :is(.btn-primary, .next-link, .cl-btn-primary, .set-btn.primary, .enter-btn):hover:not(:disabled) {
+  background: linear-gradient(135deg, #00d4ff, #00a2ff);
+}
+/* Grade : couleur douce */
+html:root .rank-title { color: #7fdcff; }
+html.theme-light:root .rank-title { color: #005f8f; }
+
+/* Petite pastille colorée devant les titres de section */
+html:root .section-label-text::before,
+html:root .cat-title::before {
+  content: "";
+  display: inline-block;
+  width: 10px; height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+  vertical-align: .12em;
+  background: linear-gradient(135deg, #00bfff, #8e8cff);
+}
+html:root .section-quizzes .section-label:nth-of-type(4n+2) .section-label-text::before,
+html:root .cat-title:nth-of-type(4n+2)::before { background: linear-gradient(135deg, #30d158, #40c8e0); }
+html:root .section-quizzes .section-label:nth-of-type(4n+3) .section-label-text::before,
+html:root .cat-title:nth-of-type(4n+3)::before { background: linear-gradient(135deg, #ff9f0a, #ff375f); }
+html:root .section-quizzes .section-label:nth-of-type(4n) .section-label-text::before,
+html:root .cat-title:nth-of-type(4n)::before { background: linear-gradient(135deg, #bf5af2, #5e5ce6); }
+
+/* Quiz : étiquettes du sujet teintées par la couleur du module */
+html:root .topic-tags span { background: rgba(var(--theme-rgb), .14); color: var(--ap-text); }
+html:root .hero-label { color: rgb(var(--theme-rgb)); }
+html.theme-light:root .hero-label { color: var(--ap-link); }
+
+/* Halo coloré derrière le titre de l'accueil et des pages */
+html:root :is(.hero-compact, .page-hero) { position: relative; }
+html:root .hero-compact::before,
+html:root .page-hero::before {
+  display: block;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 50%; top: 40px;
+  width: min(980px, 100%); height: 460px;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(closest-side at 38% 50%, rgba(0, 191, 255, .30), transparent),
+    radial-gradient(closest-side at 64% 45%, rgba(94, 92, 230, .28), transparent),
+    radial-gradient(closest-side at 52% 70%, rgba(191, 90, 242, .16), transparent);
+  filter: blur(30px);
+}
+html:root .page-hero::before { top: 30px; height: 360px; opacity: .8; }
+html.theme-light:root .hero-compact::before, html.theme-light:root .page-hero::before { opacity: .55; }
+html:root .hero-compact { overflow: visible; }
+/* Le fond est porté par <html> (et non <body>) pour que l'aurore reste visible sur toutes les pages */
+html:root { background: var(--ap-bg) !important; }
+html:root body { background: transparent !important; }
