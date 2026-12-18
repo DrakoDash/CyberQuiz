@@ -1160,3 +1160,161 @@ html:root .hero-compact { overflow: visible; }
 /* Le fond est porté par <html> (et non <body>) pour que l'aurore reste visible sur toutes les pages */
 html:root { background: var(--ap-bg) !important; }
 html:root body { background: transparent !important; }
+
+/* ── 23. Lumières adoucies ───────────────────────────────────────
+   Baisse l'intensité du fond, des halos et des reflets des cartes.
+   Pour retrouver des lumières plus fortes : supprimer cette section. */
+html:root { --ap-aurora-a: .17; }
+html.theme-light:root { --ap-aurora-a: .10; }
+html:root .hero-compact::before, html:root .page-hero::before { opacity: .45; }
+html.theme-light:root .hero-compact::before, html.theme-light:root .page-hero::before { opacity: .3; }
+html:root :is(#particles, #ambient-particles) { opacity: .18; }
+html.theme-light:root :is(#particles, #ambient-particles) { opacity: .14; }
+html:root body::after { opacity: .6; }
+/* Reflets des cartes, environ deux fois plus discrets */
+html:root .progress-card { --ap-tint: rgba(0, 191, 255, .08); }
+html:root .featured      { --ap-tint: rgba(191, 90, 242, .11); --ap-tint-hover: rgba(191, 90, 242, .16); }
+html:root .portal.quiz   { --ap-tint: rgba(10, 132, 255, .09); --ap-tint-hover: rgba(10, 132, 255, .14); }
+html:root .portal.situations { --ap-tint: rgba(48, 209, 88, .08); --ap-tint-hover: rgba(48, 209, 88, .13); }
+html:root a.quiz-card, html:root div.quiz-card.soon {
+  --ap-tint: color-mix(in srgb, var(--card-accent, #00bfff) 8%, transparent);
+  --ap-tint-hover: color-mix(in srgb, var(--card-accent, #00bfff) 14%, transparent);
+}
+html:root .cl-latest { --ap-tint: rgba(94, 92, 230, .11); }
+html:root .ab-cta    { --ap-tint: rgba(0, 191, 255, .09); }
+html:root .achv.unlocked { --ap-tint: rgba(48, 209, 88, .09); }
+html:root .summary-item:nth-child(1) { --ap-tint: rgba(0, 191, 255, .09); }
+html:root .summary-item:nth-child(2) { --ap-tint: rgba(48, 209, 88, .08); }
+html:root .summary-item:nth-child(3) { --ap-tint: rgba(255, 159, 10, .08); }
+html:root .summary-item:nth-child(4) { --ap-tint: rgba(191, 90, 242, .09); }
+html:root .set-card:nth-of-type(4n+2) { --ap-tint: rgba(94, 92, 230, .07); }
+html:root .set-card:nth-of-type(4n+3) { --ap-tint: rgba(48, 209, 88, .06); }
+html:root .set-card:nth-of-type(4n)   { --ap-tint: rgba(255, 159, 10, .06); }
+html:root .set-card.danger { --ap-tint: rgba(255, 69, 58, .07); }
+html:root .ab-card:nth-child(4n+2) { --ap-tint: rgba(94, 92, 230, .07); }
+html:root .ab-card:nth-child(4n+3) { --ap-tint: rgba(48, 209, 88, .06); }
+html:root .ab-card:nth-child(4n)   { --ap-tint: rgba(255, 159, 10, .06); }
+html:root .cl-version:nth-of-type(3n+1) { --ap-tint: rgba(0, 191, 255, .05); }
+html:root .cl-version:nth-of-type(3n+2) { --ap-tint: rgba(94, 92, 230, .06); }
+html:root .cl-version:nth-of-type(3n)   { --ap-tint: rgba(191, 90, 242, .05); }
+html:root :is(a.quiz-card, .portal, .dash-card, .featured, .set-card, .cl-version, .cl-road-card, .cl-latest,
+              .info-card, .ab-card, .ab-cta, .summary-item, .achv, .tip, div.quiz-card.soon) {
+  background:
+    radial-gradient(120% 90% at 0% 0%, var(--ap-tint, rgba(0, 191, 255, .05)), transparent 55%),
+    var(--ap-card-glass) !important;
+}
+html:root body:has(.quiz-hero) .quiz-card {
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(var(--theme-rgb), .10), transparent 60%),
+    radial-gradient(70% 50% at 0% 0%, rgba(0, 191, 255, .04), transparent 60%),
+    var(--ap-card-glass) !important;
+}
+
+/* ── 24. Décor 3D (decor3d.js) ───────────────────────────────── */
+#cq-decor {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity .6s ease;
+}
+html:root body:has(.quiz-hero) #cq-decor { z-index: 0; }
+
+/* ── 25. Icônes (icones.js + assets/icons.svg) ───────────────── */
+.ic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.2em; line-height: 0; flex-shrink: 0; }
+.ic svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ic + * , * + .ic { margin-left: 0; }
+
+/* Couleur propre à chaque icône dans le menu, les titres, les succès, la barre d'onglets…
+   (ailleurs, l'icône prend la couleur du texte qui l'entoure) */
+:is(.nav-links, .app-tab-ico, .achv-icon, .ab-ico, .set-card h2, .ab-section h2, .cl-tab, .featured-tag, .achv-mini-icons, .page-meta, .cs-toast-icon, .snd-panel h2) .ic,
+.page-title .ico .ic { color: var(--ic-c, currentColor); --ic-duo: var(--ic-c2, var(--ic-c, currentColor)); --ic-duo-op: .3; }
+.ic-trophy { --ic-c: #ffd60a; --ic-c2: #ff9f0a; }
+.ic-books, .ic-book-open-text, .ic-book, .ic-book-bookmark { --ic-c: #40a9ff; --ic-c2: #5e5ce6; }
+.ic-cursor-click { --ic-c: #30d158; --ic-c2: #40c8e0; }
+.ic-lightning { --ic-c: #ff9f0a; --ic-c2: #ffd60a; }
+.ic-clipboard-text, .ic-scroll, .ic-note-pencil { --ic-c: #bf5af2; --ic-c2: #ff7ad9; }
+.ic-gear-six, .ic-wrench { --ic-c: #c7c7cc; --ic-c2: #8e8e93; }
+.ic-shield-check, .ic-lock-simple, .ic-lock-key, .ic-key { --ic-c: #00bfff; --ic-c2: #5e5ce6; }
+.ic-sparkle, .ic-star, .ic-confetti { --ic-c: #ffd60a; --ic-c2: #ff375f; }
+.ic-rocket-launch, .ic-fire, .ic-fire-truck { --ic-c: #ff6b4a; --ic-c2: #ffb340; }
+.ic-target, .ic-flag, .ic-bug, .ic-x-circle { --ic-c: #ff453a; --ic-c2: #ff9f0a; }
+.ic-check-circle, .ic-graduation-cap, .ic-trend-up, .ic-handshake { --ic-c: #30d158; --ic-c2: #00bfff; }
+.ic-magnifying-glass, .ic-compass, .ic-detective, .ic-fish-simple { --ic-c: #64d2ff; --ic-c2: #0a84ff; }
+.ic-diamond, .ic-puzzle-piece, .ic-game-controller { --ic-c: #bf5af2; --ic-c2: #00bfff; }
+.ic-wifi-high, .ic-broadcast, .ic-globe, .ic-globe-hemisphere-west, .ic-wall { --ic-c: #40c8e0; --ic-c2: #30d158; }
+.ic-headphones, .ic-speaker-high, .ic-music-notes { --ic-c: #ff375f; --ic-c2: #bf5af2; }
+.ic-laptop, .ic-desktop, .ic-device-mobile, .ic-users-three, .ic-user, .ic-floppy-disk, .ic-tray-arrow-down { --ic-c: #64d2ff; --ic-c2: #5e5ce6; }
+.ic-moon-stars { --ic-c: #8e8cff; --ic-c2: #5e5ce6; }
+.ic-sun { --ic-c: #ffd60a; --ic-c2: #ff9f0a; }
+.ic-warning, .ic-broom, .ic-lightbulb { --ic-c: #ffb340; --ic-c2: #ff9f0a; }
+.ic-clock-counter-clockwise, .ic-calendar-blank, .ic-repeat { --ic-c: #64d2ff; --ic-c2: #bf5af2; }
+html.theme-light .ic-trophy, html.theme-light .ic-sparkle, html.theme-light .ic-sun { --ic-c: #c98a00; --ic-c2: #ff9f0a; }
+html.theme-light .ic-gear-six, html.theme-light .ic-wrench { --ic-c: #636366; }
+html.theme-light .ic-cursor-click, html.theme-light .ic-check-circle { --ic-c: #1f9d45; }
+html.theme-light .ic-wifi-high, html.theme-light .ic-magnifying-glass, html.theme-light .ic-laptop, html.theme-light .ic-desktop { --ic-c: #0a84ff; }
+
+/* Menu : icônes un peu plus petites, alignées avec le texte */
+.nav-links .ic { width: 1.05em; height: 1.05em; margin-right: .15em; }
+.nav-links a:not(.active):not(:hover) .ic { filter: saturate(.85); }
+
+/* Titres de page : icône dans une tuile façon icône d'app */
+html:root .page-title .ico { display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; margin-right: .3em; vertical-align: -.12em;
+  border-radius: .26em; background: linear-gradient(145deg, var(--tile-a, #40c8e0), var(--tile-b, #0a84ff)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+html:root .page-title .ico .ic { --ic-c: #fff; --ic-c2: #fff; --ic-duo-op: .28; width: .62em; height: .62em; vertical-align: 0; }
+html:root .page-title .ico:has(.ic-cursor-click) { --tile-a: #6be88d; --tile-b: #1fa971; }
+html:root .page-title .ico:has(.ic-clipboard-text) { --tile-a: #d38cff; --tile-b: #7a3cf0; }
+html:root .page-title .ico:has(.ic-gear-six) { --tile-a: #a1a1a6; --tile-b: #48484a; }
+html:root .page-title .ico:has(.ic-shield-check) { --tile-a: #40c8e0; --tile-b: #5e5ce6; }
+html:root .page-title .ico:has(.ic-trophy) { --tile-a: #ffd60a; --tile-b: #ff9f0a; }
+/* Grandes tuiles de l'accueil : icône blanche */
+html:root .portal-ico .ic { --ic-c: #fff; width: 1.05em; height: 1.05em; vertical-align: 0; color: #fff; --ic-duo: #fff; --ic-duo-op: .3; }
+html:root .portal-ico { font-size: 1.6rem; }
+/* Succès : grande icône dans sa tuile */
+html:root .achv-icon .ic { width: 1.05em; height: 1.05em; vertical-align: 0; }
+html:root .achv.locked .achv-icon .ic { --ic-c: var(--ap-text-3); --ic-c2: var(--ap-text-3); }
+html:root .achv-mini-icons .ic { width: 1em; height: 1em; }
+/* Barre d'onglets de l'application */
+html:root .app-tab-ico .ic { width: 1.35rem; height: 1.35rem; }
+/* Pastilles de difficulté */
+.ic-dot-green, .ic-dot-yellow, .ic-dot-red { width: .8em; height: .8em; vertical-align: -.02em; }
+/* Une icône ne prend jamais le style des « pilules » qui l'entourent */
+.ic { padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+html:root body:has(.achv) .hero h1 .ic { --ic-c: #ffd60a; --ic-c2: #ff9f0a; color: var(--ic-c); --ic-duo: var(--ic-c2); --ic-duo-op: .35; }
+
+/* ── 26. Effets d'interface (effets.js) ──────────────────────── */
+/* Lumière qui suit la souris sur une carte */
+html:root body .fx-spot.fx-spot.fx-spot {
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .075), transparent 42%),
+    radial-gradient(120% 90% at 0% 0%, var(--ap-tint-hover, var(--ap-tint, rgba(0, 191, 255, .08))), transparent 58%),
+    var(--ap-card-glass) !important;
+}
+html.theme-light:root body .fx-spot.fx-spot.fx-spot {
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 150, 220, .07), transparent 42%),
+    radial-gradient(120% 90% at 0% 0%, var(--ap-tint-hover, var(--ap-tint, rgba(0, 191, 255, .08))), transparent 58%),
+    var(--ap-card-glass) !important;
+}
+html:root :is(a.quiz-card, .portal, .featured, .achv.unlocked) { transition: transform .25s cubic-bezier(.2, .8, .2, 1), background .3s; will-change: transform; }
+/* Apparition au défilement */
+.fx-reveal { opacity: 0; transform: translateY(26px) scale(.985); }
+.fx-reveal.fx-in { opacity: 1; transform: none; transition: opacity .7s ease var(--fx-d, 0ms), transform .8s cubic-bezier(.2, .8, .2, 1) var(--fx-d, 0ms); }
+/* Halo qui suit la souris */
+.fx-glow {
+  position: fixed; left: 0; top: 0; width: 600px; height: 600px; z-index: -1; pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 191, 255, .10), rgba(94, 92, 230, .05) 55%, transparent);
+  transform: translate3d(-9999px, 0, 0);
+}
+html.theme-light .fx-glow { background: radial-gradient(closest-side, rgba(0, 150, 220, .08), transparent); }
+html.reduce-motion .fx-glow { display: none; }
+@media (prefers-reduced-motion: reduce) { .fx-glow { display: none; } .fx-reveal { opacity: 1; transform: none; } }
+/* Décor 3D : bien visible sur les côtés, atténué derrière la colonne de texte (lisibilité) */
+#cq-decor {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 12%, rgba(0, 0, 0, .3) 32%, rgba(0, 0, 0, .3) 68%, #000 88%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 12%, rgba(0, 0, 0, .3) 32%, rgba(0, 0, 0, .3) 68%, #000 88%, #000 100%);
+}
+@media (max-width: 700px) {
+  #cq-decor { -webkit-mask-image: none; mask-image: none; opacity: .35 !important; }
+}

@@ -9,7 +9,7 @@
    Utilisation depuis une autre page / un autre script :
      CyberSon.play('correct');   // 'hover', 'click', 'nav', 'back', 'correct', 'wrong',
                                  // 'finish-good', 'finish-bad', 'achievement',
-                                 // 'toggle-on', 'toggle-off'
+                                 // 'toggle-on', 'toggle-off', 'boot'
      CyberSon.openPanel();       // ouvre le panneau de réglages
 
    Les navigateurs interdisent de jouer du son avant la première
@@ -37,7 +37,7 @@
   function saveSettings() { try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch { /* stockage bloqué */ } }
 
   /* ── Moteur audio (créé au premier besoin) ── */
-  let ctx = null, master, musicBus, sfxBus, delay, reverb, unlocked = false;
+  let ctx = null, master, musicBus, sfxBus, delay, reverb, panner = null, unlocked = false;
   function ensureContext() {
     if (ctx) return ctx;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -50,15 +50,18 @@
 
     musicBus = ctx.createGain(); musicBus.gain.value = 0;
     sfxBus = ctx.createGain(); sfxBus.gain.value = settings.sfx ? settings.sfxVol : 0;
-    musicBus.connect(master); sfxBus.connect(master);
+    // Les effets passent par un « panoramique » : le son suit un peu la position de la souris
+    panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    musicBus.connect(master);
+    if (panner) sfxBus.connect(panner).connect(master); else sfxBus.connect(master);
 
     // Réverbération douce pour les sons d'interface (ambiance « console de salon »).
     // La réponse impulsionnelle est fabriquée en code : un souffle stéréo qui s'éteint en ~1,4 s.
-    const len = Math.floor(ctx.sampleRate * 1.4);
+    const len = Math.floor(ctx.sampleRate * 2.2);
     const ir = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let ch = 0; ch < 2; ch++) {
       const d = ir.getChannelData(ch);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.6);
     }
     const conv = ctx.createConvolver(); conv.buffer = ir;
     const verbTone = ctx.createBiquadFilter(); verbTone.type = 'lowpass'; verbTone.frequency.value = 4200;
@@ -97,28 +100,6 @@
     osc.start(t0); osc.stop(t0 + dur + release + 0.05);
   }
 
-  /* Note douce façon marimba / verre (sons d'interface façon PS5).
-     wet = part envoyée dans la réverbération (0 à 1). */
-  function mallet(freq, { start = 0, vol = 0.1, decay = 0.35, wet = 0.35, bright = 0.12, attack = 0.006 } = {}) {
-    const t0 = ctx.currentTime + start;
-    const out = ctx.createGain(); out.gain.value = 1;
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200; lp.Q.value = 0.3;
-    [[1, vol, decay], [3, vol * bright, decay * 0.35], [2, vol * 0.18, decay * 0.6]].forEach(([mult, v, dec]) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = freq * mult;
-      g.gain.setValueAtTime(0, t0);
-      g.gain.linearRampToValueAtTime(v, t0 + attack);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + attack + dec);
-      o.connect(g).connect(lp);
-      o.start(t0); o.stop(t0 + attack + dec + 0.05);
-    });
-    lp.connect(out);
-    const dry = ctx.createGain(); dry.gain.value = 1 - wet * 0.5;
-    const send = ctx.createGain(); send.gain.value = wet;
-    out.connect(dry).connect(sfxBus);
-    out.connect(send).connect(reverb);
-  }
-
   /* Bruit filtré (souffle, « whoosh ») */
   let noiseBuffer = null;
   function getNoise() {
@@ -142,156 +123,246 @@
   }
 
   /* ============================================================
-     EFFETS SONORES
+     TIMBRES
+     Inspiration : l'interface de la PS5 (sons de verre, ronds et
+     aériens, avec beaucoup d'espace) — mais tout est composé ici,
+     en code : aucun son n'est copié.
      ============================================================ */
+
+  /* Note de verre : une fondamentale douce + un partiel « cloche »
+     non harmonique (×2,76) qui s'éteint vite, le tout un peu réverbéré.
+     wet = part envoyée dans la réverbération (0 à 1). */
+  function glass(freq, { start = 0, vol = 0.08, decay = 0.5, wet = 0.45, bell = 0.35, attack = 0.004, bus = null, send = null } = {}) {
+    const t0 = ctx.currentTime + start;
+    const out = ctx.createGain();
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 6500; lp.Q.value = 0.2;
+    [[1, vol, decay], [2.76, vol * bell, decay * 0.28], [5.4, vol * bell * 0.25, decay * 0.12], [2, vol * 0.12, decay * 0.6]].forEach(([mult, v, dec]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = freq * mult;
+      g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(v, t0 + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + attack + dec);
+      o.connect(g).connect(lp);
+      o.start(t0); o.stop(t0 + attack + dec + 0.05);
+    });
+    lp.connect(out);
+    const dry = ctx.createGain(); dry.gain.value = 1 - wet * 0.55;
+    const snd = ctx.createGain(); snd.gain.value = wet;
+    out.connect(dry).connect(bus || sfxBus);
+    out.connect(snd).connect(send || reverb);
+  }
+  // Ancien nom conservé (utilisé par la musique et d'éventuels ajouts)
+  const mallet = (freq, o = {}) => glass(freq, Object.assign({ bell: o.bright != null ? o.bright * 2 : 0.3, decay: o.decay || 0.35 }, o));
+
+  /* « Toc » très court et étouffé : le contact du doigt sur le verre */
+  function tick({ start = 0, vol = 0.05, freq = 2600 } = {}) {
+    const t0 = ctx.currentTime + start;
+    const src = ctx.createBufferSource(); src.buffer = getNoise();
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = 3;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.025);
+    src.connect(bp).connect(g).connect(sfxBus);
+    src.start(t0, Math.random() * 0.5); src.stop(t0 + 0.04);
+  }
+
+  /* Coup sourd et rond (validation) : sinus grave dont la hauteur chute très vite */
+  function thump({ start = 0, vol = 0.22, from = 190, to = 70, dur = 0.16 } = {}) {
+    const t0 = ctx.currentTime + start;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(from, t0); o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(sfxBus); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+
+  /* Souffle d'air (transition entre deux pages) */
+  const air = (o = {}) => noise(Object.assign({ dur: 0.5, vol: 0.02, from: 500, to: 4000, q: 0.5 }, o));
+
+  /* ============================================================
+     EFFETS SONORES
+     Gamme de référence : Ré majeur pentatonique (Ré, Mi, Fa#, La, Si),
+     donc tous les sons s'accordent entre eux et avec la musique.
+     ============================================================ */
+  const PENTA = [74, 76, 78, 81, 83, 86, 88, 90, 93, 95];   // Ré5 → Si6
+  let hoverStep = 0;
   const SFX = {
-    /* ── Sons d'interface inspirés de la PS5 : très doux, ronds, avec un léger halo ──
-       Gamme de référence : Ré majeur pentatonique (Ré, Mi, Fa#, La, Si) → toujours harmonieux. */
-    // Le focus passe sur un élément : petite goutte cristalline, à peine audible
-    hover() { mallet(midi(93), { vol: 0.035, decay: 0.12, wet: 0.25, bright: 0.05, attack: 0.004 }); },
-    // Validation / clic : « plic » rond, une note grave douce + son octave
+    // Passage sur un élément : minuscule « tic » de verre, la hauteur varie un peu
+    // selon le déplacement (comme quand on parcourt les tuiles d'un menu de console)
+    hover() {
+      hoverStep = (hoverStep + (Math.random() < 0.5 ? 1 : 2)) % 4;
+      tick({ vol: 0.03, freq: 3200 });
+      glass(midi(PENTA[5 + hoverStep]), { vol: 0.028, decay: 0.09, wet: 0.3, bell: 0.15, attack: 0.002 });
+    },
+    // Validation : coup rond + accord de verre qui « fleurit » dans la réverbération
     click() {
-      mallet(midi(81), { vol: 0.085, decay: 0.28, wet: 0.3 });
-      mallet(midi(93), { start: 0.012, vol: 0.03, decay: 0.18, wet: 0.4, bright: 0.04 });
+      thump({ vol: 0.16, from: 210, to: 90, dur: 0.12 });
+      glass(midi(81), { vol: 0.07, decay: 0.42, wet: 0.55 });
+      glass(midi(88), { start: 0.018, vol: 0.04, decay: 0.55, wet: 0.65, bell: 0.2 });
     },
-    // Ouverture d'une page : souffle aérien + deux notes qui montent
+    // Ouverture d'une page : souffle qui monte + deux notes qui s'élèvent
     nav() {
-      noise({ dur: 0.45, vol: 0.022, from: 600, to: 3200, q: 0.6 });
-      mallet(midi(78), { vol: 0.06, decay: 0.35, wet: 0.5 });
-      mallet(midi(85), { start: 0.07, vol: 0.055, decay: 0.45, wet: 0.55 });
+      air({ dur: 0.55, vol: 0.022, from: 400, to: 5200 });
+      thump({ vol: 0.1, from: 160, to: 80, dur: 0.18 });
+      glass(midi(78), { vol: 0.055, decay: 0.5, wet: 0.6 });
+      glass(midi(85), { start: 0.075, vol: 0.05, decay: 0.7, wet: 0.7 });
+      glass(midi(90), { start: 0.15, vol: 0.025, decay: 0.9, wet: 0.8, bell: 0.15 });
     },
-    // Retour : les mêmes notes, qui redescendent
+    // Retour : la même idée, à l'envers
     back() {
-      noise({ dur: 0.4, vol: 0.018, from: 3000, to: 700, q: 0.6 });
-      mallet(midi(85), { vol: 0.055, decay: 0.3, wet: 0.45 });
-      mallet(midi(78), { start: 0.07, vol: 0.055, decay: 0.4, wet: 0.5 });
+      air({ dur: 0.45, vol: 0.018, from: 4500, to: 500 });
+      glass(midi(85), { vol: 0.05, decay: 0.4, wet: 0.55 });
+      glass(midi(78), { start: 0.075, vol: 0.05, decay: 0.6, wet: 0.65 });
     },
+    // Bonne réponse : petit arpège lumineux (Ré, Fa#, La, Mi aigu)
     correct() {
-      [72, 76, 79].forEach((n, i) => tone({ freq: midi(n), type: 'triangle', start: i * 0.07, dur: 0.12, vol: 0.22 }));
-      tone({ freq: midi(84), type: 'sine', start: 0.21, dur: 0.35, vol: 0.12, release: 0.3 });
+      [74, 78, 81, 88].forEach((n, i) => glass(midi(n), { start: i * 0.055, vol: 0.075 - i * 0.008, decay: 0.55, wet: 0.5 }));
+      air({ start: 0.12, dur: 0.6, vol: 0.012, from: 5000, to: 9000, type: 'highpass' });
     },
+    // Mauvaise réponse : deux notes graves étouffées, sans agressivité
     wrong() {
-      tone({ freq: midi(52), type: 'square', dur: 0.14, vol: 0.08, filter: 900 });
-      tone({ freq: midi(47), type: 'square', start: 0.15, dur: 0.28, vol: 0.08, filter: 700, release: 0.15 });
+      thump({ vol: 0.14, from: 150, to: 70, dur: 0.2 });
+      [[62, 0], [61, 0.12]].forEach(([n, s]) => tone({ freq: midi(n), type: 'triangle', start: s, dur: 0.2, vol: 0.07, filter: 700, release: 0.25 }));
     },
+    // Fin de quiz réussie : cascade montante puis accord qui s'ouvre
     'finish-good'() {
-      [67, 72, 76, 79, 84].forEach((n, i) => tone({ freq: midi(n), type: 'triangle', start: i * 0.09, dur: 0.16, vol: 0.2 }));
-      [72, 76, 79].forEach(n => tone({ freq: midi(n), type: 'sawtooth', start: 0.48, dur: 0.6, vol: 0.05, filter: 2400, release: 0.5 }));
+      [69, 74, 76, 78, 81, 86, 88, 93].forEach((n, i) => glass(midi(n), { start: i * 0.06, vol: 0.06, decay: 0.7, wet: 0.6 }));
+      [62, 69, 73, 76].forEach(n => tone({ freq: midi(n), type: 'sine', start: 0.45, dur: 1.4, vol: 0.035, attack: 0.25, release: 1.2 }));
+      air({ start: 0.4, dur: 1.2, vol: 0.015, from: 3000, to: 10000, type: 'highpass' });
     },
     'finish-bad'() {
-      [69, 67, 64].forEach((n, i) => tone({ freq: midi(n), type: 'triangle', start: i * 0.14, dur: 0.18, vol: 0.18 }));
-      tone({ freq: midi(57), type: 'sine', start: 0.42, dur: 0.5, vol: 0.12, release: 0.4 });
+      [81, 78, 76, 74].forEach((n, i) => glass(midi(n), { start: i * 0.11, vol: 0.055, decay: 0.6, wet: 0.55 }));
+      tone({ freq: midi(59), type: 'sine', start: 0.45, dur: 1, vol: 0.05, attack: 0.2, release: 0.9 });
     },
+    // Succès débloqué : « pop » brillant, gerbe d'étincelles et accord
     achievement() {
-      noise({ dur: 0.6, vol: 0.05, from: 3000, to: 9000, type: 'highpass' });
-      [76, 79, 83, 88, 91].forEach((n, i) => tone({ freq: midi(n), type: 'sine', start: 0.05 + i * 0.06, dur: 0.18, vol: 0.16 }));
-      [64, 71, 76].forEach(n => tone({ freq: midi(n), type: 'triangle', start: 0.35, dur: 0.7, vol: 0.07, release: 0.6 }));
+      thump({ vol: 0.12, from: 300, to: 120, dur: 0.1 });
+      air({ dur: 0.8, vol: 0.04, from: 4000, to: 12000, type: 'highpass' });
+      [86, 90, 93, 98, 102].forEach((n, i) => glass(midi(n), { start: 0.04 + i * 0.045, vol: 0.05, decay: 0.5, wet: 0.65, bell: 0.5 }));
+      [62, 69, 74, 78].forEach(n => tone({ freq: midi(n), type: 'triangle', start: 0.18, dur: 1.2, vol: 0.03, attack: 0.08, release: 1, filter: 2200 }));
     },
-    'toggle-on'() { mallet(midi(81), { vol: 0.06, decay: 0.2, wet: 0.3 }); mallet(midi(88), { start: 0.06, vol: 0.06, decay: 0.3, wet: 0.35 }); },
-    'toggle-off'() { mallet(midi(88), { vol: 0.055, decay: 0.2, wet: 0.3 }); mallet(midi(81), { start: 0.06, vol: 0.055, decay: 0.3, wet: 0.35 }); }
+    'toggle-on'() { tick({ vol: 0.04 }); glass(midi(81), { vol: 0.05, decay: 0.25, wet: 0.4 }); glass(midi(88), { start: 0.06, vol: 0.05, decay: 0.35, wet: 0.45 }); },
+    'toggle-off'() { tick({ vol: 0.04 }); glass(midi(88), { vol: 0.045, decay: 0.25, wet: 0.4 }); glass(midi(81), { start: 0.06, vol: 0.045, decay: 0.35, wet: 0.45 }); },
+    // Clic sur une carte électronique du décor : petite séquence de démarrage
+    boot() {
+      [0, 1, 2, 3, 4, 5].forEach(i => tone({ freq: midi(86 + (i % 3) * 5), type: 'square', start: i * 0.045, dur: 0.025, vol: 0.018, filter: 3500, release: 0.02 }));
+      glass(midi(74), { start: 0.3, vol: 0.06, decay: 0.6, wet: 0.6 });
+      glass(midi(81), { start: 0.36, vol: 0.05, decay: 0.8, wet: 0.7 });
+    }
   };
+
+  /* Le son vient légèrement de la gauche ou de la droite selon l'endroit où l'on agit */
+  let panX = 0;
+  window.addEventListener('pointerdown', e => { panX = (e.clientX / innerWidth) * 2 - 1; }, { capture: true, passive: true });
+  window.addEventListener('pointermove', e => { panX = (e.clientX / innerWidth) * 2 - 1; }, { passive: true });
 
   function play(name) {
     if (!settings.sfx || !SFX[name]) return;
     if (Array.isArray(window.__cyberSonLog)) window.__cyberSonLog.push(name);   // journal de test (facultatif)
     if (!ensureContext()) return;
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-    try { SFX[name](); } catch { /* jamais bloquant */ }
+    try { if (panner) panner.pan.setTargetAtTime(Math.max(-0.4, Math.min(0.4, panX * 0.4)), ctx.currentTime, 0.01); SFX[name](); } catch { /* jamais bloquant */ }
   }
 
   /* ============================================================
-     MUSIQUE D'AMBIANCE — générée en direct
-     Progression Am – F – C – G (4 temps par accord), 84 BPM :
-     nappes douces, basse, arpège avec écho et petits tics de charleston.
-     L'arpège varie un peu à chaque mesure pour ne pas lasser.
+     MUSIQUE D'AMBIANCE — générée en direct, sans fin
+     Esprit « écran d'accueil de console » : de grandes nappes qui
+     respirent lentement, quelques notes de verre qui scintillent,
+     un souffle d'air, aucune batterie.
+     Accords (8 s chacun) : Ré maj9 – Si m11 – Sol maj7(#11) – La sus2.
      ============================================================ */
-  const BPM = 84, BEAT = 60 / BPM, STEP = BEAT / 2;      // une croche
+  const CHORD_LEN = 8;
   const CHORDS = [
-    { root: 45, notes: [57, 60, 64] },   // La mineur
-    { root: 41, notes: [53, 57, 60] },   // Fa majeur
-    { root: 48, notes: [55, 60, 64] },   // Do majeur
-    { root: 43, notes: [55, 59, 62] }    // Sol majeur
+    { root: 38, notes: [50, 57, 61, 64, 66] },   // Ré maj9
+    { root: 35, notes: [47, 54, 57, 61, 64] },   // Si m11
+    { root: 31, notes: [43, 50, 54, 57, 61] },   // Sol maj7(#11)
+    { root: 33, notes: [45, 52, 57, 59, 64] }    // La sus2
   ];
-  let musicTimer = null, nextTime = 0, step = 0, bar = 0, musicPlaying = false, padFilter = null;
+  let musicTimer = null, musicPlaying = false, bar = 0, nextChord = 0, nextSparkle = 0, padFilter = null, airNode = null;
 
-  function scheduleStep(t) {
-    const chord = CHORDS[bar % CHORDS.length];
-    const inBar = step % 8;
-    if (inBar === 0) {
-      // Nappe : trois oscillateurs désaccordés, attaque lente
-      chord.notes.forEach(n => [-7, 7].forEach(dt => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sawtooth'; o.frequency.value = midi(n); o.detune.value = dt;
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(0.022, t + 1.2);
-        g.gain.setValueAtTime(0.022, t + BEAT * 4 - 0.6);
-        g.gain.linearRampToValueAtTime(0, t + BEAT * 4 + 0.4);
-        o.connect(g).connect(padFilter);
-        o.start(t); o.stop(t + BEAT * 4 + 0.5);
-      }));
-      // Basse
+  function padChord(chord, t) {
+    const len = CHORD_LEN + 3;                                 // les accords se chevauchent (fondu enchaîné)
+    chord.notes.forEach((n, i) => [-6, 6].forEach(dt => {
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle'; o.frequency.value = midi(chord.root);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.16, t + 0.05);
-      g.gain.exponentialRampToValueAtTime(0.03, t + BEAT * 3.5); g.gain.linearRampToValueAtTime(0, t + BEAT * 4);
-      o.connect(g).connect(musicBus); o.start(t); o.stop(t + BEAT * 4 + 0.05);
+      o.type = i < 2 ? 'sine' : 'triangle'; o.frequency.value = midi(n); o.detune.value = dt + (Math.random() - .5) * 4;
+      const v = 0.024 - i * 0.002;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(v, t + 2.8);
+      g.gain.setValueAtTime(v, t + len - 3.5);
+      g.gain.linearRampToValueAtTime(0, t + len);
+      o.connect(g); g.connect(padFilter); g.connect(musicVerbIn);
+      o.start(t); o.stop(t + len + 0.1);
+    }));
+    // Basse très douce, qui gonfle puis s'efface
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = midi(chord.root + 12);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.07, t + 3);
+    g.gain.linearRampToValueAtTime(0, t + len);
+    o.connect(g).connect(musicBus); o.start(t); o.stop(t + len + 0.1);
+  }
+
+  function sparkle(chord, t) {
+    // 1 à 3 notes de verre dans l'aigu, tirées de la gamme et de l'accord
+    const pool = [...PENTA.slice(0, 7), ...chord.notes.map(n => n + 24)];
+    const count = Math.random() < 0.55 ? 1 : (Math.random() < 0.7 ? 2 : 3);
+    for (let i = 0; i < count; i++) {
+      const n = pool[Math.floor(Math.random() * pool.length)];
+      const start = t - ctx.currentTime + i * (0.18 + Math.random() * 0.12);
+      glass(midi(n), { start, vol: 0.03 + Math.random() * 0.02, decay: 1.6, wet: 0.8, bell: 0.25, attack: 0.01, bus: musicBus, send: musicVerbIn });
     }
-    // Arpège (pas sur toutes les croches → respiration)
-    const pattern = (bar % 2 === 0) ? [0, 1, 2, 3, 2, 1, 2, 3] : [0, 2, 1, 3, 2, 3, 1, 2];
-    const skip = (bar >= 8 && Math.random() < 0.18) || (bar < 4 && inBar % 2 === 1);
-    if (!skip) {
-      const notes = [...chord.notes, chord.notes[0] + 12];
-      const n = notes[pattern[inBar]] + 12;
-      const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
-      o.type = 'triangle'; o.frequency.value = midi(n);
-      f.type = 'lowpass'; f.frequency.value = 2600;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.055, t + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + STEP * 1.6);
-      o.connect(f).connect(g); g.connect(musicBus); g.connect(delay);
-      o.start(t); o.stop(t + STEP * 2);
-    }
-    // Petits tics de charleston sur les contretemps
-    if (bar >= 2 && inBar % 2 === 1) {
-      const src = ctx.createBufferSource();
-      src.buffer = getNoise();
-      const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000;
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.025, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-      src.connect(f).connect(g).connect(musicBus);
-      src.start(t, Math.random() * 0.5); src.stop(t + 0.06);
-    }
-    step++;
-    if (step % 8 === 0) {
-      bar++;
-      try { sessionStorage.setItem(SESSION_BAR, String(bar)); } catch { /* ignoré */ }
-    }
+  }
+
+  let musicVerbIn = null;
+  function buildMusicChain() {
+    if (padFilter) return;
+    padFilter = ctx.createBiquadFilter(); padFilter.type = 'lowpass'; padFilter.frequency.value = 1100; padFilter.Q.value = 0.5;
+    const lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
+    lfo.frequency.value = 0.04; lfoGain.gain.value = 500;
+    lfo.connect(lfoGain).connect(padFilter.frequency); lfo.start();
+    padFilter.connect(musicBus);
+    // Grande réverbération (≈ 5 s) propre à la musique
+    const len = Math.floor(ctx.sampleRate * 5), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4); }
+    const conv = ctx.createConvolver(); conv.buffer = ir;
+    const tone2 = ctx.createBiquadFilter(); tone2.type = 'lowpass'; tone2.frequency.value = 3800;
+    const wet = ctx.createGain(); wet.gain.value = 0.55;
+    musicVerbIn = ctx.createGain(); musicVerbIn.gain.value = 1;
+    musicVerbIn.connect(conv).connect(tone2).connect(wet).connect(musicBus);
+    // Souffle d'air continu, filtré, qui se déplace lentement
+    const src = ctx.createBufferSource(); src.buffer = getNoise(); src.loop = true;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1400; bp.Q.value = 0.7;
+    const lfo2 = ctx.createOscillator(), lg2 = ctx.createGain(); lfo2.frequency.value = 0.03; lg2.gain.value = 700;
+    lfo2.connect(lg2).connect(bp.frequency); lfo2.start();
+    airNode = ctx.createGain(); airNode.gain.value = 0.006;
+    src.connect(bp).connect(airNode).connect(musicBus); src.start();
   }
 
   function startMusic() {
     if (musicPlaying || !musicOn() || !ensureContext()) return;
     if (ctx.state !== 'running') return;          // attend la première interaction
     musicPlaying = true;
+    buildMusicChain();
     // Reprend la progression là où la page précédente s'était arrêtée.
     bar = parseInt(sessionStorage.getItem(SESSION_BAR) || '0', 10) || 0;
-    step = 0;
-    if (!padFilter) {
-      padFilter = ctx.createBiquadFilter(); padFilter.type = 'lowpass'; padFilter.frequency.value = 900; padFilter.Q.value = 0.6;
-      const lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
-      lfo.frequency.value = 0.05; lfoGain.gain.value = 450;
-      lfo.connect(lfoGain).connect(padFilter.frequency); lfo.start();
-      padFilter.connect(musicBus);
-    }
     const now = ctx.currentTime;
     musicBus.gain.cancelScheduledValues(now);
     musicBus.gain.setValueAtTime(musicBus.gain.value, now);
-    musicBus.gain.linearRampToValueAtTime(settings.musicVol, now + 2);   // fondu d'entrée
-    nextTime = now + 0.1;
+    musicBus.gain.linearRampToValueAtTime(settings.musicVol, now + 3);   // long fondu d'entrée
+    nextChord = now + 0.1; nextSparkle = now + 1.5;
     musicTimer = setInterval(() => {
-      while (nextTime < ctx.currentTime + 0.25) { scheduleStep(nextTime); nextTime += STEP; }
-    }, 50);
+      const horizon = ctx.currentTime + 1;
+      while (nextChord < horizon) {
+        padChord(CHORDS[bar % CHORDS.length], nextChord);
+        nextChord += CHORD_LEN; bar++;
+        try { sessionStorage.setItem(SESSION_BAR, String(bar)); } catch { /* ignoré */ }
+      }
+      while (nextSparkle < horizon) {
+        sparkle(CHORDS[(bar + 3) % CHORDS.length], nextSparkle);
+        nextSparkle += 1.6 + Math.random() * 2.6;
+      }
+    }, 200);
   }
 
-  function stopMusic(fade = 0.6) {
+  function stopMusic(fade = 0.8) {
     if (!musicPlaying) return;
     musicPlaying = false;
     const now = ctx.currentTime;

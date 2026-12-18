@@ -1,7 +1,7 @@
 {
   "_aide": "Notes de version de CyberQuiz. Pour en ajouter une : copier le bloc de « _modele » tout en haut de la liste « versions » (la plus récente en premier). Mode d'emploi complet dans le README, section « Notes de version ».",
   "_modele": {
-    "version": "Beta 4.2",
+    "version": "Beta 5.1",
     "date": "2026-12-01",
     "titre": "Titre court de la mise à jour",
     "resume": "Une ou deux phrases qui résument la mise à jour (affichées dans la fenêtre « Quoi de neuf ? »).",
@@ -15,6 +15,23 @@
     ]
   },
   "versions": [
+    {
+      "version": "Beta 5.0",
+      "date": "2026-12-18",
+      "titre": "Des cartes électroniques en 3D, de nouvelles icônes et de nouveaux sons",
+      "resume": "Des cartes électroniques modélisées en 3D traversent le fond du site, toutes les icônes ont été redessinées, et les sons et la musique ont été recomposés dans l'esprit des consoles de salon.",
+      "essayer": { "texte": "Voir l'accueil", "lien": "accueil.html" },
+      "image": "",
+      "changements": [
+        { "type": "nouveau", "texte": "Décor 3D : des cartes façon Arduino Uno, avec LED qui clignotent, traversent lentement l'écran" },
+        { "type": "nouveau", "texte": "Clique sur une carte dans une zone vide : elle démarre et fait un tour sur elle-même" },
+        { "type": "amelioration", "texte": "Nouvelles icônes colorées sur tout le site (menu, titres, succès, simulations…)" },
+        { "type": "amelioration", "texte": "Sons d'interface recomposés : notes de verre, souffles d'air, son qui suit la souris de gauche à droite" },
+        { "type": "amelioration", "texte": "Nouvelle musique d'ambiance : grandes nappes, notes scintillantes, sans batterie" },
+        { "type": "amelioration", "texte": "Cartes qui s'inclinent et s'éclairent sous la souris, apparition en douceur au défilement, titre qui se déchiffre" },
+        { "type": "amelioration", "texte": "Tout s'arrête avec l'option « Animations réduites » et fonctionne hors-ligne" }
+      ]
+    },
     {
       "version": "Beta 4.1",
       "date": "2026-12-18",
